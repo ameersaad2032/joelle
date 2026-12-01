@@ -2,6 +2,10 @@
 
 A full visual and motion redesign of the existing Joelle Specialized Center for Dental Care and Cosmetic Dentistry website.
 
+## Current development branch
+
+`redesign/phase-1-homepage`
+
 ## Project principles
 
 - Preserve the original clinic information, service descriptions, contact details, articles, and approved media.
@@ -9,12 +13,27 @@ A full visual and motion redesign of the existing Joelle Specialized Center for 
 - Do not invent clinical claims, doctors, prices, credentials, or patient results.
 - Keep the current production website untouched until the new version is reviewed and approved.
 
-## Planned stack
+## Phase 1 implementation
 
-- Next.js App Router
-- React + TypeScript
-- Framer Motion for interface and scroll animations
-- CSS design tokens and responsive layouts
+- Next.js App Router, React, and TypeScript.
+- Arabic homepage layout with responsive navigation.
+- Framer Motion entrance, reveal, hover, and accordion interactions.
+- Interactive before/after comparison sliders using six original image pairs.
+- Services, AI information, hotline, success stories, flexible payment, articles, FAQ, and contact sections.
+- Booking modal UI (not connected to a booking backend yet).
+
+## Original content and assets
+
+The current implementation references image files hosted by the existing website at `joellesc.iq/wp-content/uploads`. The assets are referenced in place for this first phase; they have not yet been copied into this repository.
+
+English and Kurdish language links temporarily point to the existing site while their full content is audited and migrated.
+
+## Items requiring owner review
+
+- The first FAQ answer on the current Arabic homepage appears unrelated to its question. It is preserved verbatim in this build until the clinic confirms the intended answer.
+- The Kurdish homepage currently contains unrelated legacy template sections. Those sections should be reviewed before migration rather than silently copied or rewritten.
+- The current AI panel on the original site displays a "Soon" state. The new AI action is therefore shown as unavailable until a real analysis workflow is connected.
+- The booking form is a visual prototype only. It does not submit or store patient information.
 
 ## Development
 
@@ -23,4 +42,11 @@ npm install
 npm run dev
 ```
 
-The first implementation phase focuses on the Arabic homepage and the visual/motion system. English and Kurdish content will be migrated from their existing pages after a complete content and asset audit.
+## Verification
+
+```bash
+npm run typecheck
+npm run build
+```
+
+The current production website remains unchanged. Review the redesign branch before merging or deploying.
