@@ -13,6 +13,7 @@ import {
   Menu,
   Phone,
   Plus,
+  ArrowRight,
   Sparkles,
   X
 } from "lucide-react";
