@@ -13,6 +13,8 @@ The visual language combines:
 - Arabic-first typography with IBM Plex Sans Arabic and Inter.
 
 ## Phase 2 enhancements
+- Keyboard-operable vertical service tabs with correct focus management.
+- Branded SVG favicon, Open Graph share image, theme color, and font/image preconnect hints.
 - Sticky editorial header that changes tone after the hero.
 - Scroll-aware chapter rail on large screens.
 - Interactive patient starting-point guide that routes visitors to a relevant service without making a diagnosis.

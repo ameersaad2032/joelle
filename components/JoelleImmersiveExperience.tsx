@@ -236,8 +236,18 @@ export default function JoelleImmersiveExperience() {
     <section className="jx-services jx-section" id="services"><div className="jx-container">
       <Reveal><SectionHeading number="03" eyebrow="SPECIALIZED SERVICES" title={<>خدمات تبدأ من<br /><em>احتياجك الحقيقي.</em></>} description="لكل حالة تفاصيلها. تعرّف على أبرز خدمات مركز جويل، ثم ناقش الخيار الأنسب مع الطبيب المختص." light /></Reveal>
       <div className="jx-services-layout">
-        <div className="jx-service-list" role="tablist" aria-label="خدمات مركز جويل">
-          {services.map((item, index) => <button key={item.number} className={"jx-service-tab" + (activeService === index ? " is-active" : "")} onClick={() => setActiveService(index)} role="tab" aria-selected={activeService === index} aria-controls="jx-service-panel" id={"jx-service-tab-" + item.number}>
+        <div className="jx-service-list" role="tablist" aria-orientation="vertical" aria-label="خدمات مركز جويل">
+          {services.map((item, index) => <button key={item.number} className={"jx-service-tab" + (activeService === index ? " is-active" : "")} onClick={() => setActiveService(index)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                const next = (index + (event.key === "ArrowDown" ? 1 : -1) + services.length) % services.length;
+                setActiveService(next);
+                document.getElementById("jx-service-tab-" + services[next].number)?.focus();
+              }
+            }}
+            tabIndex={activeService === index ? 0 : -1}
+            role="tab" aria-selected={activeService === index} aria-controls="jx-service-panel" id={"jx-service-tab-" + item.number}>
             <span className="jx-service-tab-number">{item.number}</span><span className="jx-service-tab-title"><small>{item.en}</small><strong>{item.title}</strong></span><span className="jx-service-tab-icon">{activeService === index ? <ArrowUpLeft size={19} /> : <PlusIcon />}</span>
           </button>)}
           <p className="jx-service-disclaimer">تُحدّد ملاءمة كل إجراء بعد فحص الحالة وتقييم الطبيب المختص.</p>

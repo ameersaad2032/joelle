@@ -56,3 +56,10 @@ These are references for craft and process, not visual templates to copy.
 - A persistent mobile action dock keeps calling and appointment enquiry within reach.
 - Doctor imagery is no longer duplicated between the about and specialist sections.
 - Structured metadata describes the verified center name, public contact information, and Baghdad locality. Preview indexing remains disabled until a production domain is connected.
+
+
+## Phase 2.1 — Accessibility and finishing
+- Service tabs support Up / Down keyboard navigation and roving tab focus.
+- The preview has a JOELLE SVG favicon and social share metadata.
+- The browser theme color follows the forest brand field.
+- Preconnect hints reduce connection setup time for the typography and original clinic media host.
