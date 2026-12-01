@@ -7,8 +7,6 @@ import {
   Check,
   ChevronDown,
   Clock3,
-  Mail,
-  MapPin,
   Menu,
   Phone,
   Plus,
