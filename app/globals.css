@@ -12,7 +12,9 @@
   --paper: #F6F4EF;
   --muted: #547268;
   --line: rgba(37, 42, 39, 0.14);
-  --shadow: 0 24px 70px rgba(37, 42, 39, 0.12);\n  --font-arabic: "Alexandria", Tahoma, Arial, sans-serif;\n  --font-latin: "Manrope", Arial, sans-serif;
+  --shadow: 0 24px 70px rgba(37, 42, 39, 0.12);
+  --font-arabic: "Alexandria", Tahoma, Arial, sans-serif;
+  --font-latin: "Manrope", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +23,10 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: "Alexandria", Tahoma, Arial, sans-serif;
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  line-height: 1.9;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 button, input, select { font: inherit; }
