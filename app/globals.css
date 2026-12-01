@@ -6389,3 +6389,24 @@ body {
   .film-service-sequence button,
   .film-doctor-thumbs button { transition: none !important; }
 }
+
+
+@media (max-width: 700px) {
+  .film-interface {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: 8px;
+    flex-direction: row;
+    transform: translateY(-50%);
+  }
+  .film-progress-track {
+    width: 1px;
+    height: 46px;
+  }
+  .film-chapter-list {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .film-chapter-list button > span { display: none; }
+}
