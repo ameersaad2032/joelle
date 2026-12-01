@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import {
-  ArrowDownLeft,
   ArrowUpLeft,
   Check,
   ChevronDown,
@@ -20,7 +19,6 @@ import NoqtaClosingExperience from "@/components/NoqtaClosingExperience";
 import {
   articles,
   faqs,
-  services,
   siteContent,
   testimonials
 } from "@/lib/content";
