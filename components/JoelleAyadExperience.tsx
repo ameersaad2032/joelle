@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight,
   Check, MapPin, Phone, Sparkles
@@ -21,6 +21,17 @@ const clinicImages = [
   cases[0].after,
   testimonials[1]?.image ?? cases[1].after,
   doctorPortraits[0]
+];
+
+const chapters = [
+  { id: "home", label: "البداية" },
+  { id: "doctor", label: "الخبرة الطبية" },
+  { id: "about", label: "عن جويل" },
+  { id: "services", label: "الخدمات" },
+  { id: "cases", label: "الحالات والنتائج" },
+  { id: "stories", label: "تجارب المراجعين" },
+  { id: "journal", label: "المعرفة الطبية" },
+  { id: "contact", label: "التواصل" }
 ];
 
 function Reveal({ children, className = "", delay = 0 }: {
@@ -63,6 +74,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
   const [activeStory, setActiveStory] = useState(0);
   const [activeArticle, setActiveArticle] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeChapter, setActiveChapter] = useState("home");
   const heroRef = useRef<HTMLElement>(null);
   const casesRef = useRef<HTMLElement>(null);
   const service = services[activeService] ?? services[0];
@@ -73,9 +85,9 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
   const { scrollYProgress: pageProgress } = useScroll();
   const smoothPageProgress = useSpring(pageProgress, { stiffness: 90, damping: 24, restDelta: 0.001 });
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroImageY = useTransform(heroProgress, [0, 1], ["0%", "18%"]);
-  const heroImageScale = useTransform(heroProgress, [0, 1], [1, 1.18]);
-  const heroCopyY = useTransform(heroProgress, [0, 1], [0, -92]);
+  const heroImageY = useTransform(heroProgress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "18%"]);
+  const heroImageScale = useTransform(heroProgress, [0, 1], reduced ? [1, 1] : [1, 1.18]);
+  const heroCopyY = useTransform(heroProgress, [0, 1], reduced ? [0, 0] : [0, -92]);
   const { scrollYProgress: caseProgress } = useScroll({ target: casesRef, offset: ["start start", "end end"] });
   const smoothCaseProgress = useSpring(caseProgress, { stiffness: 85, damping: 24, restDelta: 0.001 });
   const caseTrackX = useTransform(caseProgress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "-83.333%"]);
@@ -85,9 +97,65 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
     setActiveCase((current) => current === next ? current : next);
   });
 
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const sections = chapters
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section instanceof HTMLElement);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleSection) {
+          setActiveChapter((current) =>
+            current === visibleSection.target.id ? current : visibleSection.target.id
+          );
+        }
+      },
+      {
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: [0, 0.005, 0.01, 0.02, 0.05, 0.1]
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const activeChapterIndex = Math.max(
+    0,
+    chapters.findIndex((chapter) => chapter.id === activeChapter)
+  );
+
   return (
     <main className="joelle-journey">
       <motion.div className="jj-scroll-progress" style={{ scaleX: smoothPageProgress }} />
+      <nav className="jj-chapter-rail" aria-label="التنقل بين أقسام الموقع">
+        <span className="jj-chapter-rail-track" aria-hidden="true">
+          <motion.i
+            animate={{ scaleY: (activeChapterIndex + 1) / chapters.length }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </span>
+        {chapters.map((chapter, index) => (
+          <a
+            key={chapter.id}
+            href={`#${chapter.id}`}
+            className={activeChapter === chapter.id ? "is-active" : ""}
+            aria-label={chapter.label}
+            aria-current={activeChapter === chapter.id ? "location" : undefined}
+            title={chapter.label}
+          >
+            <i aria-hidden="true" />
+            <span>{chapter.label}</span>
+            <b aria-hidden="true">{String(index + 1).padStart(2, "0")}</b>
+          </a>
+        ))}
+      </nav>
       <section ref={heroRef} className="jj-hero" id="home">
         <motion.div className="jj-hero-photo" style={{ y: heroImageY, scale: heroImageScale }}>
           <img src={clinicImages[0]} alt="إحدى ابتسامات مراجعي مركز جويل" fetchPriority="high" />
