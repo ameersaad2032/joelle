@@ -101,6 +101,7 @@ export default function CinematicChapters({
       ref={chaptersRef}
       aria-label="رحلة خدمات ونتائج وقصص مركز جويل"
     >
+      <span className="chapter-cases-anchor" id="cases" aria-hidden="true" />
       <div className="chapters-stage">
         <motion.article
           className={activeChapter === 1 || reduceMotion ? "chapter-scene chapter-services is-active" : "chapter-scene chapter-services"}
@@ -154,7 +155,6 @@ export default function CinematicChapters({
 
         <motion.article
           className={activeChapter === 2 || reduceMotion ? "chapter-scene chapter-cases is-active" : "chapter-scene chapter-cases"}
-          id="cases"
           style={reduceMotion ? { opacity: 1, y: 0 } : { opacity: casesOpacity, y: casesY }}
           aria-hidden={activeChapter !== 2 && !reduceMotion}
         >
