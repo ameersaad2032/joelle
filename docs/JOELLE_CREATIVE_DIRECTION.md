@@ -63,3 +63,6 @@ These are references for craft and process, not visual templates to copy.
 - The preview has a JOELLE SVG favicon and social share metadata.
 - The browser theme color follows the forest brand field.
 - Preconnect hints reduce connection setup time for the typography and original clinic media host.
+
+
+The live brand mark is now traced from the approved Identity Study / 02 vector geometry: two complementary forms, shared axis, controlled negative space. The horizontal wordmark remains a typographic lockup; the mark is not replaced with a generic initial or tooth icon.

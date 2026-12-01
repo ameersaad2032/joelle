@@ -8,6 +8,7 @@
   --joelle-muted: #747D76;
   --joelle-line: rgba(37, 42, 39, .14);
   --joelle-ar: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --joelle-en-display: "Inter", Arial, sans-serif;
   --joelle-en: "Inter", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
