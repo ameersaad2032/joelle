@@ -5,14 +5,9 @@ import {
   ArrowDownLeft,
   ArrowLeft,
   ArrowUpLeft,
-  ArrowUpRight,
-  CalendarDays,
   Check,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
-  Instagram,
   Mail,
   MapPin,
   Menu,
@@ -325,7 +320,7 @@ export default function Home() {
                 <img src="https://joellesc.iq/wp-content/uploads/2024/08/screenshot_20240821_203900_result.webp" alt="" />
               </div>
               <span>قصص نجاح لا تنتهي</span>
-              <span className="trust-stars">★★★★★</span>
+              
             </motion.div>
           </div>
 
@@ -371,7 +366,7 @@ export default function Home() {
           </div>
         </div>
         <div className="container hero-bottom">
-          <span>01 / 06</span>
+          <span>JOELLE</span>
           <span className="hero-scroll">اكتشف جويل <ChevronDown size={16} /></span>
           <span>مركز جويل التخصصي</span>
         </div>
@@ -421,7 +416,7 @@ export default function Home() {
                 <li key={point}><Check size={16} /> {point}</li>
               ))}
             </ul>
-            <button className="button button-dark" onClick={() => setBookingOpen(true)}>
+            <button className="button button-dark" disabled>
               جرب الاختبار الآن <ArrowUpLeft size={17} />
             </button>
             <span className="ai-soon">Ready for your AI Dental Check? · Soon</span>
@@ -432,7 +427,7 @@ export default function Home() {
       <div className="marquee-band" aria-hidden="true">
         <div className="marquee-track">
           {Array.from({ length: 4 }).map((_, index) => (
-            <span key={index}>JOELLE <i>✳</i> YOUR SMILE, OUR CARE <i>✳</i> JOELLE <i>✳</i></span>
+            <span key={index}>JOELLE <i>✳</i> نصنع ابتسامات صحية وجميلة كل يوم <i>✳</i> JOELLE <i>✳</i></span>
           ))}
         </div>
       </div>
@@ -640,11 +635,7 @@ export default function Home() {
                     <a href={article.href} target="_blank" rel="noreferrer">
                       اقرأ المقال <ArrowUpLeft size={15} />
                     </a>
-                  ) : (
-                    <a href="https://joellesc.iq/" target="_blank" rel="noreferrer">
-                      اقرأ المقال <ArrowUpLeft size={15} />
-                    </a>
-                  )}
+                  ) : null}
                 </div>
               </Reveal>
             ))}
@@ -728,9 +719,6 @@ export default function Home() {
               </span>
             </a>
             <p>نصنع ابتسامات صحية وجميلة كل يوم.</p>
-            <div className="footer-social">
-              <a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={17} /></a>
-            </div>
           </div>
           <div className="footer-contact">
             <h3>معلومات التواصل</h3>
