@@ -195,7 +195,7 @@ export default function CinematicChapters({
                 <img className="chapter-comparison-before" src={selectedCase.before} alt="قبل العلاج" />
                 <div
                   className="chapter-comparison-after"
-                  style={{ clipPath: "inset(0 " + (100 - comparison) + "% 0 0)" }}
+                  style={{ clipPath: "inset(0 0 0 " + (100 - comparison) + "%)" }}
                 >
                   <img src={selectedCase.after} alt="بعد العلاج" />
                 </div>
