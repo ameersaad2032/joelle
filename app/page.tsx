@@ -43,11 +43,15 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{
+        opacity: 0,
+        y: reduceMotion ? 0 : 30,
+        filter: reduceMotion ? "blur(0px)" : "blur(7px)"
+      }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.16 }}
       transition={{
-        duration: reduceMotion ? 0 : 0.72,
+        duration: reduceMotion ? 0 : 0.86,
         delay,
         ease
       }}
@@ -69,10 +73,10 @@ function BeforeAfterCard({
   return (
     <motion.article
       className="case-card"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 28, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, delay: index * 0.06, ease }}
+      transition={{ duration: 0.78, delay: index * 0.07, ease }}
     >
       <div className="case-frame">
         <img className="case-base" src={item.before} alt="قبل العلاج" loading="lazy" />
@@ -328,9 +332,19 @@ export default function Home() {
           <div className="hero-visual">
             <motion.div
               className="hero-photo hero-photo-main"
-              initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 1.05, delay: 0.18, ease }}
+              initial={{
+                opacity: 0,
+                scale: 0.96,
+                rotate: 1.5,
+                clipPath: reduceMotion ? "inset(0 0 0 0)" : "inset(0 0 10% 0)"
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                rotate: 0,
+                clipPath: "inset(0 0 0 0)"
+              }}
+              transition={{ duration: reduceMotion ? 0 : 1.2, delay: 0.18, ease }}
             >
               <img
                 src="https://joellesc.iq/wp-content/uploads/2024/08/ChatGPT-Image-Aug-14-2026-10_31_03-AM-1024x683.webp"
