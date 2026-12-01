@@ -104,7 +104,16 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: reduced ? 0 : 1.15, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
               <span className="jj-eyebrow"><i /> مركز جويل التخصصي لطب وتجميل الأسنان</span>
-              <h1>{siteContent.hero.title}</h1>
+              <motion.h1 aria-label={siteContent.hero.title} initial="hidden" animate="visible"
+                variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.075, delayChildren: 0.32 } } }}>
+                {siteContent.hero.title.split(" ").map((word, index) => (
+                  <motion.span className="jj-hero-word" key={index}
+                    variants={{ hidden: { y: "112%", opacity: 0, filter: "blur(8px)" }, visible: { y: "0%", opacity: 1, filter: "blur(0px)" } }}
+                    transition={{ duration: reduced ? 0 : .82, ease: [0.22, 1, 0.36, 1] }}>
+                    {word}{index < siteContent.hero.title.split(" ").length - 1 ? " " : ""}
+                  </motion.span>
+                ))}
+              </motion.h1>
               <p>{siteContent.hero.description}</p>
               <div className="jj-hero-actions">
                 <button className="jj-button jj-button-light" onClick={onBook}>احجز موعدك <ArrowUpLeft size={17} /></button>
@@ -207,6 +216,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
               {services.map((item, index) => (
                 <button key={item.title} className={activeService === index ? "jj-service-row is-active" : "jj-service-row"} onClick={() => setActiveService(index)} aria-pressed={activeService === index}>
                   <span>0{index + 1}</span><strong>{item.title}</strong><ArrowUpLeft size={18} />
+                  {activeService === index && <motion.i className="jj-service-active-line" layoutId="jj-service-active-line" transition={{ type: "spring", stiffness: 320, damping: 32 }} />}
                 </button>
               ))}
               <p className="jj-service-note">يتم تحديد العلاج المناسب بعد تقييم الحالة من قبل الطبيب المختص.</p>
@@ -262,9 +272,9 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
         <div className="jj-container">
           <SectionHead number="05" eyebrow="THE JOELLE EXPERIENCE / تجربة المركز" title={<>تفاصيل تصنع<br /><em>تجربة مختلفة.</em></>} description="اكتشف تجربة مركز جويل من خلال الخدمات والصور المنشورة على الموقع الأصلي." />
           <div className="jj-gallery-grid">
-            <figure className="jj-gallery-large"><img src={clinicImages[0]} alt="إحدى حالات مركز جويل" loading="lazy" /><figcaption><span>01 / CARE</span><strong>رعاية متخصصة</strong></figcaption></figure>
-            <figure><img src={clinicImages[1]} alt="إحدى ابتسامات مراجعي مركز جويل" loading="lazy" /><figcaption><span>02 / CONSULTATION</span><strong>اهتمام بالتفاصيل</strong></figcaption></figure>
-            <figure><img src={clinicImages[2]} alt="إحدى حالات تجميل الأسنان" loading="lazy" /><figcaption><span>03 / TREATMENT</span><strong>تقنيات حديثة</strong></figcaption></figure>
+            <figure className="jj-gallery-large"><img src={clinicImages[0]} alt="ابتسامة من مراجعي مركز جويل" loading="lazy" /><figcaption><span>01 / JOELLE SMILES</span><strong>ابتسامات مراجعي جويل</strong></figcaption></figure>
+            <figure><img src={clinicImages[1]} alt="نتيجة علاج منشورة من مركز جويل" loading="lazy" /><figcaption><span>02 / REAL RESULTS</span><strong>نتائج من أعمال المركز</strong></figcaption></figure>
+            <figure><img src={clinicImages[2]} alt="صورة لحالة أسنان منشورة من مركز جويل" loading="lazy" /><figcaption><span>03 / CASE DETAIL</span><strong>تفاصيل الحالات</strong></figcaption></figure>
           </div>
         </div>
       </section>
@@ -295,7 +305,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
                 <div className="jj-case-panel-main">
                   <div className="jj-case-visual">
                     <img src={item.before} alt={`قبل العلاج — الحالة ${index + 1}`} loading="lazy" />
-                    <div className="jj-case-after" style={{ clipPath: `inset(0 ${100 - comparison}% 0 0)` }}>
+                    <div className="jj-case-after" style={{ clipPath: `inset(0 0 0 ${comparison}%)` }}>
                       <img src={item.after} alt={`بعد العلاج — الحالة ${index + 1}`} loading="lazy" />
                     </div>
                     <div className="jj-case-divider" style={{ left: `${comparison}%` }}>
