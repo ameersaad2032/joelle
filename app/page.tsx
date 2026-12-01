@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CinematicJourney from "@/components/CinematicJourney";
+import SmileInsightExperience from "@/components/SmileInsightExperience";
 import CinematicChapters from "@/components/CinematicChapters";
 import NoqtaClosingExperience from "@/components/NoqtaClosingExperience";
 import {
@@ -211,42 +212,7 @@ export default function Home() {
 
       <CinematicJourney onBook={() => setBookingOpen(true)} />
 
-      <section className="section section-ai" id="ai">
-        <div className="container ai-grid">
-          <Reveal className="ai-visual">
-            <div className="ai-image-wrap">
-              <img
-                src="https://joellesc.iq/wp-content/uploads/2024/08/ChatGPT-Image-Aug-10-2026-07_59_35-PM-1024x690.webp"
-                alt="صورة توضيحية لتقنية الأسنان من موقع جويل"
-                loading="lazy"
-              />
-            </div>
-            <div className="ai-preview-card">
-              <span className="ai-spark"><Sparkles size={17} /></span>
-              <div>
-                <small>تقييم الذكاء الاصطناعي للابتسامة</small>
-                <strong>94/100</strong>
-                <span>المحاذاة والسطوع الأمثل</span>
-              </div>
-              <div className="score-ring"><span>94</span></div>
-            </div>
-          </Reveal>
-          <Reveal className="ai-copy" delay={0.12}>
-            <span className="eyebrow"><Sparkles size={15} /> {siteContent.ai.eyebrow}</span>
-            <h2>{siteContent.ai.title}</h2>
-            <p>{siteContent.ai.description}</p>
-            <ul className="check-list">
-              {siteContent.ai.points.map((point) => (
-                <li key={point}><Check size={16} /> {point}</li>
-              ))}
-            </ul>
-            <button className="button button-dark" disabled>
-              جرب الاختبار الآن <ArrowUpLeft size={17} />
-            </button>
-            <span className="ai-soon">Ready for your AI Dental Check? · Soon</span>
-          </Reveal>
-        </div>
-      </section>
+      <SmileInsightExperience />
 
       <div className="marquee-band" aria-hidden="true">
         <div className="marquee-track">
