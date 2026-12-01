@@ -1402,3 +1402,145 @@
 .ayad-joelle .aj-faq-item > button > strong {
   font-weight: 400;
 }
+
+
+/* AYAD reference implementation: two-tier masthead, JOELLE palette and assets */
+.joelle-utility-bar {
+  position: relative;
+  z-index: 31;
+  color: rgba(246,244,239,.78);
+  background: var(--teal);
+  font-size: 9px;
+}
+.joelle-utility-inner {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.joelle-utility-details,
+.joelle-social-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.joelle-utility-details span,
+.joelle-utility-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+}
+.joelle-utility-details svg { color: var(--gold); }
+.joelle-social-links { gap: 13px; }
+.joelle-social-links a {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  color: rgba(246,244,239,.72);
+  transition: color .2s ease, transform .2s ease;
+}
+.joelle-social-links a:hover { color: var(--gold); transform: translateY(-2px); }
+.site-header {
+  background: rgba(246,244,239,.96);
+  border-bottom: 1px solid rgba(37,42,39,.1);
+  backdrop-filter: blur(18px);
+}
+.header-inner { min-height: 88px; gap: 20px; }
+.brand { min-width: 210px; }
+.brand img { width: 42px; height: 46px; }
+.brand small { font-size: 8px; letter-spacing: 0; }
+.main-nav { gap: clamp(10px, 1.35vw, 20px); }
+.main-nav a { color: var(--ink-soft); font-size: 10px; font-weight: 500; white-space: nowrap; }
+.main-nav a::after { bottom: -11px; height: 1px; background: var(--gold); }
+.header-book { min-width: 124px; min-height: 46px; font-size: 10px; }
+.aj-hero { min-height: max(760px, calc(100svh - 122px)); }
+.aj-hero-grid { margin-top: 54px; margin-bottom: 55px; }
+.aj-hero-copy h1 { max-width: 850px; }
+.aj-doctor { position: relative; }
+.aj-doctor-portrait { min-height: 620px; }
+.aj-doctor-copy .aj-section-number { margin-bottom: 25px; }
+.aj-case-stage { grid-template-columns: minmax(0,1fr); gap: 18px; }
+.aj-case-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 1px 12px;
+  border: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.aj-case-controls button {
+  display: grid;
+  width: 164px;
+  min-width: 164px;
+  min-height: 76px;
+  grid-template-columns: 50px 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 8px;
+  border: 1px solid rgba(246,244,239,.2);
+  text-align: right;
+}
+.aj-case-controls button img {
+  width: 50px;
+  height: 58px;
+  grid-row: 1 / 3;
+  object-fit: cover;
+}
+.aj-case-controls button span {
+  align-self: end;
+  color: var(--gold);
+  direction: ltr;
+  font: 10px var(--font-latin);
+}
+.aj-case-controls button small {
+  align-self: start;
+  color: rgba(246,244,239,.64);
+  font: 8px var(--font-latin);
+  text-align: right;
+}
+.aj-case-controls button.active,
+.aj-case-controls button:hover { border-color: var(--gold); color: var(--ink); background: var(--gold); }
+.aj-case-controls button.active small,
+.aj-case-controls button:hover small { color: var(--ink); }
+.aj-payment {
+  padding: clamp(42px, 6vw, 76px) 0;
+  color: #F6F4EF;
+  background: var(--ink);
+}
+.aj-payment .aj-payment-strip {
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 1100px) {
+  .main-nav { gap: 10px; }
+  .main-nav a { font-size: 9px; }
+  .brand { min-width: 170px; }
+  .brand small { max-width: 120px; }
+}
+@media (max-width: 900px) {
+  .joelle-utility-inner { min-height: 32px; }
+  .main-nav { gap: 8px; }
+  .main-nav a { font-size: 8px; }
+  .header-inner { gap: 12px; }
+  .header-book { min-width: 104px; padding-inline: 12px; }
+}
+@media (max-width: 700px) {
+  .joelle-utility-bar { display: none; }
+  .site-header { top: 9px; }
+  .header-inner { min-height: 58px; }
+  .main-nav { gap: 0; }
+  .aj-hero { min-height: max(690px, 100svh); }
+  .aj-doctor-portrait { min-height: 440px; }
+  .aj-case-stage { gap: 12px; }
+  .aj-case-controls { margin-inline: -2px; }
+  .aj-case-controls button { width: 132px; min-width: 132px; min-height: 66px; grid-template-columns: 42px 1fr; }
+  .aj-case-controls button img { width: 42px; height: 50px; }
+  .aj-payment .aj-payment-strip { display: grid; grid-template-columns: 1fr; gap: 10px; }
+}
