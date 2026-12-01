@@ -18,6 +18,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CinematicJourney from "@/components/CinematicJourney";
 import CinematicChapters from "@/components/CinematicChapters";
+import NoqtaClosingExperience from "@/components/NoqtaClosingExperience";
 import {
   articles,
   faqs,
@@ -414,64 +415,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact-cta" id="contact">
-        <div className="container contact-cta-inner">
-          <Reveal>
-            <span className="eyebrow eyebrow-light">JOELLE SPECIALIZED CENTER</span>
-            <h2>ابتسامتك المثالية تبدأ من هنا</h2>
-            <p>نصنع ابتسامات صحية وجميلة كل يوم</p>
-          </Reveal>
-          <Reveal delay={0.12} className="contact-cta-actions">
-            <button className="button button-light" onClick={() => setBookingOpen(true)}>
-              احجز موعدك <ArrowUpLeft size={17} />
-            </button>
-            <a href={"tel:" + siteContent.contact.phone} className="cta-phone">
-              <Phone size={18} /> {siteContent.contact.phone}
-            </a>
-          </Reveal>
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <a className="brand brand-footer" href="#home">
-              <img
-                src="https://joellesc.iq/wp-content/uploads/2024/08/cropped-image_2024-08-21_122131552.png"
-                alt=""
-              />
-              <span>
-                <strong>joelle</strong>
-                <small>مركز جويل التخصصي</small>
-              </span>
-            </a>
-            <p>نصنع ابتسامات صحية وجميلة كل يوم.</p>
-          </div>
-          <div className="footer-contact">
-            <h3>معلومات التواصل</h3>
-            <a href={siteContent.contact.map} target="_blank" rel="noreferrer">
-              <MapPin size={17} /> {siteContent.contact.address}
-            </a>
-            <a href={"mailto:" + siteContent.contact.email}>
-              <Mail size={17} /> {siteContent.contact.email}
-            </a>
-            <a href={"tel:" + siteContent.contact.phone}>
-              <Phone size={17} /> +964 {siteContent.contact.phone.replace(/^0/, "")}
-            </a>
-          </div>
-          <div className="footer-links">
-            <h3>روابط سريعة</h3>
-            <a href="#services">الخدمات</a>
-            <a href="#cases">حالات قبل وبعد</a>
-            <a href="#journal">المقالات الطبية</a>
-            <a href="#contact">تواصل معنا</a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span>© مركز جويل التخصصي 2026 | جميع الحقوق محفوظة.</span>
-          <a href="https://visiono-iq.com/" target="_blank" rel="noreferrer">Power By Visiono IQ</a>
-        </div>
-      </footer>
+      <NoqtaClosingExperience onBook={() => setBookingOpen(true)} />
 
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
     </main>
