@@ -173,6 +173,7 @@ export default function NoqtaFilmExperience({
             key={id}
             id={`film-anchor-${index}`}
             data-scene-id={id}
+            aria-label={id}
             style={{ top: `${index * 100}svh` }}
           />
         ))}
