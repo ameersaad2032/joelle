@@ -128,7 +128,7 @@ export default function CinematicJourney({
             </motion.div>
           </div>
           <div className="cinematic-scene-index">
-            <strong>01</strong><span />03
+            <strong>01</strong><span />06
           </div>
           <div className="cinematic-opening-caption">A STORY OF CARE & CONFIDENCE</div>
         </motion.article>
@@ -176,7 +176,7 @@ export default function CinematicJourney({
             </div>
           </div>
           <div className="cinematic-scene-index cinematic-index-dark">
-            <strong>02</strong><span />03
+            <strong>02</strong><span />06
           </div>
         </motion.article>
 
@@ -218,7 +218,7 @@ export default function CinematicJourney({
             </a>
           </div>
           <div className="cinematic-scene-index">
-            <strong>03</strong><span />03
+            <strong>03</strong><span />06
           </div>
           <div className="achievement-scroll-progress">
             <motion.span style={reduceMotion ? { width: "100%" } : { width: achievementProgress }} />
