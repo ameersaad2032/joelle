@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - redesign/phase-1-homepage
+      - "redesign/**"
 
 permissions:
   contents: read
