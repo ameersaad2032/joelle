@@ -3012,3 +3012,21 @@ body {
     transition: none;
   }
 }
+
+
+.chapter-cases-anchor {
+  position: absolute;
+  top: 104vh;
+  right: 0;
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: 100px;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .chapter-cases-anchor {
+    top: 96vh;
+    scroll-margin-top: 78px;
+  }
+}
