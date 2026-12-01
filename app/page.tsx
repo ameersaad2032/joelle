@@ -92,7 +92,7 @@ export default function Home() {
     { label: "عن جويل", href: "#about" },
     { label: "خدماتنا", href: "#services" },
     { label: "التقنيات", href: "#technology" },
-    { label: "الطبيب", href: "#team" },
+    { label: "الطبيب", href: "#doctor" },
     { label: "تجربة المركز", href: "#experience" },
     { label: "قبل وبعد", href: "#cases" },
     { label: "تجارب المراجعين", href: "#stories" },
