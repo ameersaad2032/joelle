@@ -105,7 +105,7 @@ export default function Home() {
         <div className="container header-inner">
           <a className="brand" href="#home" aria-label="Joelle home">
             <img
-              src="https://joellesc.iq/wp-content/uploads/2024/08/cropped-image_2024-08-21_122131552.png"
+              src="/joelle/brand/joelle-mark.svg"
               alt=""
             />
             <span>
