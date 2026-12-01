@@ -103,7 +103,7 @@ export default function CinematicChapters({
     >
       <div className="chapters-stage">
         <motion.article
-          className="chapter-scene chapter-services is-active"
+          className={activeChapter === 1 || reduceMotion ? "chapter-scene chapter-services is-active" : "chapter-scene chapter-services"}
           style={reduceMotion ? { opacity: 1, y: 0 } : { opacity: servicesOpacity, y: servicesY }}
           aria-hidden={activeChapter !== 1 && !reduceMotion}
         >
@@ -153,7 +153,7 @@ export default function CinematicChapters({
         </motion.article>
 
         <motion.article
-          className="chapter-scene chapter-cases"
+          className={activeChapter === 2 || reduceMotion ? "chapter-scene chapter-cases is-active" : "chapter-scene chapter-cases"}
           id="cases"
           style={reduceMotion ? { opacity: 1, y: 0 } : { opacity: casesOpacity, y: casesY }}
           aria-hidden={activeChapter !== 2 && !reduceMotion}
@@ -225,7 +225,7 @@ export default function CinematicChapters({
         </motion.article>
 
         <motion.article
-          className="chapter-scene chapter-stories"
+          className={activeChapter === 3 || reduceMotion ? "chapter-scene chapter-stories is-active" : "chapter-scene chapter-stories"}
           style={reduceMotion ? { opacity: 1, y: 0 } : { opacity: storiesOpacity, y: storiesY }}
           aria-hidden={activeChapter !== 3 && !reduceMotion}
         >
