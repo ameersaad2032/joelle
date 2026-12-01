@@ -37,7 +37,7 @@ export default function CinematicJourney({
   const achievementY = useTransform(scrollYProgress, [0.60, 0.70], [32, 0]);
   const achievementImageScale = useTransform(scrollYProgress, [0.62, 1], [1.12, 1]);
   const identitySecondaryY = useTransform(scrollYProgress, [0.28, 0.68], [26, -18]);
-  const achievementProgress = useTransform(scrollYProgress, [0.60, 1], [0, 100]);
+  const achievementProgress = useTransform(scrollYProgress, [0.60, 1], ["0%", "100%"]);
 
   const satisfactionMotion = useTransform(scrollYProgress, [0.68, 0.88], [0, 100]);
   const guaranteeMotion = useTransform(scrollYProgress, [0.70, 0.91], [0, 100]);
