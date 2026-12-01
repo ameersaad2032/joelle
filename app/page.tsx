@@ -17,11 +17,11 @@ import CinematicJourney from "@/components/CinematicJourney";
 import SmileInsightExperience from "@/components/SmileInsightExperience";
 import CinematicChapters from "@/components/CinematicChapters";
 import NoqtaClosingExperience from "@/components/NoqtaClosingExperience";
+import DoctorSpotlight from "@/components/DoctorSpotlight";
 import {
   articles,
   faqs,
-  siteContent,
-  testimonials
+  siteContent
 } from "@/lib/content";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -273,33 +273,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-experts">
-        <div className="container">
-          <Reveal className="section-heading centered-heading">
-            <span className="eyebrow">الابتسامة</span>
-            <h2>{siteContent.experts.title}</h2>
-            <p>{siteContent.experts.description}</p>
-          </Reveal>
-          <div className="experts-grid">
-            {testimonials.map((item, index) => (
-              <motion.div
-                className="expert-card"
-                key={item.title}
-                whileHover={reduceMotion ? {} : { y: -7 }}
-                transition={{ duration: 0.35, ease }}
-              >
-                <img src={item.image} alt="صورة من موقع مركز جويل" loading="lazy" />
-                <div className="expert-overlay">
-                  <span>JOELLE · SMILE STORIES</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.quote}</p>
-                  <button onClick={() => setBookingOpen(true)}>حجز استشارة <ArrowUpLeft size={15} /></button>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <DoctorSpotlight onBook={() => setBookingOpen(true)} />
 
       <section className="section section-journal" id="journal">
         <div className="container">
