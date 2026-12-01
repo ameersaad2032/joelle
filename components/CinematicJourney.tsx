@@ -224,13 +224,13 @@ export default function CinematicJourney({
             <motion.span style={reduceMotion ? { width: "100%" } : { width: achievementProgress }} />
           </div>
         </motion.article>
+        <div className="cinematic-scroll-track" aria-hidden="true">
+          <span className="scroll-track-label">SCROLL TO DISCOVER</span>
+          <span className="scroll-track-line" />
+          <span className="scroll-track-end">JOELLE</span>
+        </div>
       </div>
 
-      <div className="cinematic-scroll-track" aria-hidden="true">
-        <span className="scroll-track-label">SCROLL TO DISCOVER</span>
-        <span className="scroll-track-line" />
-        <span className="scroll-track-end">JOELLE</span>
-      </div>
     </section>
   );
 }
