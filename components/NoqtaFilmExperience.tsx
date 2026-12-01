@@ -80,11 +80,15 @@ function FilmScene({
   const end = index === sceneCount - 1 ? 1.04 : (index + 1) * segment;
   const fadeInStart = index === 0 ? -0.035 : start - segment * 0.16;
   const fadeInEnd = start + segment * 0.13;
-  const fadeOutStart = index === sceneCount - 1 ? 1.04 : end - segment * 0.13;
+  const fadeOutStart = end - segment * 0.13;
+  // The final chapter stays visible at the end of the film. Keep every
+  // interpolation range strictly increasing to avoid a zero-length segment.
   const opacity = useTransform(
     progress,
-    [fadeInStart, fadeInEnd, fadeOutStart, end],
-    [0, 1, 1, 0]
+    index === sceneCount - 1
+      ? [fadeInStart, fadeInEnd, 1]
+      : [fadeInStart, fadeInEnd, fadeOutStart, end],
+    index === sceneCount - 1 ? [0, 1, 1] : [0, 1, 1, 0]
   );
   const imageScale = useTransform(progress, [fadeInStart, end], [1.14, 1]);
   const contentY = useTransform(progress, [fadeInStart, end], [34, -22]);
