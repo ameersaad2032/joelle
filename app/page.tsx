@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowDownLeft,
-  ArrowLeft,
   ArrowUpLeft,
   Check,
   ChevronDown,
@@ -13,15 +12,14 @@ import {
   Menu,
   Phone,
   Plus,
-  ArrowRight,
   Sparkles,
   X
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CinematicJourney from "@/components/CinematicJourney";
+import CinematicChapters from "@/components/CinematicChapters";
 import {
   articles,
-  cases,
   faqs,
   services,
   siteContent,
@@ -59,55 +57,6 @@ function Reveal({
     >
       {children}
     </motion.div>
-  );
-}
-
-function BeforeAfterCard({
-  item,
-  index
-}: {
-  item: (typeof cases)[number];
-  index: number;
-}) {
-  const [position, setPosition] = useState(50);
-
-  return (
-    <motion.article
-      className="case-card"
-      initial={{ opacity: 0, y: 28, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.78, delay: index * 0.07, ease }}
-    >
-      <div className="case-frame">
-        <img className="case-base" src={item.before} alt="قبل العلاج" loading="lazy" />
-        <div
-          className="case-after"
-          style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}
-        >
-          <img src={item.after} alt="بعد العلاج" loading="lazy" />
-        </div>
-        <div className="case-divider" style={{ left: position + "%" }}>
-          <span><ArrowLeft size={13} /><ArrowRight size={13} /></span>
-        </div>
-        <input
-          aria-label="اسحب لمقارنة صورة قبل وبعد"
-          className="case-range"
-          dir="ltr"
-          type="range"
-          min="0"
-          max="100"
-          value={position}
-          onChange={(event) => setPosition(Number(event.target.value))}
-        />
-        <span className="case-tag case-tag-before">قبل</span>
-        <span className="case-tag case-tag-after">بعد</span>
-      </div>
-      <div className="case-caption">
-        <span>حالة علاجية</span>
-        <span className="case-number">0{index + 1}</span>
-      </div>
-    </motion.article>
   );
 }
 
@@ -192,17 +141,8 @@ function BookingModal({
 export default function Home() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeFilter, setActiveFilter] = useState("All Cases");
   const [openFaq, setOpenFaq] = useState(0);
   const reduceMotion = useReducedMotion();
-
-  const visibleCases = useMemo(
-    () =>
-      activeFilter === "All Cases"
-        ? cases
-        : cases.filter((item) => item.category === activeFilter),
-    [activeFilter]
-  );
 
   const navItems = [
     { label: "الرئيسية", href: "#home" },
@@ -319,43 +259,7 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="section section-services" id="services">
-        <div className="container">
-          <Reveal className="section-heading">
-            <span className="eyebrow">خدمــــاتنا</span>
-            <div className="section-heading-row">
-              <h2>{siteContent.servicesIntro.title}</h2>
-              <p>{siteContent.servicesIntro.description}</p>
-            </div>
-          </Reveal>
-          <div className="services-grid">
-            {services.map((service, index) => (
-              <motion.article
-                className="service-card"
-                key={service.title}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.68, delay: index * 0.08, ease }}
-                whileHover={reduceMotion ? {} : { y: -8 }}
-              >
-                <div className="service-image">
-                  <img src={service.image} alt={service.title} loading="lazy" />
-                  <span className="service-index">0{index + 1}</span>
-                  <span className="service-arrow"><ArrowUpLeft size={20} /></span>
-                </div>
-                <div className="service-content">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <button className="service-link" onClick={() => setBookingOpen(true)}>
-                    للحجز <ArrowUpLeft size={16} />
-                  </button>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CinematicChapters onBook={() => setBookingOpen(true)} />
 
       <section className="hotline-section">
         <div className="container hotline-inner">
@@ -375,33 +279,6 @@ export default function Home() {
             <strong>6250</strong>
             <a href="tel:6250">اتصل الآن <ArrowUpLeft size={17} /></a>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="section section-stories">
-        <div className="container">
-          <Reveal className="section-heading centered-heading">
-            <span className="eyebrow">قصص نجاح</span>
-            <h2>{siteContent.stories.title}</h2>
-            <p>{siteContent.stories.description}</p>
-          </Reveal>
-          <div className="testimonial-grid">
-            {testimonials.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.08} className="testimonial-card">
-                <div className="testimonial-image">
-                  <img src={item.image} alt="صورة من قصص نجاح مركز جويل" loading="lazy" />
-                </div>
-                <div className="testimonial-body">
-                  <span className="quote-mark">“</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.quote}</p>
-                  <button onClick={() => setBookingOpen(true)}>
-                    حجز استشارة <ArrowUpLeft size={15} />
-                  </button>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -430,43 +307,6 @@ export default function Home() {
               <small>{siteContent.payment.rate}</small>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="section section-cases" id="cases">
-        <div className="container">
-          <Reveal className="section-heading">
-            <span className="eyebrow">نتائج حقيقية للمرضى</span>
-            <div className="section-heading-row">
-              <div>
-                <h2>{siteContent.cases.title}</h2>
-                <p>{siteContent.cases.description}</p>
-              </div>
-              <div className="cases-proof"><Sparkles size={17} /> {siteContent.cases.count}</div>
-            </div>
-          </Reveal>
-          <div className="case-filters" role="group" aria-label="تصفية الحالات">
-            {["All Cases", "Veneers", "Whitening", "Aligners", "Implants"].map((filter) => (
-              <button
-                key={filter}
-                className={activeFilter === filter ? "filter-button active" : "filter-button"}
-                onClick={() => setActiveFilter(filter)}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-          <div className="cases-grid">
-            {visibleCases.map((item, index) => (
-              <BeforeAfterCard key={item.id} item={item} index={index} />
-            ))}
-          </div>
-          {visibleCases.length === 0 && (
-            <p className="empty-cases">لا توجد حالات منشورة ضمن هذا التصنيف حالياً.</p>
-          )}
-          <p className="cases-footnote">
-            اسحب شريط التمرير لمقارنة الصور قبل وبعد.
-          </p>
         </div>
       </section>
 
