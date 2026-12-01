@@ -165,7 +165,7 @@ export default function NoqtaFilmExperience({
       ref={filmRef}
       id="home"
       aria-label="رحلة جويل السينمائية"
-      style={{ height: `${sceneCount * 100}svh` }}
+      style={{ height: `${(sceneCount + 1) * 100}svh` }}
     >
       <div className="film-anchor-list" aria-hidden="true">
         {sceneIds.map((id, index) => (
