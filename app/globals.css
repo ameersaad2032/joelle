@@ -3728,3 +3728,79 @@ body {
     transition: none;
   }
 }
+
+
+/* NOQTA THREAD — a single point traces the journey and resolves into a smile. */
+.noqta-thread {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: .72;
+  mix-blend-mode: screen;
+}
+
+.noqta-thread-main,
+.noqta-thread-smile {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.noqta-thread-main {
+  stroke: var(--gold);
+  stroke-width: 1.45;
+  stroke-opacity: .66;
+  filter: drop-shadow(0 0 7px rgba(200,164,106,.22));
+}
+
+.noqta-thread-smile {
+  stroke: var(--teal);
+  stroke-width: 2.1;
+  stroke-opacity: .88;
+  filter: drop-shadow(0 0 8px rgba(40,124,130,.3));
+}
+
+.noqta-thread-halo {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+  stroke-opacity: .78;
+  vector-effect: non-scaling-stroke;
+}
+
+.noqta-thread-dot {
+  fill: var(--gold);
+  stroke: rgba(23,45,51,.72);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 11px rgba(200,164,106,.62));
+}
+
+@media (max-width: 760px) {
+  .noqta-thread {
+    opacity: .4;
+  }
+
+  .noqta-thread-main {
+    stroke-width: 1.1;
+  }
+
+  .noqta-thread-smile {
+    stroke-width: 1.5;
+  }
+
+  .noqta-thread-halo {
+    stroke-width: .8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noqta-thread {
+    display: none;
+  }
+}
