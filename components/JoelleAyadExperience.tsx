@@ -461,8 +461,8 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
             <h2>{siteContent.payment.title}</h2>
             <p>{siteContent.payment.description}</p>
             <small>{siteContent.payment.note}</small>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </section>
 
       <section className="jj-contact jj-section" id="contact">
