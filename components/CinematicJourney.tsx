@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowDownLeft, ArrowUpLeft, ChevronDown, Sparkles } from "lucide-react";
 import { services, siteContent } from "@/lib/content";
+import NoqtaThread from "@/components/NoqtaThread";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -89,6 +90,7 @@ export default function CinematicJourney({
           </motion.div>
           <div className="cinematic-opening-shade" />
           <div className="cinematic-opening-grain" />
+          <NoqtaThread progress={scrollYProgress} />
           <div className="cinematic-opening-content">
             <motion.span
               className="cinematic-overline"
@@ -175,6 +177,7 @@ export default function CinematicJourney({
               <span>JOELLE · DENTAL CARE</span>
             </div>
           </div>
+          <NoqtaThread progress={scrollYProgress} />
           <div className="cinematic-scene-index cinematic-index-dark">
             <strong>02</strong><span />06
           </div>
@@ -192,6 +195,7 @@ export default function CinematicJourney({
             <img src={services[1].image} alt="" aria-hidden="true" />
           </motion.div>
           <div className="achievement-overlay" />
+          <NoqtaThread progress={scrollYProgress} />
           <div className="achievement-content">
             <span className="cinematic-eyebrow cinematic-eyebrow-light"><span /> الفصل الثاني · إنجازاتنا</span>
             <h2>إنجازات تتحدث <em>عن نفسها</em></h2>
