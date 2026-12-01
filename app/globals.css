@@ -3030,3 +3030,701 @@ body {
     scroll-margin-top: 78px;
   }
 }
+
+
+/* ================================================================
+   NOQTA SIGNATURE — a point becomes a path, a path becomes a smile.
+   Motion language inspired by NOQTA; JOELLE's own palette and logo
+   remain untouched.
+================================================================ */
+
+.signature-close {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: clamp(84px, 9vw, 136px) 0 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 13% 75%, rgba(40,124,130,.18), transparent 34%),
+    radial-gradient(ellipse at 82% 12%, rgba(200,164,106,.1), transparent 31%),
+    var(--ink);
+  isolation: isolate;
+}
+
+.signature-grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .16;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.34) .55px, transparent .7px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.signature-orbit {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.signature-orbit-one {
+  top: -430px;
+  left: -300px;
+  width: 850px;
+  height: 850px;
+  box-shadow: 0 0 0 55px rgba(255,255,255,.018), 0 0 0 110px rgba(255,255,255,.014);
+}
+
+.signature-orbit-two {
+  right: -280px;
+  bottom: -540px;
+  width: 850px;
+  height: 850px;
+  border-color: rgba(200,164,106,.13);
+  box-shadow: 0 0 0 55px rgba(200,164,106,.025), 0 0 0 110px rgba(200,164,106,.018);
+}
+
+.signature-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 95px);
+  direction: rtl;
+}
+
+.signature-copy {
+  position: relative;
+  z-index: 2;
+  padding: 25px 0 54px;
+  text-align: right;
+}
+
+.signature-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--gold);
+  direction: ltr;
+  font: 600 9px "DM Sans", Arial, sans-serif;
+  letter-spacing: .16em;
+}
+
+.signature-kicker i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(200,164,106,.12), 0 0 22px rgba(200,164,106,.42);
+}
+
+.signature-copy h2 {
+  margin: 29px 0 18px;
+  color: #fff;
+  font-size: clamp(44px, 6.2vw, 82px);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -.055em;
+}
+
+.signature-headline-second {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+}
+
+.signature-headline-second em {
+  position: relative;
+  color: var(--gold);
+  font-style: normal;
+}
+
+.signature-headline-dot {
+  display: inline-block;
+  width: .13em;
+  height: .13em;
+  margin-right: .12em;
+  margin-bottom: .02em;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 .12em rgba(40,124,130,.17), 0 0 24px rgba(40,124,130,.5);
+  vertical-align: baseline;
+}
+
+.signature-copy > p {
+  max-width: 460px;
+  margin: 0;
+  color: rgba(255,255,255,.67);
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+.signature-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+  margin-top: 32px;
+}
+
+.signature-primary {
+  display: inline-flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  padding: 0 22px;
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  background: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  transition: color .3s ease, background .3s ease, transform .3s ease;
+}
+
+.signature-primary:hover {
+  color: #fff;
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+.signature-primary svg {
+  transition: transform .3s ease;
+}
+
+.signature-primary:hover svg {
+  transform: translate(-3px, -3px);
+}
+
+.signature-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,.82);
+  direction: ltr;
+  font: 500 12px "DM Sans", Arial, sans-serif;
+  transition: color .25s ease;
+}
+
+.signature-call:hover {
+  color: var(--gold);
+}
+
+.signature-call > span {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+}
+
+.signature-art {
+  position: relative;
+  min-width: 0;
+  min-height: 470px;
+  direction: ltr;
+}
+
+.signature-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.signature-art-index {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  color: rgba(255,255,255,.52);
+  font: 9px "DM Sans", Arial, sans-serif;
+  letter-spacing: .16em;
+}
+
+.signature-art-index span {
+  margin: 0 8px;
+  color: var(--gold);
+}
+
+.signature-art-caption {
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,.45);
+  font: 8px "DM Sans", Arial, sans-serif;
+  letter-spacing: .16em;
+}
+
+.signature-art-caption i {
+  width: 42px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.signature-art-stamp {
+  position: absolute;
+  top: 31%;
+  right: 3%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.65);
+  background: rgba(255,255,255,.035);
+  backdrop-filter: blur(12px);
+  font: 8px "DM Sans", Arial, sans-serif;
+  letter-spacing: .12em;
+}
+
+.signature-art-stamp svg {
+  position: static;
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+}
+
+.signature-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 70px 1fr 70px 1fr 36px;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 0 36px;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.signature-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 11px;
+  text-align: right;
+}
+
+.signature-step > span {
+  grid-row: span 2;
+  color: var(--gold);
+  font: 11px "DM Sans", Arial, sans-serif;
+}
+
+.signature-step > b {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.signature-step > i {
+  margin-top: 4px;
+  color: rgba(255,255,255,.48);
+  font-size: 9px;
+  font-style: normal;
+}
+
+.signature-step-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200,164,106,.1), rgba(200,164,106,.65), rgba(200,164,106,.1));
+}
+
+.signature-step-end {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(200,164,106,.5);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.signature-footer {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: #10262c;
+}
+
+.signature-footer::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--teal), transparent);
+  content: "";
+}
+
+.signature-footer-main {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr .55fr;
+  gap: 60px;
+  padding-top: 58px;
+  padding-bottom: 48px;
+  direction: rtl;
+}
+
+.signature-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signature-wordmark img {
+  width: 39px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.signature-wordmark > span {
+  color: #fff;
+  font: 600 36px/.9 "DM Sans", Arial, sans-serif;
+  letter-spacing: -.08em;
+}
+
+.signature-wordmark > span b {
+  color: var(--gold);
+}
+
+.signature-footer-brand > p {
+  margin: 15px 0 17px;
+  color: rgba(255,255,255,.68);
+  font-size: 11px;
+}
+
+.signature-footer-note {
+  color: rgba(255,255,255,.35);
+  direction: ltr;
+  font: 8px "DM Sans", Arial, sans-serif;
+  letter-spacing: .15em;
+}
+
+.signature-footer-label {
+  display: block;
+  margin: 5px 0 18px;
+  color: var(--gold);
+  direction: ltr;
+  font: 8px "DM Sans", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-align: right;
+}
+
+.signature-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signature-footer-contact > a {
+  display: grid;
+  grid-template-columns: 18px 1fr 15px;
+  align-items: center;
+  gap: 11px;
+  color: rgba(255,255,255,.68);
+  font-size: 10px;
+  line-height: 1.8;
+  transition: color .25s ease;
+}
+
+.signature-footer-contact > a > svg:first-child {
+  color: var(--teal);
+}
+
+.signature-footer-contact > a > svg:last-child {
+  color: var(--gold);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.signature-footer-contact > a:hover {
+  color: #fff;
+}
+
+.signature-footer-contact > a:hover > svg:last-child {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.signature-footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.signature-footer-nav > a,
+.signature-footer-nav > button {
+  padding: 0;
+  border: 0;
+  color: rgba(255,255,255,.65);
+  background: none;
+  font-size: 10px;
+  transition: color .25s ease;
+}
+
+.signature-footer-nav > a:hover,
+.signature-footer-nav > button:hover {
+  color: var(--gold);
+}
+
+.signature-footer-nav > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--gold);
+}
+
+.signature-footer-bottom {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.42);
+  font-size: 9px;
+}
+
+.signature-footer-bottom > a {
+  color: rgba(255,255,255,.62);
+  direction: ltr;
+  font: 9px "DM Sans", Arial, sans-serif;
+  transition: color .25s ease;
+}
+
+.signature-footer-bottom > a:hover {
+  color: var(--gold);
+}
+
+.signature-footer-coordinate {
+  color: rgba(255,255,255,.3);
+  direction: ltr;
+  font: 8px "DM Sans", Arial, sans-serif;
+  letter-spacing: .1em;
+}
+
+@media (max-width: 900px) {
+  .signature-hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .signature-art {
+    min-height: 390px;
+  }
+
+  .signature-copy h2 {
+    font-size: clamp(40px, 6vw, 62px);
+  }
+
+  .signature-footer-main {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 680px) {
+  .signature-close {
+    padding-top: 68px;
+  }
+
+  .signature-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .signature-copy {
+    padding: 0 0 8px;
+  }
+
+  .signature-kicker {
+    font-size: 8px;
+  }
+
+  .signature-copy h2 {
+    margin: 22px 0 12px;
+    font-size: clamp(43px, 11vw, 61px);
+  }
+
+  .signature-copy > p {
+    max-width: 390px;
+    font-size: 10px;
+  }
+
+  .signature-actions {
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .signature-primary {
+    min-height: 47px;
+    gap: 14px;
+    padding-inline: 17px;
+    font-size: 10px;
+  }
+
+  .signature-call {
+    font-size: 10px;
+  }
+
+  .signature-call > span {
+    width: 31px;
+    height: 31px;
+  }
+
+  .signature-art {
+    min-height: 270px;
+    margin: 0 -12px;
+  }
+
+  .signature-art-index {
+    top: 4%;
+    left: 8%;
+    font-size: 7px;
+  }
+
+  .signature-art-caption {
+    right: 5%;
+    bottom: 4%;
+    font-size: 6px;
+  }
+
+  .signature-art-caption i {
+    width: 23px;
+  }
+
+  .signature-art-stamp {
+    top: 23%;
+    right: 4%;
+    gap: 6px;
+    padding: 7px 9px;
+    font-size: 6px;
+  }
+
+  .signature-steps {
+    grid-template-columns: 1fr 22px 1fr 22px 1fr;
+    gap: 6px;
+    padding: 20px 0 25px;
+  }
+
+  .signature-step {
+    column-gap: 6px;
+  }
+
+  .signature-step > span {
+    font-size: 9px;
+  }
+
+  .signature-step > b {
+    font-size: 10px;
+  }
+
+  .signature-step > i {
+    font-size: 7px;
+  }
+
+  .signature-step-end {
+    display: none;
+  }
+
+  .signature-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 22px;
+    padding-top: 37px;
+    padding-bottom: 34px;
+  }
+
+  .signature-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .signature-footer-brand > p {
+    margin: 9px 0 11px;
+  }
+
+  .signature-footer-label {
+    margin-bottom: 13px;
+    font-size: 7px;
+  }
+
+  .signature-footer-contact {
+    gap: 11px;
+  }
+
+  .signature-footer-contact > a {
+    grid-template-columns: 15px 1fr 12px;
+    gap: 7px;
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .signature-footer-contact > a svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .signature-footer-nav {
+    gap: 12px;
+  }
+
+  .signature-footer-nav > a,
+  .signature-footer-nav > button {
+    font-size: 9px;
+  }
+
+  .signature-footer-bottom {
+    min-height: 62px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 7px 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 7px;
+  }
+
+  .signature-footer-coordinate {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .signature-copy h2 {
+    font-size: 40px;
+  }
+
+  .signature-steps {
+    gap: 4px;
+  }
+
+  .signature-step > i {
+    font-size: 6px;
+  }
+
+  .signature-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .signature-footer-brand {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-primary,
+  .signature-call,
+  .signature-footer-contact > a,
+  .signature-footer-nav > a,
+  .signature-footer-nav > button,
+  .signature-footer-bottom > a {
+    transition: none;
+  }
+}
