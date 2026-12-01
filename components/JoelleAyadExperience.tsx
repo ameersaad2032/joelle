@@ -11,16 +11,16 @@ import {
 } from "@/lib/content";
 
 const wp = "https://joellesc.iq/wp-content/uploads/2024/08/";
+const doctorPortraits = [
+  wp + "290_result.webp",
+  wp + "2432567_0_result.webp",
+  wp + "19_2024-638559030538666953-866_result.webp"
+];
 const clinicImages = [
   testimonials[0]?.image ?? cases[0].after,
   cases[0].after,
   testimonials[1]?.image ?? cases[1].after,
   doctorPortraits[0]
-];
-const doctorPortraits = [
-  wp + "290_result.webp",
-  wp + "2432567_0_result.webp",
-  wp + "19_2024-638559030538666953-866_result.webp"
 ];
 
 function Reveal({ children, className = "", delay = 0 }: {
