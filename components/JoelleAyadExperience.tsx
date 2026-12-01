@@ -86,7 +86,7 @@ export default function JoelleAyadExperience({
     <main className="ayad-joelle">
       <section className="aj-hero" id="home">
         <div className="aj-hero-image">
-          <img src={services[1]?.image ?? services[0].image} alt="" fetchPriority="high" />
+          <img src={gallery[0].src} alt="" fetchPriority="high" />
         </div>
         <div className="aj-hero-shade" />
         <div className="aj-hero-grid">
@@ -131,11 +131,55 @@ export default function JoelleAyadExperience({
         </div>
       </div>
 
+      <section className="aj-doctor section" id="team">
+        <div className="container">
+          <div className="aj-doctor-layout">
+            <Reveal className="aj-doctor-portrait">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeDoctorImage}
+                  src={doctorPortraits[activeDoctorImage]}
+                  alt="د. زيد جمال الكناني"
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45 }}
+                  loading="lazy"
+                />
+              </AnimatePresence>
+              <span>JOELLE / MEDICAL TEAM</span>
+            </Reveal>
+            <Reveal className="aj-doctor-copy" delay={0.12}>
+              <SectionNumber>01 — OUR SPECIALIST</SectionNumber>
+              <span className="aj-kicker aj-kicker-dark"><i /> الخبرة الطبية</span>
+              <h2>خبرة طبية<br /><em>تمنحك الثقة.</em></h2>
+              <h3>د. زيد جمال الكناني</h3>
+              <p>أخصائي طب أسنان · مركز جويل التخصصي</p>
+              <p className="aj-doctor-note">تعرف على الطبيب من خلال صوره ومواده الطبية المنشورة على الموقع الأصلي للمركز.</p>
+              <div className="aj-doctor-thumbs">
+                {doctorPortraits.map((src, index) => (
+                  <button
+                    key={src}
+                    type="button"
+                    className={activeDoctorImage === index ? "active" : ""}
+                    onClick={() => setActiveDoctorImage(index)}
+                    aria-label={`عرض صورة الطبيب ${index + 1}`}
+                    aria-pressed={activeDoctorImage === index}
+                  >
+                    <img src={src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="aj-intro section" id="about">
         <div className="container">
           <div className="aj-intro-top">
             <Reveal>
-              <SectionNumber>01 — ABOUT JOELLE</SectionNumber>
+              <SectionNumber>02 — ABOUT JOELLE</SectionNumber>
               <span className="aj-kicker aj-kicker-dark"><i /> من نحن</span>
               <h2>{siteContent.name}</h2>
             </Reveal>
@@ -146,7 +190,7 @@ export default function JoelleAyadExperience({
           </div>
           <div className="aj-intro-visual">
             <div className="aj-intro-image">
-              <img src={gallery[0].src} alt={gallery[0].label} loading="lazy" />
+              <img src={gallery[4].src} alt={gallery[4].label} loading="lazy" />
             </div>
             <div className="aj-intro-caption">
               <span>JOELLE / BAGHDAD</span>
@@ -175,7 +219,7 @@ export default function JoelleAyadExperience({
         <div className="aj-statement-bg" />
         <div className="container aj-statement-inner">
           <Reveal>
-            <SectionNumber>02 — OUR APPROACH</SectionNumber>
+            <SectionNumber>03 — OUR APPROACH</SectionNumber>
             <span className="aj-kicker"><i /> فلسفتنا في الرعاية</span>
             <h2>العناية بالتفاصيل<br /><em>تصنع الفرق.</em></h2>
             <p>{siteContent.servicesIntro.description}</p>
@@ -190,7 +234,7 @@ export default function JoelleAyadExperience({
         <div className="container">
           <div className="aj-section-heading">
             <Reveal>
-              <SectionNumber>03 — OUR SERVICES</SectionNumber>
+              <SectionNumber>04 — OUR SERVICES</SectionNumber>
               <span className="aj-kicker aj-kicker-dark"><i /> خدماتنا</span>
               <h2>كل ابتسامة لها<br /><em>حكاية مختلفة.</em></h2>
             </Reveal>
@@ -247,11 +291,34 @@ export default function JoelleAyadExperience({
         </div>
       </section>
 
+      
+
+      <section className="aj-technology section" id="technology">
+        <div className="container aj-tech-layout">
+          <Reveal className="aj-tech-image">
+            <img src={media + "ChatGPT-Image-Aug-10-2026-07_59_35-PM-1024x690.webp"} alt="تقنيات طب الأسنان" loading="lazy" />
+            <span>TECHNOLOGY &amp; CARE</span>
+          </Reveal>
+          <Reveal className="aj-tech-copy" delay={0.14}>
+            <SectionNumber>05 — DIGITAL EXPERIENCE</SectionNumber>
+            <span className="aj-kicker"><i /> التقنية والابتكار</span>
+            <h2>{siteContent.ai.title}</h2>
+            <p>{siteContent.ai.description}</p>
+            <ul>
+              {siteContent.ai.points.map((point) => (
+                <li key={point}><Check size={16} />{point}</li>
+              ))}
+            </ul>
+            <span className="aj-tech-disclaimer">هذه معلومات تعريفية عن الخدمة كما وردت في الموقع الأصلي؛ لا تمثل هذه المعاينة أداة تشخيص طبي فعلي.</span>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="aj-experience section" id="experience">
         <div className="container">
           <div className="aj-experience-heading">
             <Reveal>
-              <SectionNumber>04 — THE EXPERIENCE</SectionNumber>
+              <SectionNumber>06 — THE EXPERIENCE</SectionNumber>
               <span className="aj-kicker"><i /> تجربة جويل</span>
               <h2>مساحة صُممت<br /><em>لراحتك.</em></h2>
             </Reveal>
@@ -281,70 +348,7 @@ export default function JoelleAyadExperience({
         </div>
       </section>
 
-      <section className="aj-technology section" id="technology">
-        <div className="container aj-tech-layout">
-          <Reveal className="aj-tech-image">
-            <img src={media + "ChatGPT-Image-Aug-10-2026-07_59_35-PM-1024x690.webp"} alt="تقنيات طب الأسنان" loading="lazy" />
-            <span>TECHNOLOGY &amp; CARE</span>
-          </Reveal>
-          <Reveal className="aj-tech-copy" delay={0.14}>
-            <SectionNumber>05 — DIGITAL EXPERIENCE</SectionNumber>
-            <span className="aj-kicker"><i /> التقنية والابتكار</span>
-            <h2>{siteContent.ai.title}</h2>
-            <p>{siteContent.ai.description}</p>
-            <ul>
-              {siteContent.ai.points.map((point) => (
-                <li key={point}><Check size={16} />{point}</li>
-              ))}
-            </ul>
-            <span className="aj-tech-disclaimer">هذه معلومات تعريفية عن الخدمة كما وردت في الموقع الأصلي؛ لا تمثل هذه المعاينة أداة تشخيص طبي فعلي.</span>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="aj-doctor section" id="team">
-        <div className="container">
-          <div className="aj-doctor-layout">
-            <Reveal className="aj-doctor-portrait">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeDoctorImage}
-                  src={doctorPortraits[activeDoctorImage]}
-                  alt="د. زيد جمال الكناني"
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45 }}
-                  loading="lazy"
-                />
-              </AnimatePresence>
-              <span>JOELLE / MEDICAL TEAM</span>
-            </Reveal>
-            <Reveal className="aj-doctor-copy" delay={0.12}>
-              <SectionNumber>06 — MEDICAL EXPERTISE</SectionNumber>
-              <span className="aj-kicker aj-kicker-dark"><i /> الخبرة الطبية</span>
-              <h2>خبرة طبية<br /><em>تمنحك الثقة.</em></h2>
-              <h3>د. زيد جمال الكناني</h3>
-              <p>أخصائي طب أسنان · مركز جويل التخصصي</p>
-              <p className="aj-doctor-note">تعرف على الطبيب من خلال صوره ومواده الطبية المنشورة على الموقع الأصلي للمركز.</p>
-              <div className="aj-doctor-thumbs">
-                {doctorPortraits.map((src, index) => (
-                  <button
-                    key={src}
-                    type="button"
-                    className={activeDoctorImage === index ? "active" : ""}
-                    onClick={() => setActiveDoctorImage(index)}
-                    aria-label={`عرض صورة الطبيب ${index + 1}`}
-                    aria-pressed={activeDoctorImage === index}
-                  >
-                    <img src={src} alt="" loading="lazy" />
-                  </button>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      
 
       <section className="aj-cases section" id="cases">
         <div className="container">
@@ -361,7 +365,7 @@ export default function JoelleAyadExperience({
             </Reveal>
           </div>
           <div className="aj-case-stage">
-            <div className="aj-case-controls">
+            <div className="aj-case-controls" aria-label="اختر حالة للمقارنة">
               {cases.map((item, index) => (
                 <button
                   type="button"
@@ -371,7 +375,9 @@ export default function JoelleAyadExperience({
                   aria-label={`الحالة ${index + 1}`}
                   aria-pressed={activeCase === index}
                 >
-                  0{index + 1}
+                  <img src={item.after} alt="" loading="lazy" />
+                  <span>0{index + 1}</span>
+                  <small>{item.category}</small>
                 </button>
               ))}
             </div>
@@ -455,7 +461,17 @@ export default function JoelleAyadExperience({
         </div>
       </section>
 
-      <section className="aj-contact section" id="contact">
+            <section className="aj-payment section" id="payment">
+        <div className="container">
+          <div className="aj-payment-strip">
+            <div><span>{siteContent.payment.eyebrow}</span><strong>0%</strong></div>
+            <p>{siteContent.payment.title}</p>
+            <small>{siteContent.payment.note}</small>
+          </div>
+        </div>
+      </section>
+
+<section className="aj-contact section" id="contact">
         <div className="container">
           <div className="aj-contact-top">
             <Reveal>
@@ -485,11 +501,7 @@ export default function JoelleAyadExperience({
               <p>يسعدنا استقبال استفساراتكم</p>
             </div>
           </div>
-          <div className="aj-payment-strip">
-            <div><span>{siteContent.payment.eyebrow}</span><strong>0%</strong></div>
-            <p>{siteContent.payment.title}</p>
-            <small>{siteContent.payment.note}</small>
-          </div>
+
           <div className="aj-faq">
             <div className="aj-faq-heading">
               <span className="aj-kicker"><i /> الأسئلة الشائعة</span>
