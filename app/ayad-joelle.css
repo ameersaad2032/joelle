@@ -21,7 +21,7 @@
   color: var(--gold);
   direction: ltr;
   text-align: right;
-  font: 9px "Inter", Arial, sans-serif;
+  font: 9px "Manrope", Arial, sans-serif;
   letter-spacing: .18em;
 }
 .aj-kicker {
@@ -151,7 +151,7 @@
   color: rgba(246,244,239,.7);
   direction: ltr;
   writing-mode: vertical-rl;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .16em;
 }
 .aj-hero-side i {
@@ -174,7 +174,7 @@
 }
 .aj-hero-bottom span:nth-child(2) {
   direction: ltr;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "Manrope", Arial, sans-serif;
   letter-spacing: .16em;
 }
 .aj-hero-watermark {
@@ -184,7 +184,7 @@
   bottom: -20vh;
   color: rgba(246,244,239,.075);
   direction: ltr;
-  font: 700 clamp(260px, 45vw, 620px)/.8 "Inter", Arial, sans-serif;
+  font: 700 clamp(260px, 45vw, 620px)/.8 "Manrope", Arial, sans-serif;
   letter-spacing: -.12em;
   pointer-events: none;
 }
@@ -289,7 +289,7 @@
 }
 .aj-intro-caption span {
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .17em;
 }
 .aj-intro-caption strong {
@@ -303,7 +303,7 @@
   left: 24px;
   color: rgba(246,244,239,.2);
   direction: ltr;
-  font: 700 290px/.9 "Inter", Arial, sans-serif;
+  font: 700 290px/.9 "Manrope", Arial, sans-serif;
 }
 .aj-stat-row {
   display: grid;
@@ -321,7 +321,7 @@
 .aj-stat > span {
   color: var(--gold);
   direction: ltr;
-  font: 9px "Inter", Arial, sans-serif;
+  font: 9px "Manrope", Arial, sans-serif;
   letter-spacing: .12em;
 }
 .aj-stat strong {
@@ -329,7 +329,7 @@
   margin-top: 13px;
   color: var(--teal);
   direction: ltr;
-  font: 500 clamp(36px, 4vw, 56px)/1 "Inter", Arial, sans-serif;
+  font: 500 clamp(36px, 4vw, 56px)/1 "Manrope", Arial, sans-serif;
   letter-spacing: -.07em;
 }
 .aj-stat p {
@@ -384,7 +384,7 @@
   align-self: center;
   color: rgba(246,244,239,.65);
   direction: ltr;
-  font: 9px "Inter", Arial, sans-serif;
+  font: 9px "Manrope", Arial, sans-serif;
 }
 .aj-statement-side i { width: 34px; height: 1px; background: var(--gold); }
 
@@ -422,7 +422,7 @@
   display: block;
   color: var(--muted);
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .15em;
 }
 .aj-services-layout {
@@ -454,7 +454,7 @@
 .aj-service-item > span {
   color: var(--gold);
   direction: ltr;
-  font: 10px "Inter", Arial, sans-serif;
+  font: 10px "Manrope", Arial, sans-serif;
 }
 .aj-service-item strong {
   font-size: clamp(15px, 1.5vw, 20px);
@@ -476,7 +476,7 @@
 .aj-service-note > span {
   color: var(--teal);
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .16em;
 }
 .aj-service-note p {
@@ -520,7 +520,7 @@
   padding-bottom: 5px;
   color: var(--gold);
   direction: ltr;
-  font: 9px "Inter", Arial, sans-serif;
+  font: 9px "Manrope", Arial, sans-serif;
 }
 .aj-service-feature-caption h3 {
   margin: 0 0 7px;
@@ -597,7 +597,7 @@
   bottom: 16px;
   color: #F6F4EF;
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .13em;
 }
 .aj-gallery-ribbon {
@@ -631,7 +631,7 @@
   bottom: 20px;
   color: #F6F4EF;
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .17em;
 }
 .aj-tech-copy h2 {
@@ -697,7 +697,7 @@
   bottom: 18px;
   color: #F6F4EF;
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .16em;
   text-shadow: 0 1px 6px rgba(0,0,0,.45);
 }
@@ -765,7 +765,7 @@
 .aj-cases-count strong {
   color: var(--gold);
   direction: ltr;
-  font: 500 clamp(36px, 4.6vw, 64px)/1 "Inter", Arial, sans-serif;
+  font: 500 clamp(36px, 4.6vw, 64px)/1 "Manrope", Arial, sans-serif;
   letter-spacing: -.07em;
 }
 .aj-cases-count span { max-width: 180px; color: rgba(246,244,239,.6); font-size: 8px; text-align: left; }
@@ -788,7 +788,7 @@
   color: rgba(246,244,239,.6);
   background: transparent;
   direction: ltr;
-  font: 9px "Inter", Arial, sans-serif;
+  font: 9px "Manrope", Arial, sans-serif;
   transition: color .25s ease, background .25s ease;
 }
 .aj-case-controls button.active,
@@ -842,7 +842,7 @@
   padding: 8px 11px;
   color: #F6F4EF;
   background: rgba(23,45,51,.75);
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .13em;
   pointer-events: none;
 }
@@ -865,10 +865,10 @@
   gap: 20px;
   color: rgba(246,244,239,.56);
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .13em;
 }
-.aj-case-footer span:last-child { direction: rtl; font-family: "Noto Sans Arabic", Tahoma, sans-serif; letter-spacing: 0; }
+.aj-case-footer span:last-child { direction: rtl; font-family: "Alexandria", Tahoma, sans-serif; letter-spacing: 0; }
 
 .aj-testimonials { background: var(--paper); }
 .aj-testimonial-layout {
@@ -890,7 +890,7 @@
   bottom: 18px;
   color: #F6F4EF;
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .16em;
 }
 .aj-story-index {
@@ -898,7 +898,7 @@
   margin-top: 38px;
   color: var(--teal);
   direction: ltr;
-  font: 12px "Inter", Arial, sans-serif;
+  font: 12px "Manrope", Arial, sans-serif;
   letter-spacing: .14em;
 }
 .aj-story-index i { color: var(--muted); font-style: normal; }
@@ -970,7 +970,7 @@
   bottom: 18px;
   color: #F6F4EF;
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .15em;
 }
 .aj-journal-copy {
@@ -983,7 +983,7 @@
 .aj-journal-copy > span {
   color: var(--gold);
   direction: ltr;
-  font: 10px "Inter", Arial, sans-serif;
+  font: 10px "Manrope", Arial, sans-serif;
   letter-spacing: .15em;
 }
 .aj-journal-copy h3 {
@@ -1054,13 +1054,13 @@
 .aj-contact-item > span {
   color: var(--gold);
   direction: ltr;
-  font: 8px "Inter", Arial, sans-serif;
+  font: 8px "Manrope", Arial, sans-serif;
   letter-spacing: .17em;
 }
 .aj-contact-item > strong {
   color: #F6F4EF;
   direction: ltr;
-  font: 500 clamp(24px, 2.8vw, 36px) "Inter", Arial, sans-serif;
+  font: 500 clamp(24px, 2.8vw, 36px) "Manrope", Arial, sans-serif;
   letter-spacing: -.05em;
 }
 .aj-contact-item > p {
@@ -1095,7 +1095,7 @@
 .aj-payment-strip > div > strong {
   color: var(--gold);
   direction: ltr;
-  font: 500 38px "Inter", Arial, sans-serif;
+  font: 500 38px "Manrope", Arial, sans-serif;
 }
 .aj-payment-strip > p { margin: 0; color: #F6F4EF; font-size: 12px; }
 .aj-payment-strip > small { color: rgba(246,244,239,.52); font-size: 8px; line-height: 1.8; }
@@ -1129,7 +1129,7 @@
 .aj-faq-item > button > span {
   color: var(--gold);
   direction: ltr;
-  font: 9px "Inter", Arial, sans-serif;
+  font: 9px "Manrope", Arial, sans-serif;
 }
 .aj-faq-item > button > strong { font-size: 10px; font-weight: 500; line-height: 1.8; }
 .aj-faq-item > button > i { color: var(--gold); font-size: 19px; font-style: normal; }
@@ -1155,7 +1155,7 @@
 .aj-footer-brand {
   color: #F6F4EF;
   direction: ltr;
-  font: 700 28px "Inter", Arial, sans-serif;
+  font: 700 28px "Manrope", Arial, sans-serif;
   letter-spacing: -.08em;
 }
 .aj-footer-brand span { color: var(--gold); }
@@ -1352,3 +1352,53 @@
 }
 
 /* Preview release: AYAD-inspired JOELLE composition. */
+
+
+/* JOELLE editorial typography — distinctive Arabic display, refined Latin labels */
+.ayad-joelle {
+  font-family: var(--font-arabic);
+  font-optical-sizing: auto;
+}
+.ayad-joelle :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-arabic);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ayad-joelle :is(.aj-section-number, .aj-hero-bottom span:nth-child(2),
+  .aj-hero-side, .aj-intro-caption span, .aj-stat > span,
+  .aj-service-note > span, .aj-service-feature-caption > span,
+  .aj-gallery-main > span, .aj-gallery-side > div > span,
+  .aj-gallery-ribbon > div > span, .aj-tech-image > span,
+  .aj-doctor-portrait > span, .aj-cases-count strong,
+  .aj-case-controls button, .aj-case-footer, .aj-story-index,
+  .aj-testimonial-image > span, .aj-journal-image > span,
+  .aj-journal-copy > span, .aj-contact-item > span,
+  .aj-payment-strip > div > strong, .aj-footer-brand) {
+  font-family: var(--font-latin);
+  font-optical-sizing: auto;
+}
+.ayad-joelle .aj-kicker {
+  font-family: var(--font-arabic), var(--font-latin);
+  font-weight: 500;
+}
+.ayad-joelle .aj-hero-copy h1,
+.ayad-joelle .aj-statement-inner h2,
+.ayad-joelle .aj-intro-top h2,
+.ayad-joelle .aj-section-heading h2,
+.ayad-joelle .aj-experience-heading h2,
+.ayad-joelle .aj-tech-copy h2,
+.ayad-joelle .aj-doctor-copy h2,
+.ayad-joelle .aj-cases-heading h2,
+.ayad-joelle .aj-testimonial-copy h2,
+.ayad-joelle .aj-journal-copy h3,
+.ayad-joelle .aj-contact-top h2,
+.ayad-joelle .aj-faq-heading h3 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.ayad-joelle p,
+.ayad-joelle li,
+.ayad-joelle .aj-faq-item > button > strong {
+  font-weight: 400;
+}
