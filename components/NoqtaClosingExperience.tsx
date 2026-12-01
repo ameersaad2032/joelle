@@ -214,7 +214,7 @@ export default function NoqtaClosingExperience({
         <div className="container signature-footer-bottom">
           <span>© مركز جويل التخصصي 2026 · جميع الحقوق محفوظة</span>
           <a href="https://visiono-iq.com/" target="_blank" rel="noreferrer">Power By Visiono IQ</a>
-          <span className="signature-footer-coordinate">33°18' N · 44°21' E</span>
+          <span className="signature-footer-coordinate">JOELLE · SMILE CARE</span>
         </div>
       </footer>
     </>
