@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "مركز جويل التخصصي لطب وتجميل الأسنان",
   description:
     "مركز جويل التخصصي لطب وتجميل الأسنان — ابتسامتك تستحق رعاية الخبراء.",
-  metadataBase: new URL("https://joellesc.iq"),
+  metadataBase: new URL("https://ameersaad2032.github.io/joelle/"),
   openGraph: {
     title: "مركز جويل التخصصي لطب وتجميل الأسنان",
     description: "ابتسامتك تستحق رعاية الخبراء",
