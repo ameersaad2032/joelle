@@ -125,7 +125,7 @@ export default function CinematicChapters({
           </motion.div>
           <div className="chapter-service-shade" />
           <div className="chapter-service-content">
-            <span className="chapter-kicker"><span /> الفصل الثالث · خدماتنا</span>
+            <span className="chapter-kicker"><span /> الفصل الرابع · خدماتنا</span>
             <div className="chapter-service-number">0{activeService + 1}<i> / 0{services.length}</i></div>
             <h2>{service.title}</h2>
             <p>{service.description}</p>
@@ -149,7 +149,7 @@ export default function CinematicChapters({
             </button>
           </div>
           <div className="chapter-side-label">SERVICES · JOELLE</div>
-          <div className="chapter-number chapter-number-light"><strong>03</strong><span />06</div>
+          <div className="chapter-number chapter-number-light"  ><strong>05</strong><span />06</div>
         </motion.article>
 
         <motion.article
@@ -221,7 +221,7 @@ export default function CinematicChapters({
               </div>
             </motion.div>
           </div>
-          <div className="chapter-number chapter-number-dark"><strong>04</strong><span />06</div>
+          <div className="chapter-number chapter-number-dark"><strong>05</strong><span />06</div>
         </motion.article>
 
         <motion.article
@@ -289,7 +289,7 @@ export default function CinematicChapters({
             </button>
           </div>
           <div className="chapter-side-label">REAL STORIES · JOELLE</div>
-          <div className="chapter-number chapter-number-light"><strong>05</strong><span />06</div>
+          <div className="chapter-number chapter-number-light"><strong>06</strong><span />06</div>
         </motion.article>
 
         <div className="chapters-scroll-track" aria-hidden="true">
