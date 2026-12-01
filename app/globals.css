@@ -2037,3 +2037,19 @@ body {
     animation: none;
   }
 }
+
+
+/* The pinned stage needs a scroll runway for the three scenes. */
+.cinematic-journey {
+  height: 340vh;
+}
+
+@media (max-width: 760px) {
+  .cinematic-journey:not(.cinematic-reduced) {
+    height: 320vh;
+  }
+}
+
+.cinematic-journey.cinematic-reduced {
+  height: auto;
+}
