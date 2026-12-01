@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpLeft, Menu, X } from "lucide-react";
+import { ArrowUpLeft, Menu, X, Instagram, Facebook, Youtube, Music2, MapPin, Phone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import JoelleAyadExperience from "@/components/JoelleAyadExperience";
 import { siteContent } from "@/lib/content";
@@ -89,18 +89,33 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "الرئيسية", href: "#home" },
     { label: "عن جويل", href: "#about" },
-    { label: "الخدمات", href: "#services" },
-    { label: "الحالات", href: "#cases" },
-    { label: "الأطباء", href: "#team" },
+    { label: "خدماتنا", href: "#services" },
     { label: "التقنيات", href: "#technology" },
+    { label: "الطبيب", href: "#team" },
+    { label: "تجربة المركز", href: "#experience" },
+    { label: "قبل وبعد", href: "#cases" },
+    { label: "تجارب المراجعين", href: "#stories" },
     { label: "المقالات", href: "#journal" },
-    { label: "تواصل معنا", href: "#contact" }
+    { label: "تواصل", href: "#contact" }
   ];
 
   return (
     <div className="joelle-film-site">
+      <div className="joelle-utility-bar">
+        <div className="container joelle-utility-inner">
+          <div className="joelle-utility-details">
+            <span><MapPin size={13} /> بغداد · المنصور</span>
+            <a href={`tel:${siteContent.contact.phone}`}><Phone size={13} /> {siteContent.contact.phone}</a>
+          </div>
+          <div className="joelle-social-links" aria-label="حسابات مركز جويل">
+            <a href="https://www.instagram.com/joelle.dantal/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={14} /></a>
+            <a href="https://www.facebook.com/joelle.dantal" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={14} /></a>
+            <a href="https://www.tiktok.com/@zaidjamal1988" target="_blank" rel="noreferrer" aria-label="TikTok"><Music2 size={14} /></a>
+            <a href="https://www.youtube.com/@Dr_Zaid_Jamal11" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={14} /></a>
+          </div>
+        </div>
+      </div>
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#home" aria-label="Joelle home">
@@ -110,7 +125,7 @@ export default function Home() {
             />
             <span>
               <strong>joelle</strong>
-              <small>مركز جويل التخصصي</small>
+              <small>مركز جويل التخصصي لطب وتجميل الأسنان</small>
             </span>
           </a>
 
