@@ -96,7 +96,7 @@ export const services = [
     title: "تقويم الاسنان",
     description:
       "يحسن صحة الفم من خلال تسهيل تنظيف الأسنان واللثة، وتقليل مخاطر تسوس الأسنان وأمراض اللثة",
-    image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=900"
+    image: media + "sss2.webp"
   },
   {
     title: "تجميل الاسنان",
