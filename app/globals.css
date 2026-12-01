@@ -1272,3 +1272,768 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ================================================================
+   JOELLE CINEMATIC SCROLL JOURNEY
+   Uses the existing JOELLE design tokens only. No brand recoloring.
+================================================================ */
+
+.cinematic-journey {
+  position: relative;
+  background: var(--ink);
+  isolation: isolate;
+}
+
+.cinematic-stage {
+  position: sticky;
+  top: 88px;
+  height: calc(100svh - 88px);
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--cream);
+  isolation: isolate;
+}
+
+.cinematic-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+.cinematic-scene:not(.is-active) {
+  pointer-events: none;
+}
+
+.scene-opening {
+  color: #fff;
+  background: var(--ink);
+}
+
+.cinematic-opening-image,
+.achievement-image-wash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cinematic-opening-image img,
+.achievement-image-wash img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.cinematic-opening-image img {
+  filter: saturate(.82);
+}
+
+.cinematic-opening-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, rgba(23,45,51,.94) 0%, rgba(23,45,51,.76) 36%, rgba(23,45,51,.26) 76%, rgba(23,45,51,.12) 100%),
+    linear-gradient(0deg, rgba(23,45,51,.45), transparent 42%);
+}
+
+.cinematic-opening-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.35) .55px, transparent .55px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(90deg, transparent, black 60%);
+}
+
+.cinematic-opening-content {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 64px));
+  margin-inline: auto;
+  padding: 30px 0 55px;
+  text-align: right;
+}
+
+.cinematic-overline,
+.cinematic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-family: "DM Sans", "Noto Sans Arabic", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.cinematic-overline > span,
+.cinematic-eyebrow > span {
+  width: 38px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.cinematic-opening-content h1 {
+  max-width: 780px;
+  margin: 26px 0 18px;
+  color: #fff;
+  font-size: clamp(48px, 7.2vw, 94px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.cinematic-opening-content p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255,255,255,.84);
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 2.15;
+}
+
+.cinematic-opening-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 34px;
+}
+
+.cinematic-opening-actions .button {
+  min-width: 160px;
+  min-height: 54px;
+}
+
+.cinematic-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255,255,255,.78);
+  font-size: 11px;
+}
+
+.cinematic-scroll-cue svg {
+  animation: joelle-scroll-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes joelle-scroll-bob {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(4px); }
+}
+
+.cinematic-scene-index {
+  position: absolute;
+  z-index: 5;
+  left: 38px;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,.7);
+  direction: ltr;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.cinematic-scene-index strong {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.cinematic-scene-index > span {
+  width: 42px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.cinematic-opening-caption {
+  position: absolute;
+  right: 38px;
+  bottom: 34px;
+  color: rgba(255,255,255,.6);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+.scene-identity {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 7vw, 100px);
+  align-items: center;
+  padding: clamp(34px, 6vw, 80px) max(6vw, calc((100vw - 1180px) / 2));
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(40,124,130,.08), transparent 28%),
+    var(--cream);
+}
+
+.cinematic-identity-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 570px;
+}
+
+.cinematic-identity-copy .cinematic-eyebrow {
+  color: var(--teal);
+}
+
+.cinematic-identity-word {
+  display: block;
+  margin: 18px 0 -6px;
+  color: rgba(40,124,130,.12);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(54px, 8vw, 110px);
+  font-weight: 700;
+  letter-spacing: -.09em;
+  line-height: .95;
+}
+
+.cinematic-identity-copy h2 {
+  max-width: 520px;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.cinematic-identity-copy p {
+  max-width: 530px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(12px, 1.1vw, 14px);
+  line-height: 2.25;
+}
+
+.cinematic-identity-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  color: var(--teal-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cinematic-foot-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.cinematic-identity-visual {
+  position: relative;
+  min-height: min(62vh, 590px);
+  height: 100%;
+}
+
+.identity-image {
+  position: absolute;
+  overflow: hidden;
+  background: var(--teal-pale);
+  box-shadow: var(--shadow);
+}
+
+.identity-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.identity-image-main {
+  top: 0;
+  right: 7%;
+  width: 76%;
+  height: 88%;
+  border: 8px solid var(--paper);
+}
+
+.identity-image-secondary {
+  left: 0;
+  bottom: 0;
+  width: 39%;
+  height: 43%;
+  border: 7px solid var(--paper);
+  box-shadow: 0 18px 55px rgba(20,48,53,.16);
+}
+
+.identity-image-label {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 17px;
+  color: #fff;
+  background: var(--teal);
+  box-shadow: 0 12px 32px rgba(23,45,51,.18);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: .12em;
+  direction: ltr;
+}
+
+.identity-image-label svg {
+  color: var(--gold);
+}
+
+.cinematic-index-dark {
+  color: var(--muted);
+}
+
+.cinematic-index-dark strong {
+  color: var(--teal-dark);
+}
+
+.scene-achievements {
+  color: #fff;
+  background: var(--ink);
+}
+
+.achievement-image-wash {
+  opacity: .17;
+}
+
+.achievement-image-wash img {
+  filter: grayscale(1) saturate(.45);
+}
+
+.achievement-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, rgba(23,45,51,.98) 0%, rgba(23,45,51,.9) 54%, rgba(23,45,51,.72) 100%),
+    linear-gradient(0deg, rgba(21,91,99,.22), transparent);
+}
+
+.achievement-content {
+  position: relative;
+  z-index: 2;
+  width: min(1080px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 24px 0 50px;
+  text-align: right;
+}
+
+.cinematic-eyebrow-light {
+  color: var(--gold);
+}
+
+.achievement-content h2 {
+  margin: 20px 0 8px;
+  color: #fff;
+  font-size: clamp(38px, 5vw, 66px);
+  line-height: 1.35;
+  letter-spacing: -.04em;
+}
+
+.achievement-content h2 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.achievement-intro {
+  margin: 0;
+  color: rgba(255,255,255,.72);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.achievement-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(38px, 6vh, 66px);
+  border-top: 1px solid rgba(255,255,255,.2);
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.achievement-metric {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 30px;
+  border-left: 1px solid rgba(255,255,255,.16);
+}
+
+.achievement-metric:last-child {
+  border-left: 0;
+}
+
+.achievement-metric strong {
+  color: #fff;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(48px, 6vw, 78px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.07em;
+  direction: ltr;
+  text-align: right;
+}
+
+.achievement-metric strong small {
+  color: var(--gold);
+  font-size: .48em;
+  letter-spacing: 0;
+}
+
+.achievement-metric > span {
+  color: rgba(255,255,255,.78);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.achievement-footnote {
+  margin-top: 18px;
+  color: rgba(255,255,255,.55);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.achievement-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: gap .3s ease, color .3s ease;
+}
+
+.achievement-next:hover {
+  gap: 16px;
+  color: var(--gold);
+}
+
+.achievement-scroll-progress {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255,255,255,.15);
+}
+
+.achievement-scroll-progress span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.cinematic-scroll-track {
+  position: absolute;
+  z-index: 7;
+  left: 18px;
+  bottom: 92px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255,255,255,.54);
+  direction: ltr;
+  writing-mode: vertical-rl;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: .14em;
+  pointer-events: none;
+}
+
+.scroll-track-line {
+  display: block;
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(var(--gold), rgba(200,164,106,.12));
+}
+
+.scroll-track-end {
+  color: var(--gold);
+}
+
+.cinematic-reduced .cinematic-stage {
+  position: relative;
+  top: auto;
+  display: grid;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.cinematic-reduced .cinematic-scene {
+  position: relative;
+  inset: auto;
+  min-height: 75svh;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.cinematic-reduced .cinematic-scroll-track {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .scene-identity {
+    padding-inline: 42px;
+    gap: 34px;
+  }
+
+  .cinematic-identity-visual {
+    min-height: 480px;
+  }
+
+  .achievement-content {
+    width: calc(100% - 84px);
+  }
+}
+
+@media (max-width: 760px) {
+  .cinematic-stage {
+    top: 72px;
+    height: calc(100svh - 72px);
+    min-height: 570px;
+  }
+
+  .cinematic-opening-image img {
+    object-position: 58% center;
+  }
+
+  .cinematic-opening-shade {
+    background:
+      linear-gradient(0deg, rgba(23,45,51,.94) 0%, rgba(23,45,51,.76) 48%, rgba(23,45,51,.2) 100%),
+      linear-gradient(90deg, rgba(23,45,51,.18), transparent);
+  }
+
+  .cinematic-opening-content {
+    width: calc(100% - 40px);
+    padding: 0 0 30px;
+    margin-top: -12px;
+  }
+
+  .cinematic-overline,
+  .cinematic-eyebrow {
+    font-size: 8px;
+    letter-spacing: .1em;
+    gap: 8px;
+  }
+
+  .cinematic-overline > span,
+  .cinematic-eyebrow > span {
+    width: 24px;
+  }
+
+  .cinematic-opening-content h1 {
+    margin: 22px 0 14px;
+    font-size: clamp(39px, 10vw, 58px);
+    line-height: 1.4;
+  }
+
+  .cinematic-opening-content p {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .cinematic-opening-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+  }
+
+  .cinematic-opening-actions .button {
+    min-height: 48px;
+  }
+
+  .cinematic-scene-index {
+    left: 18px;
+    bottom: 16px;
+    gap: 7px;
+    font-size: 8px;
+  }
+
+  .cinematic-scene-index strong {
+    font-size: 17px;
+  }
+
+  .cinematic-scene-index > span {
+    width: 25px;
+  }
+
+  .cinematic-opening-caption {
+    right: 18px;
+    bottom: 20px;
+    font-size: 7px;
+  }
+
+  .scene-identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+    padding: 25px 22px 42px;
+  }
+
+  .cinematic-identity-word {
+    margin-top: 10px;
+    font-size: 53px;
+  }
+
+  .cinematic-identity-copy h2 {
+    margin-bottom: 9px;
+    font-size: clamp(23px, 6vw, 31px);
+    line-height: 1.45;
+  }
+
+  .cinematic-identity-copy p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-size: 10px;
+    line-height: 1.9;
+  }
+
+  .cinematic-identity-foot {
+    gap: 8px;
+    margin-top: 13px;
+    font-size: 9px;
+  }
+
+  .cinematic-identity-visual {
+    width: 100%;
+    min-height: 235px;
+    height: 34svh;
+    max-height: 290px;
+  }
+
+  .identity-image-main {
+    right: 8%;
+    width: 75%;
+    height: 88%;
+    border-width: 5px;
+  }
+
+  .identity-image-secondary {
+    width: 36%;
+    height: 44%;
+    border-width: 4px;
+  }
+
+  .identity-image-label {
+    right: 0;
+    bottom: 6%;
+    padding: 9px 11px;
+    font-size: 7px;
+  }
+
+  .cinematic-index-dark {
+    bottom: 13px;
+  }
+
+  .achievement-content {
+    width: calc(100% - 42px);
+    padding: 0 0 38px;
+  }
+
+  .achievement-content h2 {
+    margin: 15px 0 7px;
+    font-size: clamp(32px, 8vw, 44px);
+  }
+
+  .achievement-intro {
+    font-size: 11px;
+  }
+
+  .achievement-metrics {
+    margin-top: 30px;
+  }
+
+  .achievement-metric {
+    min-height: 118px;
+    gap: 8px;
+    padding: 12px 9px;
+  }
+
+  .achievement-metric strong {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+
+  .achievement-metric > span {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+
+  .achievement-footnote {
+    margin-top: 12px;
+    font-size: 8px;
+  }
+
+  .achievement-next {
+    margin-top: 17px;
+    font-size: 10px;
+  }
+
+  .cinematic-scroll-track {
+    left: 7px;
+    bottom: 72px;
+    font-size: 6px;
+  }
+
+  .scroll-track-line {
+    height: 25px;
+  }
+
+  .cinematic-reduced .cinematic-scene {
+    min-height: 80svh;
+  }
+}
+
+@media (max-width: 390px) {
+  .cinematic-stage {
+    min-height: 550px;
+  }
+
+  .cinematic-opening-content h1 {
+    font-size: 37px;
+  }
+
+  .achievement-content {
+    width: calc(100% - 34px);
+  }
+
+  .achievement-metric {
+    padding-inline: 6px;
+  }
+
+  .achievement-metric strong {
+    font-size: 32px;
+  }
+
+  .achievement-metric > span {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-scroll-cue svg {
+    animation: none;
+  }
+}
