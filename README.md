@@ -12,6 +12,14 @@ The visual language combines:
 - Editorial composition, architectural spacing, real clinic-published case imagery, and carefully paced motion.
 - Arabic-first typography with IBM Plex Sans Arabic and Inter.
 
+## Phase 2 enhancements
+- Sticky editorial header that changes tone after the hero.
+- Scroll-aware chapter rail on large screens.
+- Interactive patient starting-point guide that routes visitors to a relevant service without making a diagnosis.
+- Six selectable before/after cases using the exact image pairs published on the center's website.
+- Persistent mobile call / consultation dock.
+- Dentist structured data and preview-safe no-index metadata.
+
 ## Experience architecture
 
 1. Hero / first impression

@@ -46,3 +46,13 @@ The approved geometric JOELLE mark is retained. No generic tooth icon, gold 3D e
 - Active Theory: motion as a coherent interaction system, not decoration.
 
 These are references for craft and process, not visual templates to copy.
+
+
+## Phase 2 — Experience depth
+- A scroll-aware chapter rail makes the long-form journey legible without turning the header into a crowded menu.
+- The sticky header changes from the forest hero treatment to an ivory editorial bar after the opening scene.
+- A four-choice starting-point guide reduces the effort required to find a relevant service. It is a navigation aid, not a clinical assessment.
+- The case study module exposes all six original before/after pairs through thumbnail selection as well as direct comparison.
+- A persistent mobile action dock keeps calling and appointment enquiry within reach.
+- Doctor imagery is no longer duplicated between the about and specialist sections.
+- Structured metadata describes the verified center name, public contact information, and Baghdad locality. Preview indexing remains disabled until a production domain is connected.

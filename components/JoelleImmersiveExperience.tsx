@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTra
 const media = "https://joellesc.iq/wp-content/uploads/2024/08/";
 const contact = { phone: "07864489988", phoneDisplay: "0786 448 9988", email: "dr-zain.jamal@joellesc.iq", address: "بغداد · المنصور · مقابل مول المنصور · مجاور فرع جبار أبو الشربت", map: "https://maps.app.goo.gl/YuN22yhGQP3rZBz88" };
 const navigation = [
-  { label: "عن جويل", href: "#about" }, { label: "الخدمات", href: "#services" },
+  { label: "عن جويل", href: "#about" }, { label: "دليل البداية", href: "#pathfinder" }, { label: "الخدمات", href: "#services" },
   { label: "الخبرة الطبية", href: "#specialist" }, { label: "التقنيات", href: "#digital" },
   { label: "النتائج", href: "#cases" }, { label: "المعرفة", href: "#journal" }
 ];
@@ -21,6 +21,18 @@ const services = [
   { number: "02", title: "ابتسامة هوليود", en: "SMILE AESTHETICS", description: "تحسين مظهر الابتسامة مع مراعاة التناسق الطبيعي وشكل الأسنان والوجه.", image: media + "gg2.webp", note: "الجمال يبدأ من التوازن" },
   { number: "03", title: "تقويم الأسنان", en: "ORTHODONTICS", description: "تنظيم اصطفاف الأسنان وتحسين الإطباق بما يناسب الاحتياج الطبي لكل مراجع.", image: media + "sss2.webp", note: "كل حالة لها مسارها" },
   { number: "04", title: "تجميل الأسنان", en: "COSMETIC DENTISTRY", description: "عناية تجميلية تهتم بالتفاصيل الصغيرة التي تصنع فرقاً في مظهر الابتسامة.", image: media + "ee2.webp", note: "تفاصيل تصنع الفرق" }
+];
+const patientNeeds = [
+  { number: "01", title: "أفتقد سناً أو أكثر", en: "MISSING TOOTH", headline: "ابدأ من فهم خيارات التعويض.", description: "تعرّف على زراعة الأسنان، ثم ناقش مع الطبيب ملاءمتها لحالتك بعد تقييم اللثة والعظم وصحة الفم.", service: 0 },
+  { number: "02", title: "أرغب بترتيب أسناني", en: "ALIGN MY TEETH", headline: "التناسق يبدأ بخطة واضحة.", description: "اكتشف خدمة تقويم الأسنان، واسأل الطبيب عن الخيارات المتاحة والمدة المتوقعة بعد الفحص.", service: 2 },
+  { number: "03", title: "أريد تحسين ابتسامتي", en: "SMILE AESTHETICS", headline: "الجمال قرار يبدأ بالتوازن.", description: "تعرّف على خيارات تحسين مظهر الابتسامة، مع مراعاة شكل الأسنان واللثة والنتيجة الطبيعية المناسبة لك.", service: 1 },
+  { number: "04", title: "أهتم بتفاصيل أسناني", en: "DENTAL DETAILS", headline: "التفاصيل الصغيرة تستحق عناية.", description: "استكشف خدمات تجميل الأسنان، وناقش احتياجك مع الطبيب قبل اختيار أي إجراء.", service: 3 }
+];
+const chapterNavigation = [
+  { id: "home", label: "البداية" }, { id: "journey", label: "الرحلة" }, { id: "pathfinder", label: "دليل البداية" },
+  { id: "about", label: "عن المركز" }, { id: "services", label: "الخدمات" }, { id: "specialist", label: "الخبرة" },
+  { id: "digital", label: "التقنية" }, { id: "cases", label: "النتائج" }, { id: "journal", label: "المعرفة" },
+  { id: "faq", label: "الأسئلة" }, { id: "contact", label: "التواصل" }
 ];
 const cases = [
   { number: "01", before: media + "sss1.webp", after: media + "sss2.webp", title: "تناسق الابتسامة" },
@@ -91,6 +103,9 @@ export default function JoelleImmersiveExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [activeService, setActiveService] = useState(0);
+  const [activeNeed, setActiveNeed] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeCase, setActiveCase] = useState(0);
   const [comparison, setComparison] = useState(50);
   const [openFaq, setOpenFaq] = useState(0);
@@ -105,16 +120,33 @@ export default function JoelleImmersiveExperience() {
   const caseStudy = cases[activeCase] || cases[0];
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    const updateHeader = () => setIsScrolled(window.scrollY > 64);
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("scroll", updateHeader);
+    };
+  }, []);
+  useEffect(() => {
+    const sections = chapterNavigation.map((item) => document.getElementById(item.id)).filter((element): element is HTMLElement => Boolean(element));
+    if (!sections.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-24% 0px -58% 0px", threshold: [0, 0.12, 0.3, 0.55] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
   const nextCase = () => { setActiveCase((current) => (current + 1) % cases.length); setComparison(50); };
   const previousCase = () => { setActiveCase((current) => (current - 1 + cases.length) % cases.length); setComparison(50); };
 
-  return <main className="joelle-experience" dir="rtl">
+  return <main className="joelle-experience" dir="rtl" id="main-content">
+    <a className="jx-skip-link" href="#journey">تجاوز إلى المحتوى</a>
     <motion.div className="jx-progress" style={{ scaleX: pageProgress }} aria-hidden="true" />
     <div className="jx-grain" aria-hidden="true" />
-    <header className={"jx-header" + (menuOpen ? " menu-is-open" : "")}>
+    <header className={"jx-header" + (menuOpen ? " menu-is-open" : "") + (isScrolled ? " is-scrolled" : "")}>
       <div className="jx-header-inner">
         <a className="jx-brand" href="#home" aria-label="JOELLE — الصفحة الرئيسية"><span className="jx-brand-symbol"><img src="/joelle/brand/joelle-mark.svg" alt="" /></span><span className="jx-brand-type"><strong>JOELLE</strong><small>AESTHETIC DENTISTRY</small></span></a>
         <nav className={"jx-nav" + (menuOpen ? " is-open" : "")} aria-label="التنقل الرئيسي">
@@ -128,6 +160,13 @@ export default function JoelleImmersiveExperience() {
         </div>
       </div>
     </header>
+
+    <nav className="jx-chapter-rail" aria-label="فصول تجربة جويل">
+      <span className="jx-chapter-rail-title">JOURNEY</span>
+      {chapterNavigation.map((item, index) => <a key={item.id} href={"#" + item.id} className={activeSection === item.id ? "is-active" : ""} aria-label={item.label} aria-current={activeSection === item.id ? "location" : undefined}>
+        <i /><span>{String(index + 1).padStart(2, "0")} / {item.label}</span>
+      </a>)}
+    </nav>
 
     <section className="jx-hero" id="home" ref={heroRef}>
       <div className="jx-hero-backdrop" aria-hidden="true"><span className="jx-hero-orbit jx-hero-orbit-one" /><span className="jx-hero-orbit jx-hero-orbit-two" /><span className="jx-hero-point" /></div>
@@ -164,8 +203,28 @@ export default function JoelleImmersiveExperience() {
       <div className="jx-intro-foot"><span>CARE, IN BALANCE.</span><p>وضوح في القرار. عناية في التنفيذ. واهتمام يستمر.</p></div>
     </div></section>
 
+    <section className="jx-pathfinder jx-section" id="pathfinder"><div className="jx-container">
+      <Reveal><SectionHeading number="02A" eyebrow="FIND YOUR STARTING POINT" title={<>لنحدد نقطة<br /><em>البداية المناسبة.</em></>} description="اختر ما يشغلك الآن. سنوجّهك إلى الخدمة الأقرب لاهتمامك لتتعرف عليها، ثم تناقش التفاصيل مع الطبيب المختص." /></Reveal>
+      <div className="jx-pathfinder-layout">
+        <div className="jx-path-options" role="group" aria-label="اختر ما تريد البدء به">
+          {patientNeeds.map((need, index) => <button key={need.number} className={"jx-path-option" + (activeNeed === index ? " is-active" : "")} onClick={() => setActiveNeed(index)} aria-pressed={activeNeed === index}>
+            <span>{need.number}</span><strong>{need.title}</strong><small>{need.en}</small><i><ArrowUpLeft size={17} /></i>
+          </button>)}
+        </div>
+        <div className="jx-path-result" aria-live="polite">
+          <div className="jx-path-result-top"><span>YOUR STARTING POINT</span><strong>{patientNeeds[activeNeed].number}</strong></div>
+          <h3>{patientNeeds[activeNeed].headline}</h3>
+          <p>{patientNeeds[activeNeed].description}</p>
+          <div className="jx-path-result-bottom"><span>RELATED SERVICE / {services[patientNeeds[activeNeed].service].en}</span>
+            <button onClick={() => { setActiveService(patientNeeds[activeNeed].service); document.getElementById("services")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>استكشف الخدمة <ArrowUpLeft size={17} /></button>
+          </div>
+        </div>
+      </div>
+      <p className="jx-pathfinder-note">هذا الدليل يساعدك على استكشاف الخدمات فقط، ولا يُعد تشخيصاً أو توصية علاجية. يحدد الطبيب الخيار المناسب بعد الفحص.</p>
+    </div></section>
+
     <section className="jx-about jx-section" id="about"><div className="jx-container jx-about-layout">
-      <Reveal className="jx-about-visual"><div className="jx-about-photo"><img src={media + "290_result.webp"} alt="د. زيد جمال الكناني في بيئة العمل الطبية" loading="lazy" /></div><div className="jx-about-photo-caption"><span>JOELLE / CLINICAL CARE</span><i /></div><div className="jx-about-index">02<span> / THE PEOPLE BEHIND THE CARE</span></div></Reveal>
+      <Reveal className="jx-about-visual"><div className="jx-about-photo"><img src={media + "2432567_0_result.webp"} alt="د. زيد جمال الكناني في بيئة العمل الطبية" loading="lazy" /></div><div className="jx-about-photo-caption"><span>JOELLE / CLINICAL CARE</span><i /></div><div className="jx-about-index">02<span> / THE PEOPLE BEHIND THE CARE</span></div></Reveal>
       <div className="jx-about-copy"><Reveal>
         <SectionHeading number="02" eyebrow="ABOUT JOELLE" title={<>رعاية متخصصة،<br /><em>بفهم إنساني.</em></>} description="مركز جويل التخصصي لطب وتجميل الأسنان يقدم خدمات العناية بالأسنان والتجميل من خلال فريق طبي متخصص وتقنيات وأجهزة طبية." />
         <p className="jx-about-note">نؤمن أن القرار الطبي الجيد يبدأ بالاستماع، وأن النتيجة الأجمل هي التي تحترم صحة الفم وتفاصيل كل ابتسامة.</p>
@@ -222,6 +281,11 @@ export default function JoelleImmersiveExperience() {
         </div>
         <div className="jx-case-stage-bottom"><span>اسحب المؤشر للمقارنة</span><div className="jx-case-controls"><button onClick={previousCase} aria-label="الحالة السابقة"><ArrowRight size={18} /></button><button onClick={nextCase} aria-label="الحالة التالية"><ArrowLeft size={18} /></button></div><span>صور منشورة من المركز</span></div>
       </div>
+      <div className="jx-case-thumbnails" aria-label="اختر حالة للمقارنة">
+        {cases.map((item, index) => <button key={item.number} className={activeCase === index ? "is-active" : ""} onClick={() => { setActiveCase(index); setComparison(50); }} aria-pressed={activeCase === index} aria-label={"عرض الحالة " + item.number}>
+          <img src={item.after} alt="" loading="lazy" /><span>{item.number}</span>
+        </button>)}
+      </div>
       <p className="jx-case-note">النتائج تختلف من شخص إلى آخر بحسب الحالة وخطة العلاج. الصور المعروضة لأغراض التعريف بأعمال المركز.</p>
     </div></section>
 
@@ -268,6 +332,10 @@ export default function JoelleImmersiveExperience() {
       <div className="jx-footer-links"><a href="#about">عن المركز</a><a href="#services">الخدمات</a><a href="#cases">النتائج</a><a href="#contact">تواصل معنا</a></div>
       <span className="jx-copyright">© JOELLE · BAGHDAD · 2026</span>
     </div></footer>
+    <div className="jx-mobile-dock" role="group" aria-label="إجراءات التواصل السريعة">
+      <a href="tel:+9647864489988"><Phone size={17} /> اتصال مباشر</a>
+      <button onClick={() => setBookingOpen(true)}>احجز استشارة <ArrowUpLeft size={17} /></button>
+    </div>
     <AppointmentDialog open={bookingOpen} onClose={() => setBookingOpen(false)} />
   </main>;
 }
