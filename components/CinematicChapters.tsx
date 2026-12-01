@@ -149,7 +149,7 @@ export default function CinematicChapters({
             </button>
           </div>
           <div className="chapter-side-label">SERVICES · JOELLE</div>
-          <div className="chapter-number chapter-number-light"  ><strong>05</strong><span />06</div>
+          <div className="chapter-number chapter-number-light"><strong>04</strong><span />06</div>
         </motion.article>
 
         <motion.article
