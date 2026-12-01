@@ -219,7 +219,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
 
       <section className="jj-founder jj-section" id="doctor">
         <div className="jj-container">
-          <SectionHead number="01" eyebrow="THE SPECIALIST / الخبرة الطبية" title={<>الخبرة الطبية<br /><em>تمنحك الثقة.</em></>} />
+          <Reveal><SectionHead number="01" eyebrow="THE SPECIALIST / الخبرة الطبية" title={<>الخبرة الطبية<br /><em>تمنحك الثقة.</em></>} /></Reveal>
           <div className="jj-founder-grid">
             <Reveal className="jj-founder-image">
               <AnimatePresence mode="wait">
@@ -257,13 +257,13 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
 
       <section className="jj-about jj-section" id="about">
         <div className="jj-container">
-          <SectionHead number="02" eyebrow="ABOUT JOELLE / عن المركز" title={<>رعاية متخصصة،<br /><em>واهتمام بالتفاصيل.</em></>} description={siteContent.servicesIntro.description} />
-          <div className="jj-about-visual">
+          <Reveal><SectionHead number="02" eyebrow="ABOUT JOELLE / عن المركز" title={<>رعاية متخصصة،<br /><em>واهتمام بالتفاصيل.</em></>} description={siteContent.servicesIntro.description} /></Reveal>
+          <Reveal className="jj-about-visual">
             <div className="jj-about-image"><img src={clinicImages[1]} alt="إحدى حالات تجميل الأسنان المنشورة من مركز جويل" loading="lazy" /></div>
             <div className="jj-about-caption"><span>JOELLE / BAGHDAD</span><strong>{siteContent.name}</strong></div>
             <div className="jj-about-seal">J<span>·</span></div>
-          </div>
-          <div className="jj-stats">
+          </Reveal>
+          <Reveal className="jj-stats">
             {siteContent.stats.map((stat, index) => (
               <div className="jj-stat" key={stat.label}>
                 <span>0{index + 1}</span><strong>{stat.value}</strong><p>{stat.label}</p>
@@ -272,14 +272,14 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
             <div className="jj-stat">
               <span>04</span><strong>5000+</strong><p>{siteContent.cases.count}</p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="jj-services jj-section" id="services">
         <div className="jj-container">
-          <SectionHead number="03" eyebrow="OUR SERVICES / خدماتنا" title={<>كل ابتسامة لها<br /><em>حكاية مختلفة.</em></>} description={siteContent.servicesIntro.title} />
-          <div className="jj-services-layout">
+          <Reveal><SectionHead number="03" eyebrow="OUR SERVICES / خدماتنا" title={<>كل ابتسامة لها<br /><em>حكاية مختلفة.</em></>} description={siteContent.servicesIntro.title} /></Reveal>
+          <Reveal className="jj-services-layout">
             <div className="jj-service-menu">
               {services.map((item, index) => (
                 <button key={item.title} className={activeService === index ? "jj-service-row is-active" : "jj-service-row"} onClick={() => setActiveService(index)} aria-pressed={activeService === index}>
@@ -302,14 +302,14 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
                 <button onClick={onBook} aria-label="احجز استشارة لهذه الخدمة"><ArrowUpLeft size={19} /></button>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="jj-hotline">
         <div className="jj-hotline-image"><img src={clinicImages[2]} alt="ابتسامة من أعمال مركز جويل" loading="lazy" /></div>
         <div className="jj-hotline-shade" />
-        <div className="jj-container jj-hotline-content">
+        <Reveal className="jj-container jj-hotline-content">
           <span className="jj-eyebrow"><i /> {siteContent.hotline.eyebrow}</span>
           <h2>{siteContent.hotline.title}</h2>
           <p>{siteContent.hotline.description}</p>
@@ -318,7 +318,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
             <div><span>CALL / HOTLINE</span><strong>{siteContent.hotline.number}</strong></div>
             <a href={`tel:${siteContent.hotline.number}`}>اتصل الآن <ArrowUpLeft size={18} /></a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="jj-technology jj-section" id="technology">
@@ -338,12 +338,12 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
 
       <section className="jj-gallery jj-section" id="experience">
         <div className="jj-container">
-          <SectionHead number="05" eyebrow="THE JOELLE EXPERIENCE / تجربة المركز" title={<>تفاصيل تصنع<br /><em>تجربة مختلفة.</em></>} description="اكتشف تجربة مركز جويل من خلال الخدمات والصور المنشورة على الموقع الأصلي." />
-          <div className="jj-gallery-grid">
+          <Reveal><SectionHead number="05" eyebrow="THE JOELLE EXPERIENCE / تجربة المركز" title={<>تفاصيل تصنع<br /><em>تجربة مختلفة.</em></>} description="اكتشف تجربة مركز جويل من خلال الخدمات والصور المنشورة على الموقع الأصلي." /></Reveal>
+          <Reveal className="jj-gallery-grid">
             <figure className="jj-gallery-large"><img src={clinicImages[0]} alt="ابتسامة من مراجعي مركز جويل" loading="lazy" /><figcaption><span>01 / JOELLE SMILES</span><strong>ابتسامات مراجعي جويل</strong></figcaption></figure>
             <figure><img src={clinicImages[1]} alt="نتيجة علاج منشورة من مركز جويل" loading="lazy" /><figcaption><span>02 / REAL RESULTS</span><strong>نتائج من أعمال المركز</strong></figcaption></figure>
             <figure><img src={clinicImages[2]} alt="صورة لحالة أسنان منشورة من مركز جويل" loading="lazy" /><figcaption><span>03 / CASE DETAIL</span><strong>تفاصيل الحالات</strong></figcaption></figure>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -404,8 +404,8 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
 
       <section className="jj-stories jj-section" id="stories">
         <div className="jj-container">
-          <SectionHead number="07" eyebrow="PATIENT STORIES / تجارب المراجعين" title={<>قصص نجاح،<br /><em>وابتسامات جديدة.</em></>} description={siteContent.stories.description} />
-          <div className="jj-story-feature">
+          <Reveal><SectionHead number="07" eyebrow="PATIENT STORIES / تجارب المراجعين" title={<>قصص نجاح،<br /><em>وابتسامات جديدة.</em></>} description={siteContent.stories.description} /></Reveal>
+          <Reveal className="jj-story-feature">
             <AnimatePresence mode="wait">
               <motion.div key={activeStory} className="jj-story-image" initial={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }} exit={{ opacity: 0 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}>
                 <img src={story.image} alt="من قصص وتجارب مراجعي مركز جويل" loading="lazy" />
@@ -423,14 +423,14 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
               </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="jj-journal jj-section" id="journal">
         <div className="jj-container">
-          <SectionHead number="08" eyebrow="THE JOURNAL / المعرفة الطبية" title={<>المعرفة الطبية<br /><em>جزء من الرعاية.</em></>} description={siteContent.blog.description} />
-          <div className="jj-journal-feature">
+          <Reveal><SectionHead number="08" eyebrow="THE JOURNAL / المعرفة الطبية" title={<>المعرفة الطبية<br /><em>جزء من الرعاية.</em></>} description={siteContent.blog.description} /></Reveal>
+          <Reveal className="jj-journal-feature">
             <AnimatePresence mode="wait">
               <motion.div key={activeArticle + "-image"} className="jj-journal-image" initial={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }} exit={{ opacity: 0 }} transition={{ duration: .6 }}>
                 <img src={article.image} alt="" loading="lazy" />
@@ -448,12 +448,12 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
               </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="jj-payment jj-section" id="payment">
-        <div className="jj-container jj-payment-grid">
+        <Reveal className="jj-container jj-payment-grid">
           <div className="jj-payment-image"><img src={wp + "New-Project-30-1024x576.webp"} alt="Qi Card" loading="lazy" /></div>
           <div className="jj-payment-copy">
             <span className="jj-eyebrow">PAYMENT / خطط الدفع</span>
@@ -461,19 +461,19 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
             <h2>{siteContent.payment.title}</h2>
             <p>{siteContent.payment.description}</p>
             <small>{siteContent.payment.note}</small>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="jj-contact jj-section" id="contact">
         <div className="jj-container">
-          <SectionHead number="09" eyebrow="YOUR NEXT STEP / تواصل معنا" title={<>ابتسامتك القادمة<br /><em>تبدأ من هنا.</em></>} description={siteContent.hotline.description} />
-          <div className="jj-contact-grid">
+          <Reveal><SectionHead number="09" eyebrow="YOUR NEXT STEP / تواصل معنا" title={<>ابتسامتك القادمة<br /><em>تبدأ من هنا.</em></>} description={siteContent.hotline.description} /></Reveal>
+          <Reveal className="jj-contact-grid">
             <div><span>PHONE / CALL</span><strong>{siteContent.contact.phone}</strong><a href={`tel:${siteContent.contact.phone}`}>اتصل بنا <ArrowUpLeft size={15} /></a></div>
             <div><span>VISIT JOELLE</span><p><MapPin size={16} />{siteContent.contact.address}</p><a href={siteContent.contact.map} target="_blank" rel="noreferrer">افتح الموقع على الخريطة <ArrowUpRight size={15} /></a></div>
             <div><span>EMAIL</span><a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a><p>يسعدنا استقبال استفساراتكم</p></div>
-          </div>
-          <div className="jj-faq">
+          </Reveal>
+          <Reveal className="jj-faq">
             <div><span className="jj-eyebrow">QUESTIONS / الاستفسارات</span><h3>الأسئلة الشائعة</h3></div>
             <div className="jj-faq-list">
               {faqs.map((faq, index) => (
@@ -487,7 +487,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
           <footer className="jj-footer">
             <a href="#home">joelle<span>.</span></a>
             <span>مركز جويل التخصصي لطب وتجميل الأسنان</span>
