@@ -36,6 +36,8 @@ export default function CinematicJourney({
   const achievementOpacity = useTransform(scrollYProgress, [0.60, 0.70, 1], [0, 1, 1]);
   const achievementY = useTransform(scrollYProgress, [0.60, 0.70], [32, 0]);
   const achievementImageScale = useTransform(scrollYProgress, [0.62, 1], [1.12, 1]);
+  const identitySecondaryY = useTransform(scrollYProgress, [0.28, 0.68], [26, -18]);
+  const achievementProgress = useTransform(scrollYProgress, [0.60, 1], [0, 100]);
 
   const satisfactionMotion = useTransform(scrollYProgress, [0.68, 0.88], [0, 100]);
   const guaranteeMotion = useTransform(scrollYProgress, [0.70, 0.91], [0, 100]);
@@ -160,7 +162,7 @@ export default function CinematicJourney({
             </motion.div>
             <motion.div
               className="identity-image identity-image-secondary"
-              style={reduceMotion ? { y: 0 } : { y: useTransform(scrollYProgress, [0.28, 0.68], [26, -18]) }}
+              style={reduceMotion ? { y: 0 } : { y: identitySecondaryY }}
             >
               <img
                 src={services[3].image}
@@ -219,7 +221,7 @@ export default function CinematicJourney({
             <strong>03</strong><span />03
           </div>
           <div className="achievement-scroll-progress">
-            <span style={{ width: reduceMotion ? "100%" : undefined }} />
+            <motion.span style={reduceMotion ? { width: "100%" } : { width: achievementProgress }} />
           </div>
         </motion.article>
       </div>
