@@ -54,6 +54,7 @@ img { display: block; max-width: 100%; }
 .main-nav a:hover::after { width: 100%; }
 .button { border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 49px; padding: 0 22px; border-radius: 3px; font-size: 12px; font-weight: 700; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
 .button:hover { transform: translateY(-2px); }
+.button:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
 .button-primary { background: var(--teal); color: white; box-shadow: 0 9px 24px rgba(40,124,130,.2); }
 .button-primary:hover { background: var(--teal-dark); box-shadow: 0 13px 28px rgba(40,124,130,.26); }
 .button-dark { background: var(--ink); color: white; }
