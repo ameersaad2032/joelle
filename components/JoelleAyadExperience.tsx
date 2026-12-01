@@ -1,21 +1,21 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight,
   Check, MapPin, Phone, Sparkles
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   articles, cases, faqs, services, siteContent, testimonials
 } from "@/lib/content";
 
 const wp = "https://joellesc.iq/wp-content/uploads/2024/08/";
 const clinicImages = [
-  "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=85&w=1800",
-  "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=85&w=1400",
-  "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=85&w=1400",
-  "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=85&w=1400"
+  testimonials[0]?.image ?? cases[0].after,
+  cases[0].after,
+  testimonials[1]?.image ?? cases[1].after,
+  doctorPortraits[0]
 ];
 const doctorPortraits = [
   wp + "290_result.webp",
@@ -30,10 +30,10 @@ function Reveal({ children, className = "", delay = 0 }: {
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduced ? 0 : 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={reduced ? false : { opacity: 0, y: 34, filter: "blur(9px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: reduced ? 0 : 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -63,17 +63,35 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
   const [activeStory, setActiveStory] = useState(0);
   const [activeArticle, setActiveArticle] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const casesRef = useRef<HTMLElement>(null);
   const service = services[activeService] ?? services[0];
-  const selectedCase = cases[activeCase] ?? cases[0];
   const story = testimonials[activeStory] ?? testimonials[0];
   const article = articles[activeArticle] ?? articles[0];
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress: pageProgress } = useScroll();
+  const smoothPageProgress = useSpring(pageProgress, { stiffness: 90, damping: 24, restDelta: 0.001 });
+  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroImageY = useTransform(heroProgress, [0, 1], ["0%", "18%"]);
+  const heroImageScale = useTransform(heroProgress, [0, 1], [1, 1.18]);
+  const heroCopyY = useTransform(heroProgress, [0, 1], [0, -92]);
+  const { scrollYProgress: caseProgress } = useScroll({ target: casesRef, offset: ["start start", "end end"] });
+  const smoothCaseProgress = useSpring(caseProgress, { stiffness: 85, damping: 24, restDelta: 0.001 });
+  const caseTrackX = useTransform(caseProgress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "-83.333%"]);
+
+  useMotionValueEvent(caseProgress, "change", (latest) => {
+    const next = Math.min(cases.length - 1, Math.floor(latest * cases.length));
+    setActiveCase((current) => current === next ? current : next);
+  });
 
   return (
     <main className="joelle-journey">
-      <section className="jj-hero" id="home">
-        <div className="jj-hero-photo">
-          <img src={clinicImages[0]} alt="بيئة عيادة أسنان حديثة" fetchPriority="high" />
-        </div>
+      <motion.div className="jj-scroll-progress" style={{ scaleX: smoothPageProgress }} />
+      <section ref={heroRef} className="jj-hero" id="home">
+        <motion.div className="jj-hero-photo" style={{ y: heroImageY, scale: heroImageScale }}>
+          <img src={clinicImages[0]} alt="إحدى ابتسامات مراجعي مركز جويل" fetchPriority="high" />
+        </motion.div>
         <div className="jj-hero-overlay" />
         <div className="jj-hero-content">
           <div className="jj-hero-topline">
@@ -81,7 +99,10 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
             <span>بغداد · العراق</span>
           </div>
           <div className="jj-hero-main">
-            <Reveal className="jj-hero-copy">
+            <motion.div className="jj-hero-copy" style={{ y: heroCopyY }}
+              initial={reduced ? false : { opacity: 0, y: 42, filter: "blur(12px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: reduced ? 0 : 1.15, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
               <span className="jj-eyebrow"><i /> مركز جويل التخصصي لطب وتجميل الأسنان</span>
               <h1>{siteContent.hero.title}</h1>
               <p>{siteContent.hero.description}</p>
@@ -89,12 +110,15 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
                 <button className="jj-button jj-button-light" onClick={onBook}>احجز موعدك <ArrowUpLeft size={17} /></button>
                 <a href="#about" className="jj-hero-link">اكتشف المركز <ArrowDown size={16} /></a>
               </div>
-            </Reveal>
-            <div className="jj-hero-aside">
+            </motion.div>
+            <motion.div className="jj-hero-aside"
+              initial={reduced ? false : { opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: reduced ? 0 : 0.9, delay: 0.65 }}>
               <span className="jj-hero-aside-mark">J.</span>
               <span>CARE · SCIENCE · CONFIDENCE</span>
               <strong>01 <i /> 10</strong>
-            </div>
+            </motion.div>
           </div>
           <div className="jj-hero-bottom">
             <span>JOELLE / BAGHDAD</span>
@@ -158,7 +182,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
         <div className="jj-container">
           <SectionHead number="02" eyebrow="ABOUT JOELLE / عن المركز" title={<>رعاية متخصصة،<br /><em>واهتمام بالتفاصيل.</em></>} description={siteContent.servicesIntro.description} />
           <div className="jj-about-visual">
-            <div className="jj-about-image"><img src={clinicImages[1]} alt="رعاية واستشارة طب الأسنان" loading="lazy" /></div>
+            <div className="jj-about-image"><img src={clinicImages[1]} alt="إحدى حالات تجميل الأسنان المنشورة من مركز جويل" loading="lazy" /></div>
             <div className="jj-about-caption"><span>JOELLE / BAGHDAD</span><strong>{siteContent.name}</strong></div>
             <div className="jj-about-seal">J<span>·</span></div>
           </div>
@@ -189,7 +213,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
             </div>
             <div className="jj-service-feature">
               <AnimatePresence mode="wait">
-                <motion.div key={service.image} className="jj-service-image" initial={{ opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .45 }}>
+                <motion.div key={service.image} className="jj-service-image" initial={{ opacity: 0, scale: 1.045, clipPath: "inset(0 0 0 100%)" }} animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0 0)" }} exit={{ opacity: 0, scale: .985, clipPath: "inset(0 100% 0 0)" }} transition={{ duration: .72, ease: [0.22, 1, 0.36, 1] }}>
                   <img src={service.image} alt={service.title} loading="lazy" />
                 </motion.div>
               </AnimatePresence>
@@ -205,7 +229,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
       </section>
 
       <section className="jj-hotline">
-        <div className="jj-hotline-image"><img src={clinicImages[2]} alt="رعاية الأسنان" loading="lazy" /></div>
+        <div className="jj-hotline-image"><img src={clinicImages[2]} alt="ابتسامة من أعمال مركز جويل" loading="lazy" /></div>
         <div className="jj-hotline-shade" />
         <div className="jj-container jj-hotline-content">
           <span className="jj-eyebrow"><i /> {siteContent.hotline.eyebrow}</span>
@@ -222,7 +246,7 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
       <section className="jj-technology jj-section" id="technology">
         <div className="jj-container jj-tech-grid">
           <Reveal className="jj-tech-image">
-            <img src={clinicImages[3]} alt="تقنيات طب الأسنان" loading="lazy" />
+            <img src={clinicImages[3]} alt="صورة من محتوى مركز جويل" loading="lazy" />
             <span>TECHNOLOGY / JOELLE</span>
           </Reveal>
           <Reveal className="jj-tech-copy" delay={0.12}>
@@ -238,32 +262,65 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
         <div className="jj-container">
           <SectionHead number="05" eyebrow="THE JOELLE EXPERIENCE / تجربة المركز" title={<>تفاصيل تصنع<br /><em>تجربة مختلفة.</em></>} description="اكتشف تجربة مركز جويل من خلال الخدمات والصور المنشورة على الموقع الأصلي." />
           <div className="jj-gallery-grid">
-            <figure className="jj-gallery-large"><img src={clinicImages[0]} alt="بيئة علاج الأسنان" loading="lazy" /><figcaption><span>01 / CARE</span><strong>رعاية متخصصة</strong></figcaption></figure>
-            <figure><img src={clinicImages[1]} alt="استشارة طب الأسنان" loading="lazy" /><figcaption><span>02 / CONSULTATION</span><strong>اهتمام بالتفاصيل</strong></figcaption></figure>
-            <figure><img src={clinicImages[2]} alt="إجراء طب الأسنان" loading="lazy" /><figcaption><span>03 / TREATMENT</span><strong>تقنيات حديثة</strong></figcaption></figure>
+            <figure className="jj-gallery-large"><img src={clinicImages[0]} alt="إحدى حالات مركز جويل" loading="lazy" /><figcaption><span>01 / CARE</span><strong>رعاية متخصصة</strong></figcaption></figure>
+            <figure><img src={clinicImages[1]} alt="إحدى ابتسامات مراجعي مركز جويل" loading="lazy" /><figcaption><span>02 / CONSULTATION</span><strong>اهتمام بالتفاصيل</strong></figcaption></figure>
+            <figure><img src={clinicImages[2]} alt="إحدى حالات تجميل الأسنان" loading="lazy" /><figcaption><span>03 / TREATMENT</span><strong>تقنيات حديثة</strong></figcaption></figure>
           </div>
         </div>
       </section>
 
-      <section className="jj-cases jj-section" id="cases">
-        <div className="jj-container">
-          <SectionHead number="06" eyebrow="REAL RESULTS / نتائج حقيقية" title={<>قبل وبعد،<br /><em>والنتيجة تتحدث.</em></>} description={siteContent.cases.description} />
-          <div className="jj-cases-meta"><strong>5000+</strong><span>{siteContent.cases.count}</span></div>
-          <div className="jj-case-thumbs">
+      <section ref={casesRef} className="jj-cases jj-cases-journey" id="cases">
+        <div className="jj-cases-sticky">
+          <div className="jj-cases-top jj-container">
+            <div className="jj-cases-heading">
+              <span className="jj-eyebrow"><i /> REAL RESULTS / نتائج حقيقية</span>
+              <h2>النتيجة<br /><em>تتحدث.</em></h2>
+              <p>{siteContent.cases.description}</p>
+            </div>
+            <div className="jj-cases-number" aria-live="polite">
+              <strong>{String(activeCase + 1).padStart(2, "0")}</strong>
+              <span>/ {String(cases.length).padStart(2, "0")}</span>
+            </div>
+          </div>
+
+          <motion.div className="jj-case-track" style={{ x: caseTrackX }}>
             {cases.map((item, index) => (
-              <button key={item.id} className={activeCase === index ? "is-active" : ""} onClick={() => { setActiveCase(index); setComparison(50); }} aria-label={`الحالة ${index + 1}`}>
-                <img src={item.after} alt="" loading="lazy" /><span>0{index + 1}</span>
-              </button>
+              <article className="jj-case-panel" key={item.id}>
+                <div className="jj-case-panel-index">
+                  <span>JOELLE / CASE FILE</span>
+                  <strong>0{index + 1}</strong>
+                  <i />
+                  <small>{item.category}</small>
+                </div>
+                <div className="jj-case-panel-main">
+                  <div className="jj-case-visual">
+                    <img src={item.before} alt={`قبل العلاج — الحالة ${index + 1}`} loading="lazy" />
+                    <div className="jj-case-after" style={{ clipPath: `inset(0 ${100 - comparison}% 0 0)` }}>
+                      <img src={item.after} alt={`بعد العلاج — الحالة ${index + 1}`} loading="lazy" />
+                    </div>
+                    <div className="jj-case-divider" style={{ left: `${comparison}%` }}>
+                      <span><ArrowLeft size={13} /><ArrowRight size={13} /></span>
+                    </div>
+                    <span className="jj-case-before-label">BEFORE</span>
+                    <span className="jj-case-after-label">AFTER</span>
+                    <input type="range" min="0" max="100" value={comparison} onChange={(event) => setComparison(Number(event.target.value))} aria-label={`قارن قبل وبعد للحالة ${index + 1}`} />
+                  </div>
+                  <div className="jj-case-panel-caption">
+                    <span>0{index + 1} / {String(cases.length).padStart(2, "0")}</span>
+                    <h3>حالة من أعمال مركز جويل</h3>
+                    <p>اسحب المؤشر لمشاهدة الفرق بين النتيجتين</p>
+                  </div>
+                </div>
+                <div className="jj-case-panel-watermark">JOELLE</div>
+              </article>
             ))}
+          </motion.div>
+
+          <div className="jj-cases-foot jj-container">
+            <span>SCROLL TO EXPLORE</span>
+            <div className="jj-case-progress"><motion.i style={{ scaleX: smoothCaseProgress }} /></div>
+            <span>DRAG TO COMPARE</span>
           </div>
-          <div className="jj-before-after">
-            <img src={selectedCase.before} alt="قبل العلاج" loading="lazy" />
-            <div className="jj-after-layer" style={{ clipPath: `inset(0 ${100 - comparison}% 0 0)` }}><img src={selectedCase.after} alt="بعد العلاج" loading="lazy" /></div>
-            <div className="jj-comparison-line" style={{ left: `${comparison}%` }}><span><ArrowLeft size={13} /><ArrowRight size={13} /></span></div>
-            <span className="jj-before-label">BEFORE</span><span className="jj-after-label">AFTER</span>
-            <input type="range" min="0" max="100" value={comparison} onChange={(event) => setComparison(Number(event.target.value))} aria-label="قارن بين النتيجة قبل وبعد" />
-          </div>
-          <div className="jj-case-caption"><span>JOELLE / CASE FILES</span><span>اسحب للمقارنة بين النتيجتين</span></div>
         </div>
       </section>
 
@@ -271,16 +328,23 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
         <div className="jj-container">
           <SectionHead number="07" eyebrow="PATIENT STORIES / تجارب المراجعين" title={<>قصص نجاح،<br /><em>وابتسامات جديدة.</em></>} description={siteContent.stories.description} />
           <div className="jj-story-feature">
-            <div className="jj-story-image"><img src={story.image} alt="من قصص وتجارب مراجعي مركز جويل" loading="lazy" /><span>JOELLE / PATIENT STORIES</span></div>
-            <div className="jj-story-copy">
-              <span className="jj-story-index">0{activeStory + 1} / 0{testimonials.length}</span>
-              <blockquote>“{story.quote}”</blockquote>
-              <h3>{story.title}</h3>
+            <AnimatePresence mode="wait">
+              <motion.div key={activeStory} className="jj-story-image" initial={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }} exit={{ opacity: 0 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}>
+                <img src={story.image} alt="من قصص وتجارب مراجعي مركز جويل" loading="lazy" />
+                <span>JOELLE / PATIENT STORIES</span>
+              </motion.div>
+            </AnimatePresence>
+            <AnimatePresence mode="wait">
+              <motion.div key={activeStory + "-copy"} className="jj-story-copy" initial={{ opacity: 0, y: 22, filter: "blur(7px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .5 }}>
+                <span className="jj-story-index">0{activeStory + 1} / 0{testimonials.length}</span>
+                <blockquote>“{story.quote}”</blockquote>
+                <h3>{story.title}</h3>
               <div className="jj-story-controls">
                 <button onClick={() => setActiveStory((activeStory + testimonials.length - 1) % testimonials.length)} aria-label="القصة السابقة"><ArrowRight /></button>
                 <button onClick={() => setActiveStory((activeStory + 1) % testimonials.length)} aria-label="القصة التالية"><ArrowLeft /></button>
               </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -289,16 +353,23 @@ export default function JoelleAyadExperience({ onBook }: { onBook: () => void })
         <div className="jj-container">
           <SectionHead number="08" eyebrow="THE JOURNAL / المعرفة الطبية" title={<>المعرفة الطبية<br /><em>جزء من الرعاية.</em></>} description={siteContent.blog.description} />
           <div className="jj-journal-feature">
-            <div className="jj-journal-image"><img src={article.image} alt="" loading="lazy" /><span>JOELLE / HEALTH JOURNAL</span></div>
-            <div className="jj-journal-copy">
-              <span>0{activeArticle + 1} / 0{articles.length}</span>
-              <h3>{article.title}</h3><p>{article.excerpt}</p>
-              <a href={article.href} target="_blank" rel="noreferrer">اقرأ المقال كاملاً <ArrowUpLeft size={17} /></a>
+            <AnimatePresence mode="wait">
+              <motion.div key={activeArticle + "-image"} className="jj-journal-image" initial={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }} exit={{ opacity: 0 }} transition={{ duration: .6 }}>
+                <img src={article.image} alt="" loading="lazy" />
+                <span>JOELLE / HEALTH JOURNAL</span>
+              </motion.div>
+            </AnimatePresence>
+            <AnimatePresence mode="wait">
+              <motion.div key={activeArticle + "-copy"} className="jj-journal-copy" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: .45 }}>
+                <span>0{activeArticle + 1} / 0{articles.length}</span>
+                <h3>{article.title}</h3><p>{article.excerpt}</p>
+                <a href={article.href} target="_blank" rel="noreferrer">اقرأ المقال كاملاً <ArrowUpLeft size={17} /></a>
               <div className="jj-journal-controls">
                 <button onClick={() => setActiveArticle((activeArticle + articles.length - 1) % articles.length)} aria-label="المقال السابق"><ArrowRight /></button>
                 <button onClick={() => setActiveArticle((activeArticle + 1) % articles.length)} aria-label="المقال التالي"><ArrowLeft /></button>
               </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
