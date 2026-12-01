@@ -77,12 +77,12 @@ function FilmScene({
 }) {
   const segment = 1 / sceneCount;
   const start = index * segment;
-  const end = index === sceneCount - 1 ? 1.04 : (index + 1) * segment;
-  const fadeInStart = index === 0 ? -0.035 : start - segment * 0.16;
-  const fadeInEnd = start + segment * 0.13;
-  const fadeOutStart = end - segment * 0.13;
-  // The final chapter stays visible at the end of the film. Keep every
-  // interpolation range strictly increasing to avoid a zero-length segment.
+  // Framer Motion can promote scroll-linked transforms to the Web Animations
+  // API. Its keyframe offsets must stay inside the normalized 0..1 interval.
+  const end = Math.min(1, (index + 1) * segment);
+  const fadeInStart = Math.max(0, start - segment * 0.16);
+  const fadeInEnd = Math.min(1, start + segment * 0.13);
+  const fadeOutStart = Math.max(fadeInEnd, end - segment * 0.13);
   const opacity = useTransform(
     progress,
     index === sceneCount - 1
