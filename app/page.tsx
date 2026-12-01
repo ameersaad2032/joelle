@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpLeft, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import NoqtaFilmExperience from "@/components/NoqtaFilmExperience";
+import JoelleAyadExperience from "@/components/JoelleAyadExperience";
 import { siteContent } from "@/lib/content";
 
 function BookingModal({
@@ -89,20 +89,21 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "الرئيسية", href: "#film-anchor-0" },
-    { label: "الخدمات", href: "#film-anchor-3" },
-    { label: "الحالات", href: "#film-anchor-4" },
-    { label: "الأطباء", href: "#film-anchor-6" },
-    { label: "التقنية", href: "#film-anchor-7" },
-    { label: "المقالات", href: "#film-anchor-8" },
-    { label: "تواصل معنا", href: "#film-anchor-9" }
+    { label: "الرئيسية", href: "#home" },
+    { label: "عن جويل", href: "#about" },
+    { label: "الخدمات", href: "#services" },
+    { label: "الحالات", href: "#cases" },
+    { label: "الأطباء", href: "#team" },
+    { label: "التقنيات", href: "#technology" },
+    { label: "المقالات", href: "#journal" },
+    { label: "تواصل معنا", href: "#contact" }
   ];
 
   return (
-    <main className="joelle-film-site">
+    <div className="joelle-film-site">
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#film-anchor-0" aria-label="Joelle home">
+          <a className="brand" href="#home" aria-label="Joelle home">
             <img
               src="https://joellesc.iq/wp-content/uploads/2024/08/cropped-image_2024-08-21_122131552.png"
               alt=""
@@ -143,8 +144,8 @@ export default function Home() {
         </div>
       </header>
 
-      <NoqtaFilmExperience onBook={() => setBookingOpen(true)} />
+      <JoelleAyadExperience onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
-    </main>
+    </div>
   );
 }
