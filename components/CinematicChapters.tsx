@@ -117,10 +117,10 @@ export default function CinematicChapters({
                 key={service.image}
                 src={service.image}
                 alt={service.title}
-                initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.025 }}
-                transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
+                initial={reduceMotion ? false : { opacity: 0, scale: 1.06, clipPath: "inset(0 0 0 12%)" }}
+                animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0 0%)" }}
+                exit={{ opacity: 0, scale: 1.025, clipPath: "inset(0 100% 0 0)" }}
+                transition={{ duration: reduceMotion ? 0 : 0.78, ease }}
               />
             </AnimatePresence>
           </motion.div>
@@ -130,20 +130,30 @@ export default function CinematicChapters({
             <div className="chapter-service-number">0{activeService + 1}<i> / 0{services.length}</i></div>
             <h2>{service.title}</h2>
             <p>{service.description}</p>
-            <div className="chapter-service-list" aria-label="اختيار الخدمة">
-              {services.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.title}
-                  className={index === activeService ? "chapter-service-tab active" : "chapter-service-tab"}
-                  onClick={() => setActiveService(index)}
-                  aria-pressed={index === activeService}
-                >
-                  <span>0{index + 1}</span>
-                  {item.title}
-                  <ArrowUpLeft size={15} />
-                </button>
-              ))}
+            <div className="chapter-service-selector" aria-label="اختيار الخدمة">
+              <div className="chapter-service-rail" aria-hidden="true">
+                <span />
+                <motion.span
+                  className="chapter-service-rail-point"
+                  animate={{ top: `${(activeService / Math.max(services.length - 1, 1)) * 100}%` }}
+                  transition={{ duration: reduceMotion ? 0 : 0.55, ease }}
+                />
+              </div>
+              <div className="chapter-service-list">
+                {services.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.title}
+                    className={index === activeService ? "chapter-service-tab active" : "chapter-service-tab"}
+                    onClick={() => setActiveService(index)}
+                    aria-pressed={index === activeService}
+                  >
+                    <span className="chapter-service-index">0{index + 1}</span>
+                    <b>{item.title}</b>
+                    <ArrowUpLeft size={16} />
+                  </button>
+                ))}
+              </div>
             </div>
             <button className="button button-primary chapter-book-button" onClick={onBook}>
               احجز استشارتك <ArrowUpLeft size={17} />
@@ -169,18 +179,26 @@ export default function CinematicChapters({
                 <span>{siteContent.cases.count}</span>
               </div>
               <div className="chapter-case-selector" aria-label="اختيار حالة للمقارنة">
-                {cases.map((item, index) => (
-                  <button
-                    type="button"
-                    key={item.id}
-                    className={index === activeCase ? "chapter-case-dot active" : "chapter-case-dot"}
-                    onClick={() => selectCase(index)}
-                    aria-label={`عرض الحالة ${index + 1}`}
-                    aria-pressed={index === activeCase}
-                  >
-                    0{index + 1}
-                  </button>
-                ))}
+                <div className="chapter-case-selector-track" aria-hidden="true">
+                  <motion.span
+                    animate={{ width: `${((activeCase + 1) / cases.length) * 100}%` }}
+                    transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
+                  />
+                </div>
+                <div className="chapter-case-selector-items">
+                  {cases.map((item, index) => (
+                    <button
+                      type="button"
+                      key={item.id}
+                      className={index === activeCase ? "chapter-case-dot active" : "chapter-case-dot"}
+                      onClick={() => selectCase(index)}
+                      aria-label={`عرض الحالة ${index + 1}`}
+                      aria-pressed={index === activeCase}
+                    >
+                      <span>0{index + 1}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
               <button className="button button-dark chapter-case-book" onClick={onBook}>
                 ناقش حالتك مع الطبيب <ArrowUpLeft size={17} />
@@ -192,13 +210,24 @@ export default function CinematicChapters({
               style={reduceMotion ? { scale: 1 } : { scale: casesImageScale }}
             >
               <div className="chapter-comparison-frame">
-                <img className="chapter-comparison-before" src={selectedCase.before} alt="قبل العلاج" />
-                <div
-                  className="chapter-comparison-after"
-                  style={{ clipPath: "inset(0 0 0 " + (100 - comparison) + "%)" }}
-                >
-                  <img src={selectedCase.after} alt="بعد العلاج" />
-                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    className="chapter-comparison-images"
+                    key={selectedCase.id}
+                    initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 100%)", scale: 1.025 }}
+                    animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)", scale: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, clipPath: "inset(0 100% 0 0)", scale: 1.015 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.62, ease }}
+                  >
+                    <img className="chapter-comparison-before" src={selectedCase.before} alt="قبل العلاج" />
+                    <div
+                      className="chapter-comparison-after"
+                      style={{ clipPath: "inset(0 0 0 " + (100 - comparison) + "%)" }}
+                    >
+                      <img src={selectedCase.after} alt="بعد العلاج" />
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
                 <div className="chapter-comparison-divider" style={{ left: comparison + "%" }}>
                   <span><ArrowLeft size={14} /><ArrowRight size={14} /></span>
                 </div>
