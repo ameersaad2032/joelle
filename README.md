@@ -4,7 +4,7 @@ A full visual and motion redesign of the existing Joelle Specialized Center for 
 
 ## Current development branch
 
-`redesign/phase-1-homepage`
+`redesign/joelle-brand-preserving`
 
 ## Project principles
 
@@ -17,7 +17,7 @@ A full visual and motion redesign of the existing Joelle Specialized Center for 
 
 - Next.js App Router, React, and TypeScript.
 - Arabic homepage layout with responsive navigation.
-- Framer Motion entrance, reveal, hover, and accordion interactions.
+- Framer Motion entrance, scroll-linked parallax, staged section reveals, chapter navigation, hover, and accordion interactions.
 - Interactive before/after comparison sliders using six original image pairs.
 - Services, AI information, hotline, success stories, flexible payment, articles, FAQ, and contact sections.
 - Booking modal UI (not connected to a booking backend yet).
