@@ -6,8 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpLeft,
-  Check,
-  Sparkles
+  Check
 } from "lucide-react";
 import {
   AnimatePresence,
@@ -173,6 +172,7 @@ export default function NoqtaFilmExperience({
           <span
             key={id}
             id={`film-anchor-${index}`}
+            data-scene-id={id}
             style={{ top: `${index * 100}svh` }}
           />
         ))}
