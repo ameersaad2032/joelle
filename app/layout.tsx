@@ -1,28 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import "./ayad-joelle.css";
-
+import "./joelle-experience.css";
 export const metadata: Metadata = {
-  title: "مركز جويل التخصصي لطب وتجميل الأسنان",
-  description:
-    "مركز جويل التخصصي لطب وتجميل الأسنان — ابتسامتك تستحق رعاية الخبراء.",
+  title: "JOELLE | مركز جويل التخصصي لطب وتجميل الأسنان",
+  description: "رحلة عناية متخصصة تبدأ بالاستماع، وتوازن بين صحة الفم وجمال الابتسامة.",
   metadataBase: new URL("https://ameersaad2032.github.io/joelle/"),
-  openGraph: {
-    title: "مركز جويل التخصصي لطب وتجميل الأسنان",
-    description: "ابتسامتك تستحق رعاية الخبراء",
-    type: "website"
-  }
+  openGraph: { title: "JOELLE — Aesthetic Dentistry", description: "Care, in balance.", type: "website" }
 };
-
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: ReactNode;
-}>) {
-  return (
-    <html lang="ar" dir="rtl">
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return <html lang="ar" dir="rtl"><body>{children}</body></html>;
 }

@@ -1,52 +1,43 @@
-# JOLLE — Website Redesign
+# JOELLE — Aesthetic Dentistry
 
-A full visual and motion redesign of the existing Joelle Specialized Center for Dental Care and Cosmetic Dentistry website.
+A bespoke digital experience for JOELLE Specialized Dental Center, Baghdad.
 
-## Current development branch
+## Active creative direction
 
-`redesign/joelle-brand-preserving`
+**A Journey Through Care** — a complete visual narrative that takes visitors from first impression to clinical understanding, specialist expertise, treatment discovery, published results, and appointment contact.
 
-## Project principles
+The visual language combines:
+- JOELLE's approved Forest / Ivory / Sand / Ink identity.
+- A restrained point-and-path motif inspired by NOQTA's idea of a point becoming a journey. NOQTA's palette and logo are not applied to JOELLE.
+- Editorial composition, architectural spacing, real clinic-published case imagery, and carefully paced motion.
+- Arabic-first typography with IBM Plex Sans Arabic and Inter.
 
-- Preserve the original clinic information, service descriptions, contact details, articles, and approved media.
-- Redesign the presentation, layout, responsive behavior, transitions, and motion system.
-- Do not invent clinical claims, doctors, prices, credentials, or patient results.
-- Keep the current production website untouched until the new version is reviewed and approved.
+## Experience architecture
 
-## Phase 1 implementation
-
-- Next.js App Router, React, and TypeScript.
-- Arabic homepage layout with responsive navigation.
-- Framer Motion entrance, scroll-linked parallax, staged section reveals, chapter navigation, hover, and accordion interactions.
-- Interactive before/after comparison sliders using six original image pairs.
-- Services, AI information, hotline, success stories, flexible payment, articles, FAQ, and contact sections.
-- Booking modal UI (not connected to a booking backend yet).
-
-## Original content and assets
-
-The current implementation references image files hosted by the existing website at `joellesc.iq/wp-content/uploads`. The assets are referenced in place for this first phase; they have not yet been copied into this repository.
-
-English and Kurdish language links temporarily point to the existing site while their full content is audited and migrated.
-
-## Items requiring owner review
-
-- The first FAQ answer on the current Arabic homepage appears unrelated to its question. It is preserved verbatim in this build until the clinic confirms the intended answer.
-- The Kurdish homepage currently contains unrelated legacy template sections. Those sections should be reviewed before migration rather than silently copied or rewritten.
-- The current AI panel on the original site displays a "Soon" state. The new AI action is therefore shown as unavailable until a real analysis workflow is connected.
-- The booking form is a visual prototype only. It does not submit or store patient information.
+1. Hero / first impression
+2. The care journey
+3. About JOELLE
+4. Interactive services
+5. Specialist profile
+6. Digital smile assessment
+7. Before / after case comparison
+8. Care principles
+9. Medical journal
+10. FAQ and contact
 
 ## Development
+- Next.js static export
+- React 19
+- Framer Motion
+- Lucide icons
+- GitHub Pages preview deployment
+- Responsive layouts and reduced-motion support
 
-```bash
-npm install
-npm run dev
-```
+## Accuracy and trust
+- Clinical imagery is referenced from JOELLE's published media library.
+- No fabricated patient reviews, staff credentials, or clinical outcome guarantees are introduced.
+- AI smile assessment is described as an initial visual review, not a medical diagnosis.
+- Appointment request opens a prepared email for the visitor to review and send; direct phone contact remains available.
 
-## Verification
-
-```bash
-npm run typecheck
-npm run build
-```
-
-The current production website remains unchanged. Review the redesign branch before merging or deploying.
+## Preview
+https://ameersaad2032.github.io/joelle/
