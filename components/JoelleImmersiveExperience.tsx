@@ -211,14 +211,20 @@ export default function JoelleImmersiveExperience() {
             <span>{need.number}</span><strong>{need.title}</strong><small>{need.en}</small><i><ArrowUpLeft size={17} /></i>
           </button>)}
         </div>
-        <div className="jx-path-result" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={patientNeeds[activeNeed].number} className="jx-path-result" aria-live="polite"
+          initial={reduced ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+          transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}>
           <div className="jx-path-result-top"><span>YOUR STARTING POINT</span><strong>{patientNeeds[activeNeed].number}</strong></div>
           <h3>{patientNeeds[activeNeed].headline}</h3>
           <p>{patientNeeds[activeNeed].description}</p>
           <div className="jx-path-result-bottom"><span>RELATED SERVICE / {services[patientNeeds[activeNeed].service].en}</span>
             <button onClick={() => { setActiveService(patientNeeds[activeNeed].service); document.getElementById("services")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>استكشف الخدمة <ArrowUpLeft size={17} /></button>
           </div>
-        </div>
+        </motion.div>
+        </AnimatePresence>
       </div>
       <p className="jx-pathfinder-note">هذا الدليل يساعدك على استكشاف الخدمات فقط، ولا يُعد تشخيصاً أو توصية علاجية. يحدد الطبيب الخيار المناسب بعد الفحص.</p>
     </div></section>
@@ -283,8 +289,8 @@ export default function JoelleImmersiveExperience() {
       <div className="jx-case-stage">
         <div className="jx-case-stage-top"><div><span>CASE STUDY / {caseStudy.number}</span><h3>{caseStudy.title}</h3></div><div className="jx-case-count"><strong>{caseStudy.number}</strong><span> / 0{cases.length}</span></div></div>
         <div className="jx-comparison" dir="ltr">
-          <img className="jx-comparison-before" src={caseStudy.before} alt={"قبل العلاج — الحالة " + caseStudy.number} />
-          <div className="jx-comparison-after" style={{ clipPath: "inset(0 0 0 " + comparison + "%)" }}><img src={caseStudy.after} alt={"بعد العلاج — الحالة " + caseStudy.number} /></div>
+          <motion.img key={caseStudy.number + "-before"} className="jx-comparison-before" src={caseStudy.before} alt={"قبل العلاج — الحالة " + caseStudy.number} initial={reduced ? false : { opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduced ? 0 : 0.5 }} />
+          <div className="jx-comparison-after" style={{ clipPath: "inset(0 0 0 " + comparison + "%)" }}><motion.img key={caseStudy.number + "-after"} src={caseStudy.after} alt={"بعد العلاج — الحالة " + caseStudy.number} initial={reduced ? false : { opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduced ? 0 : 0.5 }} /></div>
           <div className="jx-comparison-line" style={{ left: comparison + "%" }}><span><ArrowLeft size={13} /><ArrowRight size={13} /></span></div>
           <span className="jx-comparison-label jx-label-before">BEFORE</span><span className="jx-comparison-label jx-label-after">AFTER</span>
           <input type="range" min="0" max="100" value={comparison} onChange={(event) => setComparison(Number(event.target.value))} aria-label="اسحب لمقارنة الصورة قبل العلاج وبعده" />
