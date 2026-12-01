@@ -18,6 +18,7 @@ import {
   X
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import CinematicJourney from "@/components/CinematicJourney";
 import {
   articles,
   cases,
@@ -271,136 +272,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero" id="home">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <motion.div
-              className="hero-kicker"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease }}
-            >
-              <span className="kicker-line" />
-              <span>JOELLE SPECIALIZED DENTAL CENTER</span>
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.18, ease }}
-            >
-              ابتسامتك
-              <br />
-              <em>تستحق رعاية الخبراء</em>
-            </motion.h1>
-            <motion.p
-              className="hero-description"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.72, delay: 0.34, ease }}
-            >
-              {siteContent.hero.description}
-            </motion.p>
-            <motion.div
-              className="hero-actions"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.72, delay: 0.46, ease }}
-            >
-              <button className="button button-primary" onClick={() => setBookingOpen(true)}>
-                احجز الآن <ArrowUpLeft size={18} />
-              </button>
-              <a className="text-link" href="#ai">
-                تشخيص الابتسامة الذكية <ArrowDownLeft size={17} />
-              </a>
-            </motion.div>
-            <motion.div
-              className="hero-trust"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
-            >
-              <div className="trust-avatars">
-                <img src="https://joellesc.iq/wp-content/uploads/2024/08/screenshot_20240821_203537_result.webp" alt="" />
-                <img src="https://joellesc.iq/wp-content/uploads/2024/08/screenshot_20240821_203800_result.webp" alt="" />
-                <img src="https://joellesc.iq/wp-content/uploads/2024/08/screenshot_20240821_203900_result.webp" alt="" />
-              </div>
-              <span>قصص نجاح لا تنتهي</span>
-              
-            </motion.div>
-          </div>
-
-          <div className="hero-visual">
-            <motion.div
-              className="hero-photo hero-photo-main"
-              initial={{
-                opacity: 0,
-                scale: 0.96,
-                rotate: 1.5,
-                clipPath: reduceMotion ? "inset(0 0 0 0)" : "inset(0 0 10% 0)"
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                rotate: 0,
-                clipPath: "inset(0 0 0 0)"
-              }}
-              transition={{ duration: reduceMotion ? 0 : 1.2, delay: 0.18, ease }}
-            >
-              <img
-                src="https://joellesc.iq/wp-content/uploads/2024/08/ChatGPT-Image-Aug-14-2026-10_31_03-AM-1024x683.webp"
-                alt="ابتسامة من صور مركز جويل"
-                fetchPriority="high"
-              />
-              <span className="photo-caption">ابتسامتك تستحق الأفضل</span>
-            </motion.div>
-            <motion.div
-              className="hero-photo hero-photo-small"
-              animate={reduceMotion ? {} : { y: [0, -11, 0] }}
-              transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <img
-                src="https://joellesc.iq/wp-content/uploads/2024/08/screenshot_20240821_203537_result.webp"
-                alt="إحدى صور قصص النجاح المنشورة في موقع جويل"
-              />
-            </motion.div>
-            <motion.div
-              className="floating-score"
-              initial={{ opacity: 0, x: -20, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.75, ease }}
-            >
-              <span className="score-icon"><Sparkles size={17} /></span>
-              <span className="score-copy">
-                <small>تقييم الذكاء الاصطناعي للابتسامة</small>
-                <strong>94<span>/100</span></strong>
-                <small>المحاذاة والسطوع الأمثل</small>
-              </span>
-            </motion.div>
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
-          </div>
-        </div>
-        <div className="container hero-bottom">
-          <span>JOELLE</span>
-          <span className="hero-scroll">اكتشف جويل <ChevronDown size={16} /></span>
-          <span>مركز جويل التخصصي</span>
-        </div>
-      </section>
-
-      <section className="stats-section">
-        <div className="container stats-grid">
-          {siteContent.stats.map((stat, index) => (
-            <Reveal key={stat.label} delay={index * 0.08} className="stat-item">
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </Reveal>
-          ))}
-          <Reveal delay={0.24} className="stat-item stat-location">
-            <strong>6250</strong>
-            <span>اتصل بنا مباشرة</span>
-          </Reveal>
-        </div>
-      </section>
+      <CinematicJourney onBook={() => setBookingOpen(true)} />
 
       <section className="section section-ai" id="ai">
         <div className="container ai-grid">
