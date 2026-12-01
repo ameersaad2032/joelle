@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import {
   ArrowUpLeft,
-  ScanLine,
   ShieldCheck,
   Sparkles,
   Stethoscope
@@ -18,41 +17,58 @@ import {
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const doctorThemes = [
+const doctorPortraits = [
   {
-    id: "diagnosis",
-    number: "01",
-    label: "التشخيص والتخطيط",
-    kicker: "CLINICAL THINKING",
-    title: "كل قرار علاجي يبدأ بفهم الحالة",
-    description:
-      "تُبنى الرعاية الجيدة على تقييم الحالة وشرح الخيارات العلاجية بوضوح، حتى يكون المريض شريكاً واعياً في قراره."
+    src: "https://joellesc.iq/wp-content/uploads/2024/08/290_result.webp",
+    alt: "صورة منشورة للدكتور زيد جمال الكناني في المركز",
+    label: "IN CLINIC"
   },
   {
-    id: "balance",
-    number: "02",
-    label: "الصحة والجمال",
-    kicker: "FUNCTION & AESTHETICS",
-    title: "ابتسامة جميلة تحافظ على طبيعتها",
-    description:
-      "لا ينفصل الجانب التجميلي عن صحة الأسنان واللثة؛ فالتوازن بين الوظيفة والمظهر الطبيعي هو أساس الابتسامة المريحة."
+    src: "https://joellesc.iq/wp-content/uploads/2024/08/2432567_0_result.webp",
+    alt: "صورة منشورة للدكتور زيد جمال الكناني بملابس طبية",
+    label: "AT WORK"
   },
   {
-    id: "awareness",
-    number: "03",
-    label: "التوعية والوقاية",
-    kicker: "PATIENT EDUCATION",
-    title: "المعرفة جزء من رحلة العلاج",
-    description:
-      "من العناية اليومية إلى فهم العادات التي تؤثر في المينا واللثة، تساعد المعلومة الطبية الواضحة على اتخاذ خطوات أفضل لصحة الفم."
+    src: "https://joellesc.iq/wp-content/uploads/2024/08/19_2024-638559030538666953-866_result.webp",
+    alt: "صورة منشورة للدكتور زيد جمال الكناني في المركز",
+    label: "PROFILE"
   }
 ];
 
-const focusAreas = [
-  "طب الأسنان",
-  "زراعة الأسنان",
-  "تقويم الأسنان",
-  "تجميل الأسنان"
+const doctorThemes = [
+  {
+    id: "enamel",
+    number: "01",
+    label: "مينا الأسنان",
+    kicker: "PUBLISHED ARTICLE / ENAMEL",
+    title: "حماية مينا الأسنان",
+    description:
+      "تناولت إحدى مقالات المركز حديث الدكتور زيد جمال الكناني عن تأثير الإفراط في بعض الفواكه والعصائر الحمضية على مينا الأسنان."
+  },
+  {
+    id: "oral-health",
+    number: "02",
+    label: "صحة الفم",
+    kicker: "PUBLISHED ARTICLE / ORAL HEALTH",
+    title: "التدخين وصحة الفم",
+    description:
+      "في مقال آخر منشور على الموقع، حذّر الدكتور من آثار التدخين على الأسنان واللثة وصحة الفم."
+  },
+  {
+    id: "root-canal",
+    number: "03",
+    label: "علاج العصب",
+    kicker: "PUBLISHED ARTICLE / ROOT CANAL",
+    title: "حقيقة علاج عصب الأسنان",
+    description:
+      "يتناول أرشيف المركز أيضاً مقالاً عن حقيقة علاج عصب الأسنان بالكلور، ضمن موضوعات التوعية الطبية المنشورة."
+  }
+];
+
+const articleTopics = [
+  "مينا الأسنان",
+  "التدخين وصحة الفم",
+  "علاج عصب الأسنان"
 ];
 
 export default function DoctorSpotlight({
@@ -62,6 +78,7 @@ export default function DoctorSpotlight({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeTheme, setActiveTheme] = useState(0);
+  const [activePortrait, setActivePortrait] = useState(0);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -70,13 +87,15 @@ export default function DoctorSpotlight({
   const portraitY = useTransform(scrollYProgress, [0, 1], [34, -34]);
   const insetY = useTransform(scrollYProgress, [0, 1], [-18, 24]);
   const theme = doctorThemes[activeTheme];
+  const portrait = doctorPortraits[activePortrait];
+  const insetPortrait = doctorPortraits[(activePortrait + 1) % doctorPortraits.length];
 
   return (
     <section
       className="section doctor-spotlight"
       id="experts"
       ref={sectionRef}
-      aria-label="الطبيب المتخصص في مركز جويل"
+      aria-label="الطبيب زيد جمال الكناني"
     >
       <div className="doctor-spotlight-orbit" aria-hidden="true" />
       <div className="container doctor-spotlight-container">
@@ -91,14 +110,21 @@ export default function DoctorSpotlight({
               className="doctor-portrait-main"
               style={reduceMotion ? { y: 0 } : { y: portraitY }}
             >
-              <img
-                src="https://joellesc.iq/wp-content/uploads/2024/08/2432567_0_result.webp"
-                alt="الدكتور زيد جمال الكناني في مركز جويل"
-                loading="lazy"
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={portrait.src}
+                  src={portrait.src}
+                  alt={portrait.alt}
+                  loading="lazy"
+                  initial={reduceMotion ? false : { opacity: 0, scale: 1.025 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, scale: 1.015 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
+                />
+              </AnimatePresence>
               <div className="doctor-portrait-shade" />
               <span className="doctor-portrait-caption">JOELLE SPECIALIZED CENTER · BAGHDAD</span>
-              <span className="doctor-portrait-number">01</span>
+              <span className="doctor-portrait-number">0{activePortrait + 1}</span>
             </motion.div>
 
             <motion.div
@@ -106,8 +132,8 @@ export default function DoctorSpotlight({
               style={reduceMotion ? { y: 0 } : { y: insetY }}
             >
               <img
-                src="https://joellesc.iq/wp-content/uploads/2024/08/290_result.webp"
-                alt="الدكتور زيد جمال الكناني أثناء حديث توعوي في المركز"
+                src={insetPortrait.src}
+                alt={insetPortrait.alt}
                 loading="lazy"
               />
             </motion.div>
@@ -118,6 +144,22 @@ export default function DoctorSpotlight({
             </div>
 
             <div className="doctor-portrait-sideword" aria-hidden="true">JOELLE</div>
+
+            <div className="doctor-photo-selector" aria-label="صور الدكتور المنشورة على الموقع الأصلي">
+              {doctorPortraits.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.src}
+                  className={activePortrait === index ? "active" : ""}
+                  onClick={() => setActivePortrait(index)}
+                  aria-label={`عرض الصورة ${index + 1} للدكتور زيد جمال الكناني`}
+                  aria-pressed={activePortrait === index}
+                >
+                  <img src={item.src} alt="" loading="lazy" />
+                  <span>0{index + 1}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="doctor-spotlight-copy">
@@ -131,22 +173,22 @@ export default function DoctorSpotlight({
             </div>
 
             <p className="doctor-intro">
-              حضور طبي يجمع بين الاهتمام بصحة الفم، والتوعية السنية، والنظر إلى العلاج بوصفه توازناً بين الوظيفة والجمال الطبيعي.
+              صور أصلية منشورة على موقع المركز ضمن مواده ومقالاته الطبية. نستعرض هنا الطبيب الذي يرد اسمه في المقالات المنشورة، دون نسبة صور مراجعين أو أطباء آخرين إليه.
             </p>
 
-            <div className="doctor-focus-areas" aria-label="مجالات التخصص">
-              {focusAreas.map((area) => (
+            <div className="doctor-focus-areas" aria-label="موضوعات المقالات المنشورة">
+              {articleTopics.map((area) => (
                 <span key={area}>{area}</span>
               ))}
             </div>
 
             <div className="doctor-editorial">
               <div className="doctor-editorial-index">
-                <span>EXPLORE THE APPROACH</span>
+                <span>EXPLORE PUBLISHED TOPICS</span>
                 <b>0{activeTheme + 1}<i> / 03</i></b>
               </div>
 
-              <div className="doctor-theme-tabs" aria-label="محاور الرعاية">
+              <div className="doctor-theme-tabs" aria-label="موضوعات المقالات الطبية">
                 {doctorThemes.map((item, index) => (
                   <button
                     type="button"
@@ -189,7 +231,7 @@ export default function DoctorSpotlight({
 
         <div className="doctor-spotlight-footer">
           <span>JOELLE SPECIALIZED CENTER</span>
-          <span>SCIENCE · CARE · CONFIDENCE</span>
+          <span>OFFICIAL WEBSITE PHOTOGRAPHY</span>
         </div>
       </div>
     </section>
