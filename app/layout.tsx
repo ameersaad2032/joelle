@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   title: "JOELLE | مركز جويل التخصصي لطب وتجميل الأسنان",
   description: "تعرّف على خدمات مركز جويل التخصصي لطب وتجميل الأسنان في المنصور، بغداد. رحلة عناية تبدأ بالاستشارة وتستمر مع الفريق الطبي.",
   metadataBase: new URL(previewUrl),
+  alternates: { canonical: previewUrl, languages: { ar: previewUrl, en: previewUrl + "en/", ku: previewUrl + "ku/" } },
   icons: { icon: "/brand/joelle-mark.svg", shortcut: "/brand/joelle-mark.svg" },
   openGraph: {
     title: "JOELLE — Aesthetic Dentistry",
