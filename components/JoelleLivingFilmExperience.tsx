@@ -24,6 +24,13 @@ const guideCopy = {
   ku: { eyebrow:"THE POINT OF CARE", title:"هەر پێکەنینێک", highlight:"خاڵێکی دەستپێکی هەیە.", description:"ئەو بابەتە هەڵبژێرە کە دەتەوێت زیاتر لەبارەیەوە بزانیت.", select:"خاڵی دەستپێک هەڵبژێرە", nav:"لێرەوە دەست پێبکە", focus:"ڕێگاکەت لێرەوە دەست پێدەکات", explore:"زیاتر لەبارەی خزمەتگوزارییەکە", consult:"لەگەڵ پزیشک گفتوگۆ بکە", note:"ئەم ڕێنماییە تەنها بۆ زانیارییە؛ گونجاوی چارەسەر دوای پشکنین و ڕاوێژی پزیشکی دیاری دەکرێت." }
 } as const;
 
+
+const caseCopy = {
+  ar: { archive:"أرشيف الحالات", selected:"الحالة المختارة", caseLabel:"دراسة بصرية", previous:"الحالة السابقة", next:"الحالة التالية", open:"اختر الحالة" },
+  en: { archive:"THE CASE ARCHIVE", selected:"SELECTED CASE", caseLabel:"VISUAL STUDY", previous:"PREVIOUS CASE", next:"NEXT CASE", open:"EXPLORE CASE" },
+  ku: { archive:"ئەرشیفی کەیسەکان", selected:"کەیسی هەڵبژێردراو", caseLabel:"تۆماری وێنەیی", previous:"کەیسی پێشوو", next:"کەیسی داهاتوو", open:"کەیسەکە ببینە" }
+} as const;
+
 const markA = "M53.25 0 C69 0 79.5 11.25 79.5 27.75 L79.5 59.25 C79.5 75.75 69.75 89.25 54.75 96.75 C60.75 87 63.75 76.5 63.75 62.25 L63.75 28.5 C63.75 19.5 58.5 13.5 49.5 13.5 Z";
 const markB = "M2.25 62.25 C12.75 51.75 26.25 46.5 41.25 46.5 L54.75 46.5 C51.75 60.75 41.25 72.75 26.25 77.25 C14.25 80.25 4.5 75.75 .75 68.25 C0 66 .75 63.75 2.25 62.25 Z";
 
@@ -78,7 +85,7 @@ function Appointment({ locale, open, onClose, initialTreatment }: { locale:Local
 }
 
 export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
-  const t=localeCopy[locale], dir=t.dir, reduced=!!useReducedMotion(), guide=guideCopy[locale];
+  const t=localeCopy[locale], dir=t.dir, reduced=!!useReducedMotion(), guide=guideCopy[locale], caseUi=caseCopy[locale];
   const filmRef=useRef<HTMLElement>(null);
   const [scene,setScene]=useState(0),[step,setStep]=useState(0),[caseIndex,setCaseIndex]=useState(0),[split,setSplit]=useState(52);
   const [booking,setBooking]=useState(false),[menu,setMenu]=useState(false),[activeGuide,setActiveGuide]=useState(0),[bookingService,setBookingService]=useState(t.appointment.general);
@@ -217,10 +224,52 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
         </motion.section>
 
         <motion.section className={"lf-scene lf-results "+(scene===5?"active":"")} style={{opacity:op5}}>
-          <div className="lf-results-inner"><div className="lf-results-heading"><span className="lf-kicker dark-kicker"><i/>{t.cases.eyebrow}</span><h2>{t.cases.title}<br/><em>{t.cases.highlight}</em></h2><p>{t.cases.description}</p></div>
-            <div className="lf-case" dir="ltr"><img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false}/><div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false}/></div><div className="lf-split" style={{left:split+"%"}}><span><ArrowLeft size={13}/><ArrowRight size={13}/></span></div><small className="lf-before-label">{t.cases.before}</small><small className="lf-after-label">{t.cases.after}</small><input type="range" min="0" max="100" value={split} onChange={e=>setSplit(Number(e.target.value))} aria-label={t.cases.drag}/></div>
-            <div className="lf-case-controls"><span>{t.cases.drag}</span><div>{cases.map((c,i)=><button key={c.after} className={caseIndex===i?"active":""} onClick={()=>{setCaseIndex(i);setSplit(52);}} aria-label={"Case "+(i+1)}><img src={c.after} alt="" loading="lazy"/></button>)}</div><nav><button onClick={prevCase} aria-label="Previous case"><ArrowRight size={16}/></button><button onClick={nextCase} aria-label="Next case"><ArrowLeft size={16}/></button></nav></div>
-            <small className="lf-results-note">{t.cases.note}</small>
+          <div className="lf-results-inner">
+            <div className="lf-results-heading">
+              <span className="lf-kicker dark-kicker"><i/>{t.cases.eyebrow}</span>
+              <h2>{t.cases.title}<br/><em>{t.cases.highlight}</em></h2>
+              <p>{t.cases.description}</p>
+            </div>
+            <div className="lf-case-archive">
+              <div className="lf-case-topline">
+                <span>{caseUi.archive}</span>
+                <span className="lf-case-top-count"><b>0{caseIndex+1}</b><i/>06</span>
+              </div>
+              <div className="lf-case" dir="ltr" data-case={caseIndex}>
+                <div className="lf-case-image-grid" aria-hidden="true"/>
+                <motion.div className="lf-case-orbit" animate={reduced?undefined:{rotate:caseIndex*60}} transition={{duration:reduced?0:.8,ease:[.22,1,.36,1]}} aria-hidden="true"><i/></motion.div>
+                <AnimatePresence initial={false} mode="sync">
+                  <motion.div className="lf-case-pair" key={currentCase.before} initial={reduced?false:{opacity:0,scale:1.025}} animate={{opacity:1,scale:1}} exit={reduced?undefined:{opacity:0,scale:.99}} transition={{duration:reduced?0:.52,ease:[.22,1,.36,1]}}>
+                    <img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false}/>
+                    <div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false}/></div>
+                  </motion.div>
+                </AnimatePresence>
+                <motion.div className="lf-case-frame-stamp" key={"stamp-"+caseIndex} initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.4,delay:reduced?0:.12}}>
+                  <small>{caseUi.selected}</small>
+                  <b>{caseUi.caseLabel} / 0{caseIndex+1}</b>
+                </motion.div>
+                <motion.span className="lf-case-watermark" key={"number-"+caseIndex} initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.5}} aria-hidden="true">0{caseIndex+1}</motion.span>
+                <div className="lf-split" style={{left:split+"%"}}><span><ArrowLeft size={13}/><ArrowRight size={13}/></span></div>
+                <small className="lf-before-label">{t.cases.before}</small>
+                <small className="lf-after-label">{t.cases.after}</small>
+                <input type="range" min="0" max="100" value={split} onChange={e=>setSplit(Number(e.target.value))} aria-valuetext={split+"%"} aria-label={t.cases.drag}/>
+              </div>
+              <div className="lf-case-controls">
+                <span>{t.cases.drag}</span>
+                <div className="lf-case-tabs" role="group" aria-label={caseUi.open}>
+                  {cases.map((c,i)=><button type="button" key={c.after} className={caseIndex===i?"active":""} aria-pressed={caseIndex===i} onClick={()=>{setCaseIndex(i);setSplit(52);}}>
+                    <span className="lf-case-thumb"><img src={c.after} alt="" loading="lazy"/></span>
+                    <span className="lf-case-tab-copy"><small>0{i+1}</small><b>{caseUi.caseLabel}</b></span>
+                    <i aria-hidden="true"/>
+                  </button>)}
+                </div>
+                <nav aria-label={caseUi.archive}>
+                  <button type="button" onClick={prevCase} aria-label={caseUi.previous}><ArrowRight size={16}/></button>
+                  <button type="button" onClick={nextCase} aria-label={caseUi.next}><ArrowLeft size={16}/></button>
+                </nav>
+              </div>
+              <small className="lf-results-note">{t.cases.note}</small>
+            </div>
           </div>
         </motion.section>
 
