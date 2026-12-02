@@ -97,10 +97,11 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
   const draw=useTransform(p,[0,.095],[0,1]);
   const journeyY=useTransform(p,[.14,.34],["5%","-5%"]);
   const portraitScale=useTransform(p,[.28,.45],[1.12,1]);
-  const serviceX=useTransform(p,[.405,.675],["0vw","-"+((t.services.length-1)*100)+"vw"]);
+  const serviceX=useTransform(p,[.455,.69],["0vw","-"+((t.services.length-1)*100)+"vw"]);
   const progress=useTransform(p,[0,1],[0,100]);
+  const captionOpacity=useTransform(p,[0,.02,.96,1],[1,1,1,0]);
   const labels=[locale==="en"?"ARRIVAL":locale==="ku"?"گەیشتن":"الوصول",t.journey.eyebrow,t.specialist.eyebrow,t.servicesIntro.eyebrow,guide.eyebrow,t.cases.eyebrow,t.contact.eyebrow];
-  const stops=[0,.23,.37,.53,.72,.86,.97];
+  const stops=[0,.23,.37,.46,.72,.86,.97];
   useMotionValueEvent(p,"change",v=>{
     const next=v<.17?0:v<.33?1:v<.45?2:v<.69?3:v<.82?4:v<.95?5:6;
     setScene(old=>old===next?old:next);
@@ -127,7 +128,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
     <header className={"lf-header "+([1,2,4,5].includes(scene)?"light":"dark")}>
       <a className="lf-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a>
       <nav className={menu?"open":""} aria-label={locale==="en"?"Main navigation":"التنقل الرئيسي"}>
-        <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.42)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.nav}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
+        <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.46)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.nav}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
         <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
       </nav>
       <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
@@ -229,7 +230,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           <footer className="lf-footer"><a className="lf-brand" href={getHomePath(locale)}><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a><span>CARE, IN BALANCE.</span><small>© JOELLE · BAGHDAD · 2026</small></footer>
         </motion.section>
       </div>
-      <div className="lf-film-caption"><span>SCENE 0{scene+1}</span><span>{labels[scene]}</span><span>JOELLE / EXPERIENCE</span></div>
+      <motion.div className="lf-film-caption" style={{opacity:captionOpacity}}><span>SCENE 0{scene+1}</span><span>{labels[scene]}</span><span>JOELLE / EXPERIENCE</span></motion.div>
     </section>
     <div className="lf-mobile-dock"><a href={"tel:"+phone}><Phone size={15}/>{t.contact.call}</a><button onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button></div>
     <Appointment locale={locale} open={booking} onClose={closeBooking}/>
