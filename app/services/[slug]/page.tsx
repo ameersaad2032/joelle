@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetailPage from "@/components/ServiceDetailPage";
-import { serviceSlugs, type ServiceSlug } from "@/lib/joelle-locales";
+import { localeCopy, serviceSlugs, type ServiceSlug } from "@/lib/joelle-locales";
 
 export const dynamicParams = false;
 
@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = (await import("@/lib/joelle-locales")).localeCopy.ar.services.find((item) => item.slug === slug);
+  const service = localeCopy.ar.services.find((item) => item.slug === slug);
   if (!service) return {};
   return {
     title: service.title + " | مركز جويل",
