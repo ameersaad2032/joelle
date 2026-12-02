@@ -19,9 +19,9 @@ const cases = [
 ];
 
 const guideCopy = {
-  ar: { eyebrow:"THE POINT OF CARE", title:"كل ابتسامة لها", highlight:"نقطة بداية.", description:"اختر الجانب الذي ترغب بمناقشته، وسنوصلك إلى المعلومات المرتبطة به.", select:"اختر نقطة البداية", focus:"مسارك يبدأ من هنا", explore:"اكتشف تفاصيل الخدمة", consult:"ناقش احتياجك مع الطبيب", note:"هذا الدليل للتوجيه إلى المعلومات فقط؛ ويُحدَّد الخيار الطبي بعد الفحص والاستشارة." },
-  en: { eyebrow:"THE POINT OF CARE", title:"Every smile has", highlight:"a place to begin.", description:"Choose what you would like to explore and find the information related to it.", select:"CHOOSE YOUR STARTING POINT", focus:"YOUR NEXT STEP", explore:"Explore this service", consult:"Discuss it with a specialist", note:"This guide helps you explore information. Clinical suitability is determined after examination and consultation." },
-  ku: { eyebrow:"THE POINT OF CARE", title:"هەر پێکەنینێک", highlight:"خاڵێکی دەستپێکی هەیە.", description:"ئەو بابەتە هەڵبژێرە کە دەتەوێت زیاتر لەبارەیەوە بزانیت.", select:"خاڵی دەستپێک هەڵبژێرە", focus:"ڕێگاکەت لێرەوە دەست پێدەکات", explore:"زیاتر لەبارەی خزمەتگوزارییەکە", consult:"لەگەڵ پزیشک گفتوگۆ بکە", note:"ئەم ڕێنماییە تەنها بۆ زانیارییە؛ گونجاوی چارەسەر دوای پشکنین و ڕاوێژی پزیشکی دیاری دەکرێت." }
+  ar: { eyebrow:"THE POINT OF CARE", title:"كل ابتسامة لها", highlight:"نقطة بداية.", description:"اختر الجانب الذي ترغب بمناقشته، وسنوصلك إلى المعلومات المرتبطة به.", select:"اختر نقطة البداية", nav:"ابدأ من هنا", focus:"مسارك يبدأ من هنا", explore:"اكتشف تفاصيل الخدمة", consult:"ناقش احتياجك مع الطبيب", note:"هذا الدليل للتوجيه إلى المعلومات فقط؛ ويُحدَّد الخيار الطبي بعد الفحص والاستشارة." },
+  en: { eyebrow:"THE POINT OF CARE", title:"Every smile has", highlight:"a place to begin.", description:"Choose what you would like to explore and find the information related to it.", select:"CHOOSE YOUR STARTING POINT", nav:"START HERE", focus:"YOUR NEXT STEP", explore:"Explore this service", consult:"Discuss it with a specialist", note:"This guide helps you explore information. Clinical suitability is determined after examination and consultation." },
+  ku: { eyebrow:"THE POINT OF CARE", title:"هەر پێکەنینێک", highlight:"خاڵێکی دەستپێکی هەیە.", description:"ئەو بابەتە هەڵبژێرە کە دەتەوێت زیاتر لەبارەیەوە بزانیت.", select:"خاڵی دەستپێک هەڵبژێرە", nav:"لێرەوە دەست پێبکە", focus:"ڕێگاکەت لێرەوە دەست پێدەکات", explore:"زیاتر لەبارەی خزمەتگوزارییەکە", consult:"لەگەڵ پزیشک گفتوگۆ بکە", note:"ئەم ڕێنماییە تەنها بۆ زانیارییە؛ گونجاوی چارەسەر دوای پشکنین و ڕاوێژی پزیشکی دیاری دەکرێت." }
 } as const;
 
 const markA = "M53.25 0 C69 0 79.5 11.25 79.5 27.75 L79.5 59.25 C79.5 75.75 69.75 89.25 54.75 96.75 C60.75 87 63.75 76.5 63.75 62.25 L63.75 28.5 C63.75 19.5 58.5 13.5 49.5 13.5 Z";
@@ -127,7 +127,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
     <header className={"lf-header "+([1,2,4,5].includes(scene)?"light":"dark")}>
       <a className="lf-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a>
       <nav className={menu?"open":""} aria-label={locale==="en"?"Main navigation":"التنقل الرئيسي"}>
-        <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.53)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.select}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
+        <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.42)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.nav}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
         <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
       </nav>
       <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
@@ -222,7 +222,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           </div>
         </motion.section>
 
-        <motion.section className={"lf-scene lf-finale "+(scene===5?"active":"")} style={{opacity:op6}}>
+        <motion.section className={"lf-scene lf-finale "+(scene===6?"active":"")} style={{opacity:op6}}>
           <div className="lf-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="lf-finale-top"><span>JOELLE / BAGHDAD / IRAQ</span><span>THE END IS A BEGINNING</span></div>
           <div className="lf-finale-copy"><span className="lf-kicker"><i/>{t.contact.eyebrow}</span><h2>{t.contact.title}<br/><em>{t.contact.highlight}</em></h2><p>{t.contact.description}</p><button className="lf-button lf-sand-button" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={18}/></button></div>
           <div className="lf-finale-details"><div><span>{t.contact.visit}</span><p><MapPin size={15}/>{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer">{t.contact.map} <ArrowUpLeft size={14}/></a></div><div><span>{t.contact.call}</span><a href={"tel:"+phone}>{phoneText}</a></div><div><span>{t.contact.email}</span><a href={"mailto:"+email}>{email}</a></div></div>

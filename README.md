@@ -45,7 +45,7 @@ The visual language combines:
 - Clinical imagery is referenced from JOELLE's published media library.
 - No fabricated patient reviews, staff credentials, or clinical outcome guarantees are introduced.
 - AI smile assessment is described as an initial visual review, not a medical diagnosis.
-- Appointment request opens a prepared email for the visitor to review and send; direct phone contact remains available.
+- Appointment request opens WhatsApp with a prepared message for the visitor to review and send; direct phone contact remains available.
 
 ## Preview
 https://ameersaad2032.github.io/joelle/

@@ -75,7 +75,7 @@
 .lf-guide-workbench{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(20px,4vw,58px);align-items:stretch;padding-top:20px;border-top:1px solid rgba(18,58,49,.18)}
 .lf-guide-options{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .lf-guide-options-label{display:block;margin-bottom:10px;color:#8a968c;font:600 7px var(--joelle-en);letter-spacing:.15em}
-.lf-guide-option{display:grid;grid-template-columns:42px 1fr 28px;align-items:center;gap:12px;min-height:69px;padding:8px 10px;border:0;border-bottom:1px solid rgba(18,58,49,.14);background:transparent;color:var(--lf-g);text-align:start;transition:background .25s,padding .25s}
+.lf-guide-option{position:relative;display:grid;grid-template-columns:42px 1fr 28px;align-items:center;gap:12px;min-height:69px;padding:8px 10px;border:0;border-bottom:1px solid rgba(18,58,49,.14);background:transparent;color:var(--lf-g);text-align:start;transition:background .25s,padding .25s}
 .lf-guide-option:hover,.lf-guide-option.active{padding-inline:15px;background:rgba(255,255,255,.48)}
 .lf-guide-number{color:#a2aaa2;font:500 9px var(--joelle-en);letter-spacing:.12em}
 .lf-guide-option-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -118,7 +118,7 @@
 .lf-guide-heading h2{margin:8px 0 5px;font-size:clamp(30px,8.5vw,42px)}
 .lf-guide-heading>p{max-width:100%;font-size:9px;line-height:1.8}
 .lf-guide-workbench{display:flex;flex-direction:column;gap:10px;padding-top:0;border-top:0}
-.lf-guide-options{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(126px,1fr);gap:6px;overflow-x:auto;padding:2px 2px 7px;scroll-snap-type:x mandatory}
+.lf-guide-options{display:grid;grid-template-columns:repeat(4,minmax(126px,1fr));grid-auto-flow:row;gap:6px;overflow-x:auto;padding:2px 2px 7px;scroll-snap-type:x mandatory}
 .lf-guide-options-label{grid-column:1/-1;margin:0 0 2px}
 .lf-guide-option{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:59px;padding:8px 10px;border:1px solid rgba(18,58,49,.16);scroll-snap-align:start}
 .lf-guide-option:hover,.lf-guide-option.active{padding:8px 10px;background:rgba(255,255,255,.72);border-color:rgba(18,58,49,.42)}
