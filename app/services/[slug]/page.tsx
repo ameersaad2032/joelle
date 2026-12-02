@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetailPage from "@/components/ServiceDetailPage";
 import { localeCopy, serviceSlugs, type ServiceSlug } from "@/lib/joelle-locales";
+import { isIndexable, siteUrl } from "@/lib/site-config";
 
 export const dynamicParams = false;
 
@@ -17,14 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: service.title + " | مركز جويل",
     description: service.description,
     alternates: {
-      canonical: "/joelle/services/" + slug + "/",
+      canonical: siteUrl("/services/" + slug + "/"),
       languages: {
-        ar: "/joelle/services/" + slug + "/",
-        en: "/joelle/en/services/" + slug + "/",
-        "ckb-IQ": "/joelle/ku/services/" + slug + "/", ku: "/joelle/ku/services/" + slug + "/"
+        ar: siteUrl("/services/" + slug + "/"),
+        en: siteUrl("/en/services/" + slug + "/"),
+        "ckb-IQ": siteUrl("/ku/services/" + slug + "/"), ku: siteUrl("/ku/services/" + slug + "/")
       }
     },
-    robots: { index: false, follow: true }
+    robots: { index: isIndexable, follow: true }
   };
 }
 

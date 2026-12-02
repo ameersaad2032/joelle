@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
 .joelle-living-film{--lf-g:#123A31;--lf-deep:#09251F;--lf-ivory:#F6F4EF;--lf-sand:#D8C8B5;--lf-ink:#1E2924;--lf-muted:#78827B;position:relative;isolation:isolate;overflow:clip;background:var(--lf-deep);color:var(--lf-ivory);font-family:var(--joelle-ar);line-height:1.65}
 .joelle-living-film *{box-sizing:border-box}.joelle-living-film a{color:inherit;text-decoration:none}.joelle-living-film button{font:inherit;cursor:pointer}.joelle-living-film img{display:block;max-width:100%}
 .lf-progress{position:fixed;z-index:180;top:0;inset-inline:0;height:2px;background:var(--lf-sand);transform-origin:left center}

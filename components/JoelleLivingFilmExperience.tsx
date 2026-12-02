@@ -281,8 +281,8 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
                 <motion.div className="lf-case-orbit" animate={reduced?undefined:{rotate:caseIndex*60}} transition={{duration:reduced?0:.8,ease:[.22,1,.36,1]}} aria-hidden="true"><i/></motion.div>
                 <AnimatePresence initial={false} mode="sync">
                   <motion.div className="lf-case-pair" key={currentCase.before} initial={reduced?false:{opacity:0,scale:1.025}} animate={{opacity:1,scale:1}} exit={reduced?undefined:{opacity:0,scale:.99}} transition={{duration:reduced?0:.52,ease:[.22,1,.36,1]}}>
-                    <img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false} decoding="async"/>
-                    <div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false} decoding="async"/></div>
+                    <img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false} loading="lazy" decoding="async"/>
+                    <div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false} loading="lazy" decoding="async"/></div>
                   </motion.div>
                 </AnimatePresence>
                 <motion.div className="lf-case-frame-stamp" key={"stamp-"+caseIndex} initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.4,delay:reduced?0:.12}}>

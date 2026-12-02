@@ -1,4 +1,4 @@
-name: Deploy JOLLE preview to GitHub Pages
+name: Build JOELLE preview (no production publish)
 
 on:
   workflow_dispatch:
@@ -8,16 +8,19 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: jolle-preview
-  cancel-in-progress: false
+  group: joelle-preview-build
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      JOELLE_DEPLOY_TARGET: preview
+      NEXT_PUBLIC_SITE_URL: https://ameersaad2032.github.io
+      NEXT_PUBLIC_BASE_PATH: /joelle
+      NEXT_PUBLIC_INDEXABLE: "false"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,9 +29,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Install project dependencies
         run: npm install --no-audit --no-fund
@@ -42,18 +42,10 @@ jobs:
       - name: Smoke test exported routes
         run: npm run smoke:static
 
-      - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: joelle-preview-static
           path: ./out
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy preview
-        id: deployment
-        uses: actions/deploy-pages@v4
+          if-no-files-found: error
+          retention-days: 14

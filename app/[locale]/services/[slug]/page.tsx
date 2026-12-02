@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetailPage from "@/components/ServiceDetailPage";
 import { isLocale, localeCopy, serviceSlugs, type ServiceSlug } from "@/lib/joelle-locales";
+import { isIndexable, siteUrl } from "@/lib/site-config";
+import LocaleDocumentAttributes from "@/components/LocaleDocumentAttributes";
 
 export const dynamicParams = false;
 
@@ -18,19 +20,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: service.title + " | JOELLE",
     description: service.description,
     alternates: {
-      canonical: "/joelle/" + rawLocale + "/services/" + slug + "/",
+      canonical: siteUrl("/" + rawLocale + "/services/" + slug + "/"),
       languages: {
-        ar: "/joelle/services/" + slug + "/",
-        en: "/joelle/en/services/" + slug + "/",
-        "ckb-IQ": "/joelle/ku/services/" + slug + "/", ku: "/joelle/ku/services/" + slug + "/"
+        ar: siteUrl("/services/" + slug + "/"),
+        en: siteUrl("/en/services/" + slug + "/"),
+        "ckb-IQ": siteUrl("/ku/services/" + slug + "/"), ku: siteUrl("/ku/services/" + slug + "/")
       }
     },
-    robots: { index: false, follow: true }
+    robots: { index: isIndexable, follow: true }
   };
 }
 
 export default async function LocalizedService({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale: rawLocale, slug: rawSlug } = await params;
   if (!isLocale(rawLocale) || rawLocale === "ar" || !serviceSlugs.includes(rawSlug as ServiceSlug)) notFound();
-  return <ServiceDetailPage locale={rawLocale} slug={rawSlug as ServiceSlug} />;
+  return <><LocaleDocumentAttributes locale={rawLocale} /><ServiceDetailPage locale={rawLocale} slug={rawSlug as ServiceSlug} /></>;
 }
