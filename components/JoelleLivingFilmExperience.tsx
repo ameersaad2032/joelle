@@ -17,6 +17,13 @@ const cases = [
   { before: media+"221.webp", after: media+"ee2.webp" },
   { before: media+"dd1.webp", after: media+"dd2.webp" }
 ];
+
+const guideCopy = {
+  ar: { eyebrow:"THE POINT OF CARE", title:"كل ابتسامة لها", highlight:"نقطة بداية.", description:"اختر الجانب الذي ترغب بمناقشته، وسنوصلك إلى المعلومات المرتبطة به.", select:"اختر نقطة البداية", focus:"مسارك يبدأ من هنا", explore:"اكتشف تفاصيل الخدمة", consult:"ناقش احتياجك مع الطبيب", note:"هذا الدليل للتوجيه إلى المعلومات فقط؛ ويُحدَّد الخيار الطبي بعد الفحص والاستشارة." },
+  en: { eyebrow:"THE POINT OF CARE", title:"Every smile has", highlight:"a place to begin.", description:"Choose what you would like to explore and find the information related to it.", select:"CHOOSE YOUR STARTING POINT", focus:"YOUR NEXT STEP", explore:"Explore this service", consult:"Discuss it with a specialist", note:"This guide helps you explore information. Clinical suitability is determined after examination and consultation." },
+  ku: { eyebrow:"THE POINT OF CARE", title:"هەر پێکەنینێک", highlight:"خاڵێکی دەستپێکی هەیە.", description:"ئەو بابەتە هەڵبژێرە کە دەتەوێت زیاتر لەبارەیەوە بزانیت.", select:"خاڵی دەستپێک هەڵبژێرە", focus:"ڕێگاکەت لێرەوە دەست پێدەکات", explore:"زیاتر لەبارەی خزمەتگوزارییەکە", consult:"لەگەڵ پزیشک گفتوگۆ بکە", note:"ئەم ڕێنماییە تەنها بۆ زانیارییە؛ گونجاوی چارەسەر دوای پشکنین و ڕاوێژی پزیشکی دیاری دەکرێت." }
+} as const;
+
 const markA = "M53.25 0 C69 0 79.5 11.25 79.5 27.75 L79.5 59.25 C79.5 75.75 69.75 89.25 54.75 96.75 C60.75 87 63.75 76.5 63.75 62.25 L63.75 28.5 C63.75 19.5 58.5 13.5 49.5 13.5 Z";
 const markB = "M2.25 62.25 C12.75 51.75 26.25 46.5 41.25 46.5 L54.75 46.5 C51.75 60.75 41.25 72.75 26.25 77.25 C14.25 80.25 4.5 75.75 .75 68.25 C0 66 .75 63.75 2.25 62.25 Z";
 
@@ -71,32 +78,36 @@ function Appointment({ locale, open, onClose }: { locale:Locale; open:boolean; o
 }
 
 export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
-  const t=localeCopy[locale], dir=t.dir, reduced=!!useReducedMotion();
+  const t=localeCopy[locale], dir=t.dir, reduced=!!useReducedMotion(), guide=guideCopy[locale];
   const filmRef=useRef<HTMLElement>(null);
   const [scene,setScene]=useState(0),[step,setStep]=useState(0),[caseIndex,setCaseIndex]=useState(0),[split,setSplit]=useState(52);
-  const [booking,setBooking]=useState(false),[menu,setMenu]=useState(false);
+  const [booking,setBooking]=useState(false),[menu,setMenu]=useState(false),[activeGuide,setActiveGuide]=useState(0);
   const closeBooking=useCallback(()=>setBooking(false),[]);
   const {scrollYProgress}=useScroll({target:filmRef,offset:["start start","end end"]});
   const p=useSpring(scrollYProgress,{stiffness:95,damping:27,mass:.25});
-  const op0=useTransform(p,[0,.12,.19,.225],[1,1,0,0]);
-  const op1=useTransform(p,[.155,.22,.32,.375],[0,1,1,0]);
-  const op2=useTransform(p,[.32,.385,.475,.535],[0,1,1,0]);
-  const op3=useTransform(p,[.48,.545,.72,.79],[0,1,1,0]);
-  const op4=useTransform(p,[.735,.795,.875,.935],[0,1,1,0]);
-  const op5=useTransform(p,[.88,.945,1],[0,1,1]);
-  const heroY=useTransform(p,[0,.22],["0%","-9%"]), heroScale=useTransform(p,[0,.22],[1.02,1.16]);
+  const op0=useTransform(p,[0,.09,.13,.17],[1,1,0,0]);
+  const op1=useTransform(p,[.12,.18,.27,.33],[0,1,1,0]);
+  const op2=useTransform(p,[.28,.34,.39,.45],[0,1,1,0]);
+  const op3=useTransform(p,[.40,.47,.63,.70],[0,1,1,0]);
+  const op4=useTransform(p,[.66,.72,.77,.83],[0,1,1,0]);
+  const op5=useTransform(p,[.79,.85,.90,.95],[0,1,1,0]);
+  const op6=useTransform(p,[.91,.96,1],[0,1,1]);
+  const heroY=useTransform(p,[0,.20],["0%","-9%"]), heroScale=useTransform(p,[0,.20],[1.02,1.16]);
   const heroMask=useTransform(p,[0,.085,.17],["inset(0 50% 0 50%)","inset(0 0% 0 0%)","inset(0 0% 0 0%)"]);
   const draw=useTransform(p,[0,.095],[0,1]);
-  const journeyY=useTransform(p,[.16,.38],["5%","-5%"]);
-  const portraitScale=useTransform(p,[.32,.55],[1.12,1]);
-  const serviceX=useTransform(p,[.545,.77],["0vw","-"+((t.services.length-1)*100)+"vw"]);
+  const journeyY=useTransform(p,[.14,.34],["5%","-5%"]);
+  const portraitScale=useTransform(p,[.28,.45],[1.12,1]);
+  const serviceX=useTransform(p,[.405,.675],["0vw","-"+((t.services.length-1)*100)+"vw"]);
   const progress=useTransform(p,[0,1],[0,100]);
-  const labels=[locale==="en"?"ARRIVAL":locale==="ku"?"گەیشتن":"الوصول",t.journey.eyebrow,t.specialist.eyebrow,t.servicesIntro.eyebrow,t.cases.eyebrow,t.contact.eyebrow];
-  const stops=[0,.22,.39,.55,.80,.95];
+  const labels=[locale==="en"?"ARRIVAL":locale==="ku"?"گەیشتن":"الوصول",t.journey.eyebrow,t.specialist.eyebrow,t.servicesIntro.eyebrow,guide.eyebrow,t.cases.eyebrow,t.contact.eyebrow];
+  const stops=[0,.23,.37,.53,.72,.86,.97];
   useMotionValueEvent(p,"change",v=>{
-    const next=v<.19?0:v<.34?1:v<.50?2:v<.77?3:v<.91?4:5;
+    const next=v<.17?0:v<.33?1:v<.45?2:v<.69?3:v<.82?4:v<.95?5:6;
     setScene(old=>old===next?old:next);
-    if(v>=.205&&v<=.34)setStep(Math.min(3,Math.max(0,Math.floor((v-.205)/.037))));
+    if(v>=.18&&v<=.32){
+      const nextStep=Math.min(3,Math.max(0,Math.floor((v-.18)/.035)));
+      setStep(old=>old===nextStep?old:nextStep);
+    }
   });
   useEffect(()=>{
     document.documentElement.lang=locale==="ku"?"ckb":locale; document.documentElement.dir=dir;
@@ -113,10 +124,10 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
 
   return <main className={"joelle-living-film lf-"+locale} dir={dir} lang={locale==="ku"?"ckb":locale}>
     <motion.div className="lf-progress" style={{scaleX:progress}} aria-hidden="true"/>
-    <header className={"lf-header "+([1,2,4].includes(scene)?"light":"dark")}>
+    <header className={"lf-header "+([1,2,4,5].includes(scene)?"light":"dark")}>
       <a className="lf-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a>
       <nav className={menu?"open":""} aria-label={locale==="en"?"Main navigation":"التنقل الرئيسي"}>
-        <button onClick={()=>jump(.22)}>{t.nav.about}</button><button onClick={()=>jump(.55)}>{t.nav.services}</button><button onClick={()=>jump(.39)}>{t.nav.specialist}</button><button onClick={()=>jump(.80)}>{t.nav.results}</button><button onClick={()=>jump(.95)}>{t.nav.contact}</button>
+        <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.53)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.select}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
         <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
       </nav>
       <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
@@ -133,7 +144,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
             <span className="lf-kicker"><i/>{t.hero.eyebrow}</span>
             <motion.h1 initial={reduced?false:{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:1,delay:.2,ease:[.22,1,.36,1]}}>{t.hero.title}<br/><em>{t.hero.highlight}</em></motion.h1>
             <motion.p initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.8,delay:.55}}>{t.hero.description}</motion.p>
-            <div className="lf-actions"><button className="lf-button lf-sand-button" onClick={()=>setBooking(true)}>{t.hero.primary} <ArrowUpLeft size={17}/></button><button className="lf-link" onClick={()=>jump(.22)}>{t.hero.secondary} <ArrowDown size={15}/></button></div>
+            <div className="lf-actions"><button className="lf-button lf-sand-button" onClick={()=>setBooking(true)}>{t.hero.primary} <ArrowUpLeft size={17}/></button><button className="lf-link" onClick={()=>jump(.23)}>{t.hero.secondary} <ArrowDown size={15}/></button></div>
           </div><div className="lf-emblem"><Mark draw={draw} reduced={reduced}/><span>CARE / IN BALANCE</span><small>33°18' N — 44°21' E</small></div></div>
           <div className="lf-opening-footer"><span>01 / BAGHDAD</span><i/><span>{t.hero.note}</span><small>SCROLL TO ENTER ↓</small></div>
         </motion.section>
@@ -143,7 +154,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           <div className="lf-journey-copy"><span className="lf-kicker dark-kicker"><i/>{t.journey.eyebrow}</span><small className="lf-step-count">0{step+1} / 04</small>
             <h2>{t.journey.title}<br/><em>{t.journey.highlight}</em></h2><p>{t.journey.description}</p>
             <div className="lf-step-stage"><span>{t.journey.steps[step].kicker}</span><AnimatePresence mode="wait" initial={false}><motion.div key={step} initial={reduced?false:{opacity:0,y:18,filter:"blur(7px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-12}} transition={{duration:reduced?0:.45}}><h3>{t.journey.steps[step].title}</h3><p>{t.journey.steps[step].description}</p></motion.div></AnimatePresence></div>
-            <div className="lf-step-dots">{t.journey.steps.map((s,i)=><button key={s.kicker} className={step===i?"active":""} onClick={()=>jump(.205+i*.037)} aria-label={s.title}><i/><small>0{i+1}</small></button>)}</div>
+            <div className="lf-step-dots">{t.journey.steps.map((s,i)=><button key={s.kicker} className={step===i?"active":""} onClick={()=>jump(.18+i*.035)} aria-label={s.title}><i/><small>0{i+1}</small></button>)}</div>
           </div>
         </motion.section>
 
@@ -166,7 +177,44 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           <div className="lf-services-bottom"><span>THE JOELLE PATHWAYS</span><span>SCROLL TO MOVE THROUGH THE CHAPTERS <i/></span></div>
         </motion.section>
 
-        <motion.section className={"lf-scene lf-results "+(scene===4?"active":"")} style={{opacity:op4}}>
+        <motion.section className={"lf-scene lf-guide "+(scene===4?"active":"")} style={{opacity:op4}}>
+          <div className="lf-guide-inner">
+            <div className="lf-guide-heading">
+              <span className="lf-kicker dark-kicker"><i/>{guide.eyebrow}</span>
+              <h2>{guide.title}<br/><em>{guide.highlight}</em></h2>
+              <p>{guide.description}</p>
+            </div>
+            <div className="lf-guide-workbench" dir={dir}>
+              <div className="lf-guide-options" role="group" aria-label={guide.select}>
+                <small className="lf-guide-options-label">{guide.select}</small>
+                {t.services.map((s,i)=><button key={s.slug} type="button" className={"lf-guide-option "+(activeGuide===i?"active":"")} aria-pressed={activeGuide===i} onClick={()=>setActiveGuide(i)}>
+                  <span className="lf-guide-number">{s.number}</span>
+                  <span className="lf-guide-option-copy"><small>{s.en}</small><b>{s.title}</b></span>
+                  <span className="lf-guide-marker">{activeGuide===i&&<motion.i layoutId="lf-guide-dot" transition={{type:"spring",stiffness:360,damping:28}}/>}</span>
+                </button>)}
+              </div>
+              <div className="lf-guide-focus">
+                <motion.div className="lf-guide-orbit" animate={reduced?undefined:{rotate:activeGuide*90}} transition={{duration:.9,ease:[.22,1,.36,1]}}><i className="lf-guide-orbit-point"/></motion.div>
+                <div className="lf-guide-orbit-inner" aria-hidden="true"/>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div className="lf-guide-focus-copy" key={activeGuide} initial={reduced?false:{opacity:0,y:18,filter:"blur(6px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-12,filter:"blur(4px)"}} transition={{duration:reduced?0:.42}}>
+                    <small>{guide.focus} / 0{activeGuide+1}</small>
+                    <h3>{t.services[activeGuide].title}</h3>
+                    <p>{t.services[activeGuide].description}</p>
+                    <div className="lf-guide-actions">
+                      <a href={getServicePath(locale,t.services[activeGuide].slug)}>{guide.explore} <ArrowUpLeft size={15}/></a>
+                      <button type="button" onClick={()=>setBooking(true)}>{guide.consult}</button>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+                <span className="lf-guide-signature">A POINT / A PATH / A PLAN</span>
+              </div>
+            </div>
+            <small className="lf-guide-note">{guide.note}</small>
+          </div>
+        </motion.section>
+
+        <motion.section className={"lf-scene lf-results "+(scene===5?"active":"")} style={{opacity:op5}}>
           <div className="lf-results-inner"><div className="lf-results-heading"><span className="lf-kicker dark-kicker"><i/>{t.cases.eyebrow}</span><h2>{t.cases.title}<br/><em>{t.cases.highlight}</em></h2><p>{t.cases.description}</p></div>
             <div className="lf-case" dir="ltr"><img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false}/><div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false}/></div><div className="lf-split" style={{left:split+"%"}}><span><ArrowLeft size={13}/><ArrowRight size={13}/></span></div><small className="lf-before-label">{t.cases.before}</small><small className="lf-after-label">{t.cases.after}</small><input type="range" min="0" max="100" value={split} onChange={e=>setSplit(Number(e.target.value))} aria-label={t.cases.drag}/></div>
             <div className="lf-case-controls"><span>{t.cases.drag}</span><div>{cases.map((c,i)=><button key={c.after} className={caseIndex===i?"active":""} onClick={()=>{setCaseIndex(i);setSplit(52);}} aria-label={"Case "+(i+1)}><img src={c.after} alt="" loading="lazy"/></button>)}</div><nav><button onClick={prevCase} aria-label="Previous case"><ArrowRight size={16}/></button><button onClick={nextCase} aria-label="Next case"><ArrowLeft size={16}/></button></nav></div>
@@ -174,7 +222,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           </div>
         </motion.section>
 
-        <motion.section className={"lf-scene lf-finale "+(scene===5?"active":"")} style={{opacity:op5}}>
+        <motion.section className={"lf-scene lf-finale "+(scene===5?"active":"")} style={{opacity:op6}}>
           <div className="lf-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="lf-finale-top"><span>JOELLE / BAGHDAD / IRAQ</span><span>THE END IS A BEGINNING</span></div>
           <div className="lf-finale-copy"><span className="lf-kicker"><i/>{t.contact.eyebrow}</span><h2>{t.contact.title}<br/><em>{t.contact.highlight}</em></h2><p>{t.contact.description}</p><button className="lf-button lf-sand-button" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={18}/></button></div>
           <div className="lf-finale-details"><div><span>{t.contact.visit}</span><p><MapPin size={15}/>{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer">{t.contact.map} <ArrowUpLeft size={14}/></a></div><div><span>{t.contact.call}</span><a href={"tel:"+phone}>{phoneText}</a></div><div><span>{t.contact.email}</span><a href={"mailto:"+email}>{email}</a></div></div>

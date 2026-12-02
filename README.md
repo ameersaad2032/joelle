@@ -19,6 +19,7 @@ The visual language combines:
 - Scroll-aware chapter rail on large screens.
 - Interactive patient starting-point guide that routes visitors to a relevant service without making a diagnosis.
 - Six selectable before/after cases using the exact image pairs published on the center's website.
+- A guided starting-point scene with four selectable service paths; it routes to information and does not attempt diagnosis.
 - Persistent mobile call / consultation dock.
 - Dentist structured data and preview-safe no-index metadata.
 
@@ -28,12 +29,9 @@ The visual language combines:
 2. The care journey
 3. About JOELLE
 4. Interactive services
-5. Specialist profile
-6. Digital smile assessment
-7. Before / after case comparison
-8. Care principles
-9. Medical journal
-10. FAQ and contact
+5. Guided starting point — the NOQTA-inspired point-to-path interaction
+6. Before / after case comparison
+7. Appointment and contact
 
 ## Development
 - Next.js static export
@@ -51,3 +49,8 @@ The visual language combines:
 
 ## Preview
 https://ameersaad2032.github.io/joelle/
+
+
+## Phase 3 — Point-to-path interaction
+
+The next chapter gives visitors an interactive, non-diagnostic starting point. Selecting a service moves the visual point around the JOELLE orbit and updates the relevant service summary and destination. The NOQTA influence remains a design principle, not a second brand identity.
