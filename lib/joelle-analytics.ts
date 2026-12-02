@@ -91,6 +91,6 @@ export function buildJoelleWhatsAppUrl(message: string, reference: string, local
     ? "\n\n[JOELLE REF: " + details + "]"
     : locale === "ku"
       ? "\n\n[کۆدی بەدواداچوون: " + details + "]"
-      : "\\n\\n[رمز المتابعة: " + details + "]";
+      : "\n\n[رمز المتابعة: " + details + "]";
   return "https://wa.me/9647864489988?text=" + encodeURIComponent(message + note);
 }
