@@ -1,2 +1,2 @@
-import JoelleSignatureExperience from "@/components/JoelleSignatureExperience";
-export default function Home() { return <JoelleSignatureExperience locale="ar" />; }
+import JoelleLivingFilmExperience from "@/components/JoelleLivingFilmExperience";
+export default function Home() { return <JoelleLivingFilmExperience locale="ar" />; }

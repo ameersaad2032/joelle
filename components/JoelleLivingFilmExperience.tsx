@@ -1,0 +1,189 @@
+"use client";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, MapPin, Menu, Phone, X } from "lucide-react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { getHomePath, getServicePath, localeCopy, type Locale } from "@/lib/joelle-locales";
+
+const media = "https://joellesc.iq/wp-content/uploads/2024/08/";
+const phone = "+9647864489988";
+const phoneText = "0786 448 9988";
+const email = "dr-zain.jamal@joellesc.iq";
+const map = "https://maps.app.goo.gl/YuN22yhGQP3rZBz88";
+const cases = [
+  { before: media+"sss1.webp", after: media+"sss2.webp" },
+  { before: media+"gg1.webp", after: media+"gg2.webp" },
+  { before: media+"aaaa1.webp", after: media+"aaaa2.webp" },
+  { before: media+"qq1.webp", after: media+"qq2.webp" },
+  { before: media+"221.webp", after: media+"ee2.webp" },
+  { before: media+"dd1.webp", after: media+"dd2.webp" }
+];
+const markA = "M53.25 0 C69 0 79.5 11.25 79.5 27.75 L79.5 59.25 C79.5 75.75 69.75 89.25 54.75 96.75 C60.75 87 63.75 76.5 63.75 62.25 L63.75 28.5 C63.75 19.5 58.5 13.5 49.5 13.5 Z";
+const markB = "M2.25 62.25 C12.75 51.75 26.25 46.5 41.25 46.5 L54.75 46.5 C51.75 60.75 41.25 72.75 26.25 77.25 C14.25 80.25 4.5 75.75 .75 68.25 C0 66 .75 63.75 2.25 62.25 Z";
+
+function Mark({ draw, reduced }: { draw: MotionValue<number>; reduced: boolean }) {
+  return <div className="lf-mark-orbit" aria-hidden="true">
+    <motion.svg className="lf-orbit lf-orbit-a" viewBox="0 0 500 500" animate={reduced?undefined:{rotate:360}} transition={{duration:55,repeat:Infinity,ease:"linear"}}>
+      <circle cx="250" cy="250" r="226"/><circle cx="250" cy="250" r="186" strokeDasharray="1 9"/><path d="M250 8V492M8 250H492"/>
+    </motion.svg>
+    <motion.svg className="lf-orbit lf-orbit-b" viewBox="0 0 500 500" animate={reduced?undefined:{rotate:-360}} transition={{duration:78,repeat:Infinity,ease:"linear"}}>
+      <circle cx="250" cy="250" r="148"/><circle cx="250" cy="250" r="108"/><path d="M250 92V408M92 250H408"/>
+    </motion.svg>
+    <svg className="lf-mark-symbol" viewBox="0 0 80 98">
+      <motion.path d={markA} fill="none" stroke="currentColor" strokeWidth="1.5" style={{pathLength:draw}}/>
+      <motion.path d={markB} fill="none" stroke="currentColor" strokeWidth="1.5" style={{pathLength:draw}}/>
+      <motion.path d={markA} fill="currentColor" style={{opacity:draw}}/>
+      <motion.path d={markB} fill="currentColor" style={{opacity:draw}}/>
+    </svg>
+    <i/>
+  </div>;
+}
+
+function Appointment({ locale, open, onClose }: { locale:Locale; open:boolean; onClose:()=>void }) {
+  const t=localeCopy[locale]; const reduced=useReducedMotion();
+  useEffect(()=>{
+    if(!open)return;
+    const previous=document.body.style.overflow; document.body.style.overflow="hidden";
+    const key=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();};
+    window.addEventListener("keydown",key);
+    return ()=>{document.body.style.overflow=previous;window.removeEventListener("keydown",key);};
+  },[open,onClose]);
+  const submit=(e:FormEvent<HTMLFormElement>)=>{
+    e.preventDefault(); const data=new FormData(e.currentTarget);
+    const name=String(data.get("name")||""), mobile=String(data.get("phone")||""), treatment=String(data.get("treatment")||t.appointment.general);
+    const message=locale==="en"
+      ?"Hello JOELLE, I would like to arrange a consultation.\nName: "+name+"\nPhone: "+mobile+"\nService: "+treatment
+      :locale==="ku"?"سڵاو ناوەندی جوێل، دەمەوێت کاتێک بۆ ڕاوێژ ڕێکبخەم.\nناو: "+name+"\nمۆبایل: "+mobile+"\nخزمەتگوزاری: "+treatment
+      :"مرحباً مركز جويل، أرغب بتنسيق موعد استشارة.\nالاسم: "+name+"\nالهاتف: "+mobile+"\nالخدمة: "+treatment;
+    window.location.href="https://wa.me/9647864489988?text="+encodeURIComponent(message);
+  };
+  return <AnimatePresence>{open&&<motion.div className="lf-modal-bg" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <motion.div className="lf-modal" role="dialog" aria-modal="true" aria-labelledby="lf-modal-title" initial={reduced?false:{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12}}>
+      <button className="lf-modal-x" onClick={onClose} aria-label={t.appointment.close}><X size={19}/></button>
+      <span className="lf-kicker">{t.appointment.eyebrow}</span><h2 id="lf-modal-title">{t.appointment.title}</h2><p>{t.appointment.description}</p>
+      <form onSubmit={submit}>
+        <label>{t.appointment.name}<input name="name" autoComplete="name" placeholder={t.appointment.namePlaceholder} required/></label>
+        <label>{t.appointment.phone}<input name="phone" type="tel" autoComplete="tel" placeholder={t.appointment.phonePlaceholder} required/></label>
+        <label>{t.appointment.treatment}<select name="treatment" defaultValue={t.appointment.general}><option>{t.appointment.general}</option>{t.services.map(s=><option key={s.slug}>{s.title}</option>)}</select></label>
+        <button className="lf-button lf-dark-button" type="submit">{t.appointment.submit} <ArrowUpLeft size={16}/></button>
+      </form><small>{t.appointment.privacy}</small><a className="lf-modal-phone" href={"tel:"+phone}><Phone size={15}/>{phoneText}</a>
+    </motion.div>
+  </motion.div>}</AnimatePresence>;
+}
+
+export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
+  const t=localeCopy[locale], dir=t.dir, reduced=!!useReducedMotion();
+  const filmRef=useRef<HTMLElement>(null);
+  const [scene,setScene]=useState(0),[step,setStep]=useState(0),[caseIndex,setCaseIndex]=useState(0),[split,setSplit]=useState(52);
+  const [booking,setBooking]=useState(false),[menu,setMenu]=useState(false);
+  const closeBooking=useCallback(()=>setBooking(false),[]);
+  const {scrollYProgress}=useScroll({target:filmRef,offset:["start start","end end"]});
+  const p=useSpring(scrollYProgress,{stiffness:95,damping:27,mass:.25});
+  const op0=useTransform(p,[0,.12,.19,.225],[1,1,0,0]);
+  const op1=useTransform(p,[.155,.22,.32,.375],[0,1,1,0]);
+  const op2=useTransform(p,[.32,.385,.475,.535],[0,1,1,0]);
+  const op3=useTransform(p,[.48,.545,.72,.79],[0,1,1,0]);
+  const op4=useTransform(p,[.735,.795,.875,.935],[0,1,1,0]);
+  const op5=useTransform(p,[.88,.945,1],[0,1,1]);
+  const heroY=useTransform(p,[0,.22],["0%","-9%"]), heroScale=useTransform(p,[0,.22],[1.02,1.16]);
+  const heroMask=useTransform(p,[0,.085,.17],["inset(0 50% 0 50%)","inset(0 0% 0 0%)","inset(0 0% 0 0%)"]);
+  const draw=useTransform(p,[0,.095],[0,1]);
+  const journeyY=useTransform(p,[.16,.38],["5%","-5%"]);
+  const portraitScale=useTransform(p,[.32,.55],[1.12,1]);
+  const serviceX=useTransform(p,[.515,.765],["0vw","-"+((t.services.length-1)*100)+"vw"]);
+  const progress=useTransform(p,[0,1],[0,100]);
+  const labels=[locale==="en"?"ARRIVAL":locale==="ku"?"گەیشتن":"الوصول",t.journey.eyebrow,t.specialist.eyebrow,t.servicesIntro.eyebrow,t.cases.eyebrow,t.contact.eyebrow];
+  const stops=[0,.22,.39,.56,.80,.95];
+  useMotionValueEvent(p,"change",v=>{
+    const next=v<.19?0:v<.34?1:v<.50?2:v<.77?3:v<.91?4:5;
+    setScene(old=>old===next?old:next);
+    if(v>=.205&&v<=.34)setStep(Math.min(3,Math.max(0,Math.floor((v-.205)/.037))));
+  });
+  useEffect(()=>{
+    document.documentElement.lang=locale==="ku"?"ckb":locale; document.documentElement.dir=dir;
+    return()=>{document.documentElement.lang="ar";document.documentElement.dir="rtl";};
+  },[locale,dir]);
+  const jump=(value:number)=>{
+    const node=filmRef.current;if(!node)return;
+    const top=node.getBoundingClientRect().top+window.scrollY,travel=node.offsetHeight-window.innerHeight;
+    window.scrollTo({top:top+Math.max(0,travel)*value,behavior:reduced?"auto":"smooth"});setMenu(false);
+  };
+  const nextCase=()=>{setCaseIndex(v=>(v+1)%cases.length);setSplit(52);};
+  const prevCase=()=>{setCaseIndex(v=>(v-1+cases.length)%cases.length);setSplit(52);};
+  const currentCase=cases[caseIndex];
+
+  return <main className={"joelle-living-film lf-"+locale} dir={dir} lang={locale==="ku"?"ckb":locale}>
+    <motion.div className="lf-progress" style={{scaleX:progress}} aria-hidden="true"/>
+    <header className={"lf-header "+([1,2,4].includes(scene)?"light":"dark")}>
+      <a className="lf-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a>
+      <nav className={menu?"open":""} aria-label={locale==="en"?"Main navigation":"التنقل الرئيسي"}>
+        <button onClick={()=>jump(.22)}>{t.nav.about}</button><button onClick={()=>jump(.56)}>{t.nav.services}</button><button onClick={()=>jump(.39)}>{t.nav.specialist}</button><button onClick={()=>jump(.80)}>{t.nav.results}</button><button onClick={()=>jump(.95)}>{t.nav.contact}</button>
+        <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
+      </nav>
+      <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
+    </header>
+
+    <aside className="lf-rail" aria-label={locale==="en"?"Film chapters":"فصول الرحلة"}><span>JOELLE / FILM</span>{labels.map((label,i)=><button key={label} className={scene===i?"active":""} onClick={()=>jump(stops[i])} aria-label={label} aria-current={scene===i?"step":undefined}><i/><small>0{i+1}</small></button>)}</aside>
+
+    <section className={"lf-film "+(reduced?"reduced":"")} ref={filmRef} aria-label={locale==="en"?"The JOELLE care film":"رحلة العناية في جويل"}>
+      <div className="lf-stage">
+        <motion.section className={"lf-scene lf-opening "+(scene===0?"active":"")} style={{opacity:op0}}>
+          <motion.div className="lf-opening-image" style={{y:heroY,scale:heroScale,clipPath:heroMask}}><img src={media+"ee2.webp"} alt={locale==="en"?"A smile from JOELLE's published clinical work":"ابتسامة من الحالات المنشورة لمركز جويل"} fetchPriority="high"/></motion.div>
+          <div className="lf-opening-shade"/><div className="lf-grid" aria-hidden="true"><i/><i/><i/><i/><i/></div>
+          <div className="lf-opening-inner"><div className="lf-opening-copy">
+            <span className="lf-kicker"><i/>{t.hero.eyebrow}</span>
+            <motion.h1 initial={reduced?false:{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:1,delay:.2,ease:[.22,1,.36,1]}}>{t.hero.title}<br/><em>{t.hero.highlight}</em></motion.h1>
+            <motion.p initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.8,delay:.55}}>{t.hero.description}</motion.p>
+            <div className="lf-actions"><button className="lf-button lf-sand-button" onClick={()=>setBooking(true)}>{t.hero.primary} <ArrowUpLeft size={17}/></button><button className="lf-link" onClick={()=>jump(.22)}>{t.hero.secondary} <ArrowDown size={15}/></button></div>
+          </div><div className="lf-emblem"><Mark draw={draw} reduced={reduced}/><span>CARE / IN BALANCE</span><small>33°18' N — 44°21' E</small></div></div>
+          <div className="lf-opening-footer"><span>01 / BAGHDAD</span><i/><span>{t.hero.note}</span><small>SCROLL TO ENTER ↓</small></div>
+        </motion.section>
+
+        <motion.section className={"lf-scene lf-journey "+(scene===1?"active":"")} style={{opacity:op1}}>
+          <div className="lf-journey-photo"><motion.img src={media+"290_result.webp"} alt={t.specialist.name} style={{y:journeyY}} loading="lazy"/><span>JOELLE / THE FIRST MOMENT</span></div>
+          <div className="lf-journey-copy"><span className="lf-kicker dark-kicker"><i/>{t.journey.eyebrow}</span><small className="lf-step-count">0{step+1} / 04</small>
+            <h2>{t.journey.title}<br/><em>{t.journey.highlight}</em></h2><p>{t.journey.description}</p>
+            <div className="lf-step-stage"><span>{t.journey.steps[step].kicker}</span><AnimatePresence mode="wait" initial={false}><motion.div key={step} initial={reduced?false:{opacity:0,y:18,filter:"blur(7px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-12}} transition={{duration:reduced?0:.45}}><h3>{t.journey.steps[step].title}</h3><p>{t.journey.steps[step].description}</p></motion.div></AnimatePresence></div>
+            <div className="lf-step-dots">{t.journey.steps.map((s,i)=><button key={s.kicker} className={step===i?"active":""} onClick={()=>jump(.205+i*.037)} aria-label={s.title}><i/><small>0{i+1}</small></button>)}</div>
+          </div>
+        </motion.section>
+
+        <motion.section className={"lf-scene lf-specialist "+(scene===2?"active":"")} style={{opacity:op2}}>
+          <motion.img className="lf-specialist-photo" src={media+"290_result.webp"} alt={t.specialist.name} style={{scale:portraitScale}} loading="lazy"/><div className="lf-specialist-shade"/>
+          <div className="lf-specialist-inner"><span className="lf-kicker"><i/>{t.specialist.eyebrow}</span><small>02 / THE HUMAN SIDE</small>
+            <h2>{t.specialist.title}<br/><em>{t.specialist.highlight}</em></h2><p>{t.specialist.description}</p>
+            <div className="lf-signature"><b>{t.specialist.name}</b><small>{t.specialist.role}</small></div><p className="lf-belief">{t.about.note}</p><a href="https://joellesc.iq/" target="_blank" rel="noreferrer">{t.specialist.link} <ArrowUpLeft size={16}/></a>
+          </div><div className="lf-seal" aria-hidden="true"><b>JOELLE</b><i/><small>CARE / IN BALANCE</small></div>
+        </motion.section>
+
+        <motion.section className={"lf-scene lf-services "+(scene===3?"active":"")} style={{opacity:op3}}>
+          <div className="lf-services-top"><span className="lf-kicker"><i/>{t.servicesIntro.eyebrow}</span><small>{t.servicesIntro.disclaimer}</small></div>
+          <motion.div className="lf-service-track" style={reduced?undefined:{x:serviceX}}>
+            {t.services.map((s,i)=><article className="lf-service-panel" key={s.slug} dir={dir}>
+              <div className="lf-service-copy"><small>0{i+1} / CHAPTER</small><span>{s.en}</span><h2>{s.title}</h2><p>{s.description}</p><a href={getServicePath(locale,s.slug)}>{t.servicesIntro.open} <ArrowUpLeft size={16}/></a></div>
+              <div className="lf-service-image"><img src={s.image} alt={s.title} loading="lazy"/><b>J / 0{i+1}</b></div><strong className="lf-ghost-number">0{i+1}</strong>
+            </article>)}
+          </motion.div>
+          <div className="lf-services-bottom"><span>THE JOELLE PATHWAYS</span><span>SCROLL TO MOVE THROUGH THE CHAPTERS <i/></span></div>
+        </motion.section>
+
+        <motion.section className={"lf-scene lf-results "+(scene===4?"active":"")} style={{opacity:op4}}>
+          <div className="lf-results-inner"><div className="lf-results-heading"><span className="lf-kicker dark-kicker"><i/>{t.cases.eyebrow}</span><h2>{t.cases.title}<br/><em>{t.cases.highlight}</em></h2><p>{t.cases.description}</p></div>
+            <div className="lf-case" dir="ltr"><img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false}/><div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false}/></div><div className="lf-split" style={{left:split+"%"}}><span><ArrowLeft size={13}/><ArrowRight size={13}/></span></div><small className="lf-before-label">{t.cases.before}</small><small className="lf-after-label">{t.cases.after}</small><input type="range" min="0" max="100" value={split} onChange={e=>setSplit(Number(e.target.value))} aria-label={t.cases.drag}/></div>
+            <div className="lf-case-controls"><span>{t.cases.drag}</span><div>{cases.map((c,i)=><button key={c.after} className={caseIndex===i?"active":""} onClick={()=>{setCaseIndex(i);setSplit(52);}} aria-label={"Case "+(i+1)}><img src={c.after} alt="" loading="lazy"/></button>)}</div><nav><button onClick={prevCase} aria-label="Previous case"><ArrowRight size={16}/></button><button onClick={nextCase} aria-label="Next case"><ArrowLeft size={16}/></button></nav></div>
+            <small className="lf-results-note">{t.cases.note}</small>
+          </div>
+        </motion.section>
+
+        <motion.section className={"lf-scene lf-finale "+(scene===5?"active":"")} style={{opacity:op5}}>
+          <div className="lf-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="lf-finale-top"><span>JOELLE / BAGHDAD / IRAQ</span><span>THE END IS A BEGINNING</span></div>
+          <div className="lf-finale-copy"><span className="lf-kicker"><i/>{t.contact.eyebrow}</span><h2>{t.contact.title}<br/><em>{t.contact.highlight}</em></h2><p>{t.contact.description}</p><button className="lf-button lf-sand-button" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={18}/></button></div>
+          <div className="lf-finale-details"><div><span>{t.contact.visit}</span><p><MapPin size={15}/>{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer">{t.contact.map} <ArrowUpLeft size={14}/></a></div><div><span>{t.contact.call}</span><a href={"tel:"+phone}>{phoneText}</a></div><div><span>{t.contact.email}</span><a href={"mailto:"+email}>{email}</a></div></div>
+          <footer className="lf-footer"><a className="lf-brand" href={getHomePath(locale)}><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a><span>CARE, IN BALANCE.</span><small>© JOELLE · BAGHDAD · 2026</small></footer>
+        </motion.section>
+      </div>
+      <div className="lf-film-caption"><span>SCENE 0{scene+1}</span><span>{labels[scene]}</span><span>JOELLE / EXPERIENCE</span></div>
+    </section>
+    <div className="lf-mobile-dock"><a href={"tel:"+phone}><Phone size={15}/>{t.contact.call}</a><button onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button></div>
+    <Appointment locale={locale} open={booking} onClose={closeBooking}/>
+  </main>;
+}

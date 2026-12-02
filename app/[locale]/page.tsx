@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import JoelleSignatureExperience from "@/components/JoelleSignatureExperience";
+import JoelleLivingFilmExperience from "@/components/JoelleLivingFilmExperience";
 import { isLocale, localeCopy } from "@/lib/joelle-locales";
 
 export const dynamicParams = false;
@@ -34,5 +34,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function LocalizedHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale) || rawLocale === "ar") notFound();
-  return <JoelleSignatureExperience locale={rawLocale} />;
+  return <JoelleLivingFilmExperience locale={rawLocale} />;
 }
