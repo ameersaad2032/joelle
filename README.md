@@ -54,3 +54,11 @@ https://ameersaad2032.github.io/joelle/
 ## Phase 3 — Point-to-path interaction
 
 The next chapter gives visitors an interactive, non-diagnostic starting point. Selecting a service moves the visual point around the JOELLE orbit and updates the relevant service summary and destination. The NOQTA influence remains a design principle, not a second brand identity.
+
+
+## Phase 4 — Cinematic case archive
+
+- The six published before/after pairs are presented as an editorial case archive.
+- Case changes use a restrained crossfade and scale transition, with a rotating point-and-orbit marker and a large chapter index.
+- The comparison slider remains keyboard-operable, with six selectable thumbnail tabs and previous/next controls.
+- Case labels remain neutral visual identifiers; no treatment type or outcome is inferred from the imagery.

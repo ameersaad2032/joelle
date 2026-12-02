@@ -222,3 +222,11 @@
 @media(prefers-reduced-motion:reduce){
 .lf-case-pair,.lf-case-orbit,.lf-case-frame-stamp,.lf-case-watermark{transition:none!important;animation:none!important}
 }
+
+/* Case archive tab specificity: keep the editorial tab layout above legacy thumbnail rules. */
+.lf-case-controls>.lf-case-tabs>button{flex:0 0 132px;height:auto;min-height:51px;overflow:visible;padding:4px 8px;border:1px solid rgba(18,58,49,.12);opacity:.62}
+.lf-case-controls>.lf-case-tabs>button.active{border:1px solid rgba(18,58,49,.52);opacity:1}
+@media(max-width:560px){
+.lf-case-controls>.lf-case-tabs>button{flex-basis:104px;height:auto;min-height:40px;padding:3px 5px}
+.lf-case-controls>.lf-case-tabs>button.active{border:1px solid rgba(18,58,49,.52)}
+}
