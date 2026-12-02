@@ -54,12 +54,27 @@ function Mark({ draw, reduced }: { draw: MotionValue<number>; reduced: boolean }
 
 function Appointment({ locale, open, onClose, initialTreatment }: { locale:Locale; open:boolean; onClose:()=>void; initialTreatment:string }) {
   const t=localeCopy[locale]; const reduced=useReducedMotion();
+  const modalRef=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     if(!open)return;
-    const previous=document.body.style.overflow; document.body.style.overflow="hidden";
-    const key=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();};
-    window.addEventListener("keydown",key);
-    return ()=>{document.body.style.overflow=previous;window.removeEventListener("keydown",key);};
+    const previousOverflow=document.body.style.overflow;
+    const previousFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    document.body.style.overflow="hidden";
+    const selector="a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])";
+    const focusable=()=>Array.from(modalRef.current?.querySelectorAll<HTMLElement>(selector)??[]);
+    focusable()[0]?.focus();
+    const key=(e:KeyboardEvent)=>{
+      if(e.key==="Escape"){onClose();return;}
+      if(e.key!=="Tab")return;
+      const items=focusable();
+      if(!items.length){e.preventDefault();return;}
+      const first=items[0],last=items[items.length-1];
+      if(!modalRef.current?.contains(document.activeElement)){e.preventDefault();(e.shiftKey?last:first).focus();}
+      else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    };
+    document.addEventListener("keydown",key);
+    return ()=>{document.body.style.overflow=previousOverflow;document.removeEventListener("keydown",key);previousFocus?.focus();};
   },[open,onClose]);
   const submit=(e:FormEvent<HTMLFormElement>)=>{
     e.preventDefault(); const data=new FormData(e.currentTarget);
@@ -71,7 +86,7 @@ function Appointment({ locale, open, onClose, initialTreatment }: { locale:Local
     window.location.href="https://wa.me/9647864489988?text="+encodeURIComponent(message);
   };
   return <AnimatePresence>{open&&<motion.div className="lf-modal-bg" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-    <motion.div className="lf-modal" role="dialog" aria-modal="true" aria-labelledby="lf-modal-title" initial={reduced?false:{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12}}>
+    <motion.div ref={modalRef} className="lf-modal" role="dialog" aria-modal="true" aria-labelledby="lf-modal-title" initial={reduced?false:{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12}}>
       <button className="lf-modal-x" onClick={onClose} aria-label={t.appointment.close}><X size={19}/></button>
       <span className="lf-kicker">{t.appointment.eyebrow}</span><h2 id="lf-modal-title">{t.appointment.title}</h2><p>{t.appointment.description}</p>
       <form onSubmit={submit}>
@@ -137,6 +152,12 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
     const top=node.getBoundingClientRect().top+window.scrollY,travel=node.offsetHeight-window.innerHeight;
     window.scrollTo({top:top+Math.max(0,travel)*value,behavior:reduced?"auto":"smooth"});setMenu(false);
   };
+  useEffect(()=>{
+    if(window.location.hash!=="#services")return;
+    const node=filmRef.current;if(!node)return;
+    const top=node.getBoundingClientRect().top+window.scrollY,travel=node.offsetHeight-window.innerHeight;
+    window.scrollTo({top:top+Math.max(0,travel)*.46,behavior:reduced?"auto":"smooth"});
+  },[locale,reduced]);
   const nextCase=()=>{setCaseIndex(v=>(v+1)%cases.length);setSplit(52);};
   const prevCase=()=>{setCaseIndex(v=>(v-1+cases.length)%cases.length);setSplit(52);};
   const currentCase=cases[caseIndex];
@@ -145,11 +166,11 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
     <motion.div className="lf-progress" style={{scaleX:progress}} aria-hidden="true"/>
     <header className={"lf-header "+([1,2,4,5].includes(scene)?"light":"dark")}>
       <a className="lf-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a>
-      <nav className={menu?"open":""} aria-label={locale==="en"?"Main navigation":"التنقل الرئيسي"}>
+      <nav id="lf-navigation" className={menu?"open":""} aria-label={locale==="en"?"Main navigation":locale==="ku"?"سەرەکی":"التنقل الرئيسي"}>
         <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.46)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.nav}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
         <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
       </nav>
-      <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>openBooking()}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
+      <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>openBooking()}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-controls="lf-navigation" aria-label={menu?(locale==="en"?"Close menu":locale==="ku"?"داخستن":"إغلاق القائمة"):(locale==="en"?"Open menu":locale==="ku"?"کردنەوەی لیست":"فتح القائمة")}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
     </header>
 
     <aside className="lf-rail" aria-label={locale==="en"?"Film chapters":"فصول الرحلة"}><span>JOELLE / FILM</span>{labels.map((label,i)=><button key={label} className={scene===i?"active":""} onClick={()=>jump(stops[i])} aria-label={label} aria-current={scene===i?"step":undefined}><i/><small>0{i+1}</small></button>)}</aside>
@@ -185,7 +206,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           </div><div className="lf-seal" aria-hidden="true"><b>JOELLE</b><i/><small>CARE / IN BALANCE</small></div>
         </motion.section>
 
-        <motion.section className={"lf-scene lf-services "+(scene===3?"active":"")} style={{opacity:op3}}>
+        <motion.section id="services" className={"lf-scene lf-services "+(scene===3?"active":"")} style={{opacity:op3}}>
           <div className="lf-services-top"><span className="lf-kicker"><i/>{t.servicesIntro.eyebrow}</span><small>{t.servicesIntro.disclaimer}</small></div>
           <motion.div className="lf-service-track" style={reduced?undefined:{x:serviceX}}>
             {t.services.map((s,i)=><article className="lf-service-panel" key={s.slug} dir={dir}>
@@ -245,7 +266,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
                 <span>{caseUi.archive}</span>
                 <span className="lf-case-top-count"><b>0{caseIndex+1}</b><i/>06</span>
               </div>
-              <div className="lf-case" dir="ltr" data-case={caseIndex} onPointerMove={event=>{if(event.pointerType!=="mouse")return;const bounds=event.currentTarget.getBoundingClientRect();casePointerXValue.set(event.clientX-bounds.left);casePointerYValue.set(event.clientY-bounds.top);}}>
+              <div className="lf-case" dir="ltr" data-case={caseIndex} onPointerMove={event=>{if(event.pointerType!=="mouse"||reduced)return;const bounds=event.currentTarget.getBoundingClientRect();casePointerXValue.set(event.clientX-bounds.left);casePointerYValue.set(event.clientY-bounds.top);}}>
                 <div className="lf-case-image-grid" aria-hidden="true"/>
                 <motion.div className="lf-case-spotlight" style={{left:casePointerX,top:casePointerY}} aria-hidden="true"/>
                 <motion.div className="lf-case-orbit" animate={reduced?undefined:{rotate:caseIndex*60}} transition={{duration:reduced?0:.8,ease:[.22,1,.36,1]}} aria-hidden="true"><i/></motion.div>

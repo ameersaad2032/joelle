@@ -199,7 +199,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
             </motion.div>
 
             <motion.div className="jsf-hero-visual" initial={reduced ? false : { opacity: 0, x: locale === "en" ? 35 : -35, scale: 0.985 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: reduced ? 0 : 1.05, delay: reduced ? 0 : 0.12, ease }}>
-              <div className="jsf-image-wrap" onPointerMove={event => { if (event.pointerType !== "mouse") return; const bounds = event.currentTarget.getBoundingClientRect(); pointerXValue.set(event.clientX - bounds.left); pointerYValue.set(event.clientY - bounds.top); }}>
+              <div className="jsf-image-wrap" onPointerMove={event => { if (event.pointerType !== "mouse" || reduced) return; const bounds = event.currentTarget.getBoundingClientRect(); pointerXValue.set(event.clientX - bounds.left); pointerYValue.set(event.clientY - bounds.top); }}>
                 <img src={service.image} alt={service.title} fetchPriority="high" decoding="async" />
                 <div className="jsf-image-wash" />
                 <motion.div className="jsf-pointer-light" style={{ left: pointerX, top: pointerY }} aria-hidden="true" />
