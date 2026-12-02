@@ -40,7 +40,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
             <span className="jl-eyebrow">{t.serviceDetail.eyebrow} / {service.en}</span>
             <span className="jl-service-number">{service.number}</span>
             <h1>{service.title}</h1>
-            <p>{service.description}</p>
+            <p>{service.overview}</p>
             <a className="jl-button jl-button-dark" href={waLink}>{t.serviceDetail.book} <ArrowUpRight size={17} /></a>
             <small>{t.serviceDetail.note}</small>
           </div>
@@ -52,7 +52,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
     <section className="jl-section jl-service-understanding">
       <div className="jl-container">
         <div className="jl-section-intro"><span className="jl-section-number">01</span><div><span className="jl-eyebrow">THE CONSULTATION</span><h2>{t.serviceDetail.pointsTitle}</h2></div></div>
-        <div className="jl-detail-points">{t.serviceDetail.points.map((point, index) => <article key={point.title}><span>0{index + 1}</span>{index === 0 ? <Stethoscope /> : index === 1 ? <ShieldCheck /> : <Check />}<h3>{point.title}</h3><p>{point.description}</p></article>)}</div>
+        <div className="jl-detail-points">{t.serviceDetail.points.map((point, index) => <article key={point.title}><span>0{index + 1}</span>{index === 0 ? <Stethoscope /> : index === 1 ? <ShieldCheck /> : <Check />}<h3>{point.title}</h3><p>{service.focus[index] || point.description}</p></article>)}</div>
       </div>
     </section>
 
