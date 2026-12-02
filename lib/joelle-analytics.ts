@@ -64,8 +64,8 @@ export function getJoelleAttribution(): Attribution {
   return attribution;
 }
 
-export function trackJoelleEvent(eventName: string, params: EventParams = {}): void {
-  if (typeof window === "undefined") return;
+export function trackJoelleEvent(eventName: string, params: EventParams = {}, callback?: () => void): void {
+  if (typeof window === "undefined") { callback?.(); return; }
   const attribution = getJoelleAttribution();
   const payload: Record<string, unknown> = {
     event: eventName,
@@ -79,8 +79,20 @@ export function trackJoelleEvent(eventName: string, params: EventParams = {}): v
     landing_page: attribution.landing_page,
     referrer_host: attribution.referrer_host || undefined
   };
+  let completed = false;
+  const complete = () => {
+    if (completed || !callback) return;
+    completed = true;
+    callback();
+  };
+  if (callback) {
+    payload.eventCallback = complete;
+    payload.eventTimeout = 1500;
+  }
   const layer = window.dataLayer ?? (window.dataLayer = []);
   layer.push(payload);
+  const tagManagerWindow = window as Window & { google_tag_manager?: unknown };
+  if (callback && !tagManagerWindow.google_tag_manager) complete();
 }
 
 export function buildJoelleWhatsAppUrl(message: string, reference: string, locale: JoelleLocale): string {

@@ -149,8 +149,8 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
   const handleWhatsAppClick = (event: MouseEvent<HTMLAnchorElement>, ctaLocation: string) => {
     event.preventDefault();
     const sourceCode="SERVICE_"+slug.toUpperCase()+"_"+locale.toUpperCase();
-    trackJoelleEvent("joelle_whatsapp_handoff",{locale,service_slug:slug,cta_location:ctaLocation,source_code:sourceCode});
-    window.location.href=buildJoelleWhatsAppUrl(message,sourceCode,locale);
+    const whatsappUrl=buildJoelleWhatsAppUrl(message,sourceCode,locale);
+    trackJoelleEvent("joelle_whatsapp_handoff",{locale,service_slug:slug,cta_location:ctaLocation,source_code:sourceCode},()=>{window.location.href=whatsappUrl;});
   };
   const trackPhoneClick = (ctaLocation: string) => trackJoelleEvent("joelle_phone_click",{locale,service_slug:slug,cta_location:ctaLocation});
 
