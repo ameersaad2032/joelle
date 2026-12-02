@@ -85,9 +85,10 @@ function Appointment({ locale, open, onClose, initialTreatment }: { locale:Local
       :locale==="ku"?"سڵاو ناوەندی جوێل، دەمەوێت کاتێک بۆ ڕاوێژ ڕێکبخەم.\nناو: "+name+"\nمۆبایل: "+mobile+"\nخزمەتگوزاری: "+treatment
       :"مرحباً مركز جويل، أرغب بتنسيق موعد استشارة.\nالاسم: "+name+"\nالهاتف: "+mobile+"\nالخدمة: "+treatment;
     const selectedService=t.services.find(item=>item.title===treatment);
+    const sourceCode="HOME_"+locale.toUpperCase()+"_"+(selectedService?.slug??"GENERAL").toUpperCase();
     trackJoelleEvent("joelle_booking_form_submit",{locale,service_slug:selectedService?.slug??"general",cta_location:"appointment_modal"});
-    trackJoelleEvent("joelle_whatsapp_handoff",{locale,service_slug:selectedService?.slug??"general",cta_location:"appointment_modal"});
-    window.location.href=buildJoelleWhatsAppUrl(message,"HOME_"+locale.toUpperCase()+"_"+(selectedService?.slug??"GENERAL").toUpperCase(),locale);
+    trackJoelleEvent("joelle_whatsapp_handoff",{locale,service_slug:selectedService?.slug??"general",cta_location:"appointment_modal",source_code:sourceCode});
+    window.location.href=buildJoelleWhatsAppUrl(message,sourceCode,locale);
   };
   return <AnimatePresence>{open&&<motion.div className="lf-modal-bg" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
     <motion.div ref={modalRef} className="lf-modal" role="dialog" aria-modal="true" aria-labelledby="lf-modal-title" initial={reduced?false:{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12}}>

@@ -88,9 +88,9 @@ export function buildJoelleWhatsAppUrl(message: string, reference: string, local
   const safeReference = clean(reference, "JOELLE_WEB");
   const details = [safeReference, attribution.source, attribution.medium, attribution.campaign].join(" | ");
   const note = locale === "en"
-    ? "\\n\\n[JOELLE REF: " + details + "]"
+    ? "\n\n[JOELLE REF: " + details + "]"
     : locale === "ku"
-      ? "\\n\\n[کۆدی بەدواداچوون: " + details + "]"
+      ? "\n\n[کۆدی بەدواداچوون: " + details + "]"
       : "\\n\\n[رمز المتابعة: " + details + "]";
   return "https://wa.me/9647864489988?text=" + encodeURIComponent(message + note);
 }
