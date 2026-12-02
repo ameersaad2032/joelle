@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect } from "react";
 import { ArrowUpRight, Check, MapPin, Phone, ShieldCheck, Stethoscope } from "lucide-react";
 import { getHomePath, getServicePath, localeCopy, type Locale, type ServiceSlug, serviceSlugs } from "@/lib/joelle-locales";
 
@@ -8,6 +11,11 @@ const map = "https://maps.app.goo.gl/YuN22yhGQP3rZBz88";
 
 export default function ServiceDetailPage({ locale, slug }: { locale: Locale; slug: ServiceSlug }) {
   const t = localeCopy[locale];
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = localeCopy[locale].dir;
+    return () => { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; };
+  }, [locale]);
   const service = t.services.find((item) => item.slug === slug);
   if (!service) return null;
   const otherServices = t.services.filter((item) => item.slug !== slug);
