@@ -4,6 +4,7 @@ import "./globals.css";
 import "./joelle-experience.css";
 import "./joelle-locales.css";
 import "./joelle-living-film.css";
+import "./joelle-service-film.css";
 
 const previewUrl = "https://ameersaad2032.github.io/joelle/";
 const structuredData = {

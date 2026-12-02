@@ -62,3 +62,12 @@ The next chapter gives visitors an interactive, non-diagnostic starting point. S
 - Case changes use a restrained crossfade and scale transition, with a rotating point-and-orbit marker and a large chapter index.
 - The comparison slider remains keyboard-operable, with six selectable thumbnail tabs and previous/next controls.
 - Case labels remain neutral visual identifiers; no treatment type or outcome is inferred from the imagery.
+
+
+## Phase 5 — Service pages as individual journeys
+
+- Replaced the generic service-detail layout with a cinematic editorial chapter system for all four service routes.
+- Each route now carries its own visual motif, image treatment, service index, and localized call to action.
+- Consultation focus points and the care journey use the published service-specific copy in Arabic, English, and Sorani Kurdish.
+- FAQ items are keyboard-operable accordions; the page includes a reading-progress line, related-service navigation, and a mobile consultation dock.
+- Medical copy remains informational and does not promise outcomes or imply that a procedure is suitable without clinical examination.
