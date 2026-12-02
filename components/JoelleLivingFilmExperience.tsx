@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, MapPin, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { getHomePath, getServicePath, localeCopy, type Locale } from "@/lib/joelle-locales";
+import { buildJoelleWhatsAppUrl, trackJoelleEvent } from "@/lib/joelle-analytics";
 
 const media = "https://joellesc.iq/wp-content/uploads/2024/08/";
 const phone = "+9647864489988";
@@ -83,7 +84,10 @@ function Appointment({ locale, open, onClose, initialTreatment }: { locale:Local
       ?"Hello JOELLE, I would like to arrange a consultation.\nName: "+name+"\nPhone: "+mobile+"\nService: "+treatment
       :locale==="ku"?"سڵاو ناوەندی جوێل، دەمەوێت کاتێک بۆ ڕاوێژ ڕێکبخەم.\nناو: "+name+"\nمۆبایل: "+mobile+"\nخزمەتگوزاری: "+treatment
       :"مرحباً مركز جويل، أرغب بتنسيق موعد استشارة.\nالاسم: "+name+"\nالهاتف: "+mobile+"\nالخدمة: "+treatment;
-    window.location.href="https://wa.me/9647864489988?text="+encodeURIComponent(message);
+    const selectedService=t.services.find(item=>item.title===treatment);
+    trackJoelleEvent("joelle_booking_form_submit",{locale,service_slug:selectedService?.slug??"general",cta_location:"appointment_modal"});
+    trackJoelleEvent("joelle_whatsapp_handoff",{locale,service_slug:selectedService?.slug??"general",cta_location:"appointment_modal"});
+    window.location.href=buildJoelleWhatsAppUrl(message,"HOME_"+locale.toUpperCase()+"_"+(selectedService?.slug??"GENERAL").toUpperCase(),locale);
   };
   return <AnimatePresence>{open&&<motion.div className="lf-modal-bg" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
     <motion.div ref={modalRef} className="lf-modal" role="dialog" aria-modal="true" aria-labelledby="lf-modal-title" initial={reduced?false:{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12}}>
@@ -94,7 +98,7 @@ function Appointment({ locale, open, onClose, initialTreatment }: { locale:Local
         <label>{t.appointment.phone}<input name="phone" type="tel" autoComplete="tel" placeholder={t.appointment.phonePlaceholder} required/></label>
         <label>{t.appointment.treatment}<select name="treatment" defaultValue={initialTreatment}><option>{t.appointment.general}</option>{t.services.map(s=><option key={s.slug}>{s.title}</option>)}</select></label>
         <button className="lf-button lf-dark-button" type="submit">{t.appointment.submit} <ArrowUpLeft size={16}/></button>
-      </form><small>{t.appointment.privacy}</small><a className="lf-modal-phone" href={"tel:"+phone}><Phone size={15}/>{phoneText}</a>
+      </form><small>{t.appointment.privacy}</small><a className="lf-modal-phone" href={"tel:"+phone} onClick={()=>trackJoelleEvent("joelle_phone_click",{locale,cta_location:"appointment_modal"})}><Phone size={15}/>{phoneText}</a>
     </motion.div>
   </motion.div>}</AnimatePresence>;
 }
@@ -108,7 +112,11 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
   const [scene,setScene]=useState(0),[step,setStep]=useState(0),[caseIndex,setCaseIndex]=useState(0),[split,setSplit]=useState(52);
   const [booking,setBooking]=useState(false),[menu,setMenu]=useState(false),[activeGuide,setActiveGuide]=useState(0),[bookingService,setBookingService]=useState(t.appointment.general);
   const closeBooking=useCallback(()=>setBooking(false),[]);
-  const openBooking=useCallback((treatment:string=t.appointment.general)=>{setBookingService(treatment);setBooking(true);},[t.appointment.general]);
+  const openBooking=useCallback((treatment:string=t.appointment.general,ctaLocation="home_cta")=>{
+    const selectedService=t.services.find(item=>item.title===treatment);
+    trackJoelleEvent("joelle_booking_form_open",{locale,service_slug:selectedService?.slug??"general",cta_location:ctaLocation});
+    setBookingService(treatment);setBooking(true);
+  },[locale,t.appointment.general,t.services]);
   const {scrollYProgress}=useScroll({target:filmRef,offset:["start start","end end"]});
   const p=useSpring(scrollYProgress,{stiffness:95,damping:27,mass:.25});
   const op0=useTransform(p,[0,.09,.13,.17],[1,1,0,0]);
@@ -170,7 +178,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
         <button onClick={()=>jump(.23)}>{t.nav.about}</button><button onClick={()=>jump(.46)}>{t.nav.services}</button><button onClick={()=>jump(.37)}>{t.nav.specialist}</button><button onClick={()=>jump(.72)}>{guide.nav}</button><button onClick={()=>jump(.86)}>{t.nav.results}</button><button onClick={()=>jump(.97)}>{t.nav.contact}</button>
         <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
       </nav>
-      <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>openBooking()}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-controls="lf-navigation" aria-label={menu?(locale==="en"?"Close menu":locale==="ku"?"داخستن":"إغلاق القائمة"):(locale==="en"?"Open menu":locale==="ku"?"کردنەوەی لیست":"فتح القائمة")}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
+      <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call} onClick={()=>trackJoelleEvent("joelle_phone_click",{locale,cta_location:"home_header"})}><Phone size={16}/></a><button className="lf-book" onClick={()=>openBooking(t.appointment.general,"home_header")}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-controls="lf-navigation" aria-label={menu?(locale==="en"?"Close menu":locale==="ku"?"داخستن":"إغلاق القائمة"):(locale==="en"?"Open menu":locale==="ku"?"کردنەوەی لیست":"فتح القائمة")}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
     </header>
 
     <aside className="lf-rail" aria-label={locale==="en"?"Film chapters":"فصول الرحلة"}><span>JOELLE / FILM</span>{labels.map((label,i)=><button key={label} className={scene===i?"active":""} onClick={()=>jump(stops[i])} aria-label={label} aria-current={scene===i?"step":undefined}><i/><small>0{i+1}</small></button>)}</aside>
@@ -184,7 +192,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
             <span className="lf-kicker"><i/>{t.hero.eyebrow}</span>
             <motion.h1 initial={reduced?false:{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:1,delay:.2,ease:[.22,1,.36,1]}}>{t.hero.title}<br/><em>{t.hero.highlight}</em></motion.h1>
             <motion.p initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.8,delay:.55}}>{t.hero.description}</motion.p>
-            <div className="lf-actions"><button className="lf-button lf-sand-button" onClick={()=>openBooking()}>{t.hero.primary} <ArrowUpLeft size={17}/></button><button className="lf-link" onClick={()=>jump(.23)}>{t.hero.secondary} <ArrowDown size={15}/></button></div>
+            <div className="lf-actions"><button className="lf-button lf-sand-button" onClick={()=>openBooking(t.appointment.general,"home_hero")}>{t.hero.primary} <ArrowUpLeft size={17}/></button><button className="lf-link" onClick={()=>jump(.23)}>{t.hero.secondary} <ArrowDown size={15}/></button></div>
           </div><div className="lf-emblem"><Mark draw={draw} reduced={reduced}/><span>CARE / IN BALANCE</span><small>33°18' N — 44°21' E</small></div></div>
           <div className="lf-opening-footer"><span>01 / BAGHDAD</span><i/><span>{t.hero.note}</span><small>SCROLL TO ENTER ↓</small></div>
         </motion.section>
@@ -242,8 +250,8 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
                     <h3>{t.services[activeGuide].title}</h3>
                     <p>{t.services[activeGuide].description}</p>
                     <div className="lf-guide-actions">
-                      <a href={getServicePath(locale,t.services[activeGuide].slug)}>{guide.explore} <ArrowUpLeft size={15}/></a>
-                      <button type="button" onClick={()=>openBooking(t.services[activeGuide].title)}>{guide.consult}</button>
+                      <a href={getServicePath(locale,t.services[activeGuide].slug)} onClick={()=>trackJoelleEvent("joelle_service_navigation",{locale,service_slug:t.services[activeGuide].slug,cta_location:"home_service_guide"})}>{guide.explore} <ArrowUpLeft size={15}/></a>
+                      <button type="button" onClick={()=>openBooking(t.services[activeGuide].title,"home_service_guide")}>{guide.consult}</button>
                     </div>
                   </motion.div>
                 </AnimatePresence>
@@ -307,14 +315,14 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
 
         <motion.section className={"lf-scene lf-finale "+(scene===6?"active":"")} style={{opacity:op6}}>
           <div className="lf-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="lf-finale-top"><span>JOELLE / BAGHDAD / IRAQ</span><span>THE END IS A BEGINNING</span></div>
-          <div className="lf-finale-copy"><span className="lf-kicker"><i/>{t.contact.eyebrow}</span><h2>{t.contact.title}<br/><em>{t.contact.highlight}</em></h2><p>{t.contact.description}</p><button className="lf-button lf-sand-button" onClick={()=>openBooking()}>{t.contact.primary} <ArrowUpLeft size={18}/></button></div>
-          <div className="lf-finale-details"><div><span>{t.contact.visit}</span><p><MapPin size={15}/>{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer">{t.contact.map} <ArrowUpLeft size={14}/></a></div><div><span>{t.contact.call}</span><a href={"tel:"+phone}>{phoneText}</a></div><div><span>{t.contact.email}</span><a href={"mailto:"+email}>{email}</a></div></div>
+          <div className="lf-finale-copy"><span className="lf-kicker"><i/>{t.contact.eyebrow}</span><h2>{t.contact.title}<br/><em>{t.contact.highlight}</em></h2><p>{t.contact.description}</p><button className="lf-button lf-sand-button" onClick={()=>openBooking(t.appointment.general,"home_contact")}>{t.contact.primary} <ArrowUpLeft size={18}/></button></div>
+          <div className="lf-finale-details"><div><span>{t.contact.visit}</span><p><MapPin size={15}/>{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer" onClick={()=>trackJoelleEvent("joelle_map_click",{locale,cta_location:"home_contact"})}>{t.contact.map} <ArrowUpLeft size={14}/></a></div><div><span>{t.contact.call}</span><a href={"tel:"+phone} onClick={()=>trackJoelleEvent("joelle_phone_click",{locale,cta_location:"home_contact"})}>{phoneText}</a></div><div><span>{t.contact.email}</span><a href={"mailto:"+email}>{email}</a></div></div>
           <footer className="lf-footer"><a className="lf-brand" href={getHomePath(locale)}><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a><span>CARE, IN BALANCE.</span><small>© JOELLE · BAGHDAD · 2026</small></footer>
         </motion.section>
       </div>
       <motion.div className="lf-film-caption" style={{opacity:captionOpacity}}><span>SCENE 0{scene+1}</span><span>{labels[scene]}</span><span>JOELLE / EXPERIENCE</span></motion.div>
     </section>
-    <div className="lf-mobile-dock"><a href={"tel:"+phone}><Phone size={15}/>{t.contact.call}</a><button onClick={()=>openBooking()}>{t.contact.primary} <ArrowUpLeft size={15}/></button></div>
+    <div className="lf-mobile-dock"><a href={"tel:"+phone} onClick={()=>trackJoelleEvent("joelle_phone_click",{locale,cta_location:"home_mobile_dock"})}><Phone size={15}/>{t.contact.call}</a><button onClick={()=>openBooking(t.appointment.general,"home_mobile_dock")}>{t.contact.primary} <ArrowUpLeft size={15}/></button></div>
     <Appointment locale={locale} open={booking} onClose={closeBooking} initialTreatment={bookingService}/>
   </main>;
 }

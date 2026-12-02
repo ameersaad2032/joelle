@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import { getHomePath, getServicePath, localeCopy, type Locale, type ServiceSlug, serviceSlugs } from "@/lib/joelle-locales";
+import { buildJoelleWhatsAppUrl, trackJoelleEvent } from "@/lib/joelle-analytics";
 
 const phone = "+9647864489988";
 const phoneDisplay = "0786 448 9988";
@@ -145,6 +146,12 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
       ? "سڵاو ناوەندی جوێل، دەمەوێت دەربارەی " + (service?.title ?? "") + " پرسیار بکەم و کاتێک بۆ ڕاوێژ ڕێکبخەم."
       : "مرحباً مركز جويل، أرغب بالاستفسار عن " + (service?.title ?? "") + " وتنسيق موعد استشارة.";
   const waLink = "https://wa.me/9647864489988?text=" + encodeURIComponent(message);
+  const handleWhatsAppClick = (event: MouseEvent<HTMLAnchorElement>, ctaLocation: string) => {
+    event.preventDefault();
+    trackJoelleEvent("joelle_whatsapp_handoff",{locale,service_slug:slug,cta_location:ctaLocation});
+    window.location.href=buildJoelleWhatsAppUrl(message,"SERVICE_"+slug.toUpperCase()+"_"+locale.toUpperCase(),locale);
+  };
+  const trackPhoneClick = (ctaLocation: string) => trackJoelleEvent("joelle_phone_click",{locale,service_slug:slug,cta_location:ctaLocation});
 
   useEffect(() => {
     document.documentElement.lang = locale === "ku" ? "ckb" : locale;
@@ -175,7 +182,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
               </a>
             ))}
           </div>
-          <a className="jsf-header-cta" href={waLink}>{t.serviceDetail.book}<ArrowUpRight size={15} /></a>
+          <a className="jsf-header-cta" href={waLink} onClick={event=>handleWhatsAppClick(event,"service_header")}>{t.serviceDetail.book}<ArrowUpRight size={15} /></a>
         </div>
       </header>
 
@@ -192,7 +199,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
               <h1>{service.title}</h1>
               <p>{service.overview}</p>
               <div className="jsf-hero-actions">
-                <a className="jsf-primary-action" href={waLink}>{copy.consult}<ArrowUpRight size={17} /></a>
+                <a className="jsf-primary-action" href={waLink} onClick={event=>handleWhatsAppClick(event,"service_hero")}>{copy.consult}<ArrowUpRight size={17} /></a>
                 <a className="jsf-secondary-action" href="#understanding">{copy.explore}<ArrowDown size={16} /></a>
               </div>
               <small className="jsf-hero-note">{t.serviceDetail.note}</small>
@@ -295,7 +302,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
           <div className="jsf-related-heading"><span className="jsf-overline">{copy.chapterFour}</span><h2>{t.serviceDetail.otherServices}</h2><p>{copy.relatedEyebrow}</p></div>
           <div className="jsf-related-grid">
             {otherServices.map((item, index) => (
-              <motion.a className="jsf-related-item" href={getServicePath(locale, item.slug)} key={item.slug} {...rise(index * 0.04)} viewport={{ once: true, amount: 0.18 }} whileHover={reduced ? undefined : { y: -5 }} whileTap={reduced ? undefined : { scale: 0.99 }}>
+              <motion.a className="jsf-related-item" href={getServicePath(locale, item.slug)} onClick={()=>trackJoelleEvent("joelle_service_navigation",{locale,from_service:slug,service_slug:item.slug,cta_location:"related_services"})} key={item.slug} {...rise(index * 0.04)} viewport={{ once: true, amount: 0.18 }} whileHover={reduced ? undefined : { y: -5 }} whileTap={reduced ? undefined : { scale: 0.99 }}>
                 <div className="jsf-related-image"><img src={item.image} alt="" loading="lazy" decoding="async" /><span>{item.number}</span></div>
                 <div className="jsf-related-copy"><small>{item.en}</small><strong>{item.title}</strong><ArrowUpRight size={18} /></div>
               </motion.a>
@@ -312,13 +319,13 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
             <h2>{copy.contactTitle}<br /><em>{copy.contactHighlight}</em></h2>
             <p>{copy.contactBody}</p>
             <div className="jsf-contact-actions">
-              <a className="jsf-primary-action jsf-action-sand" href={waLink}>{t.serviceDetail.book}<ArrowUpRight size={17} /></a>
-              <a href={"tel:" + phone}><Phone size={16} />{phoneDisplay}</a>
+              <a className="jsf-primary-action jsf-action-sand" href={waLink} onClick={event=>handleWhatsAppClick(event,"service_contact")}>{t.serviceDetail.book}<ArrowUpRight size={17} /></a>
+              <a href={"tel:" + phone} onClick={()=>trackPhoneClick("service_contact")}><Phone size={16} />{phoneDisplay}</a>
             </div>
           </div>
           <div className="jsf-contact-details">
-            <div><span>{copy.visit}</span><p><MapPin size={15} />{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer">{copy.map}<ArrowUpRight size={14} /></a></div>
-            <div><span>{copy.call}</span><a href={"tel:" + phone}>{phoneDisplay}</a></div>
+            <div><span>{copy.visit}</span><p><MapPin size={15} />{t.contact.address}</p><a href={map} target="_blank" rel="noreferrer" onClick={()=>trackJoelleEvent("joelle_map_click",{locale,service_slug:slug,cta_location:"service_contact"})}>{copy.map}<ArrowUpRight size={14} /></a></div>
+            <div><span>{copy.call}</span><a href={"tel:" + phone} onClick={()=>trackPhoneClick("service_contact_details")}>{phoneDisplay}</a></div>
             <div><span>{copy.email}</span><a href={"mailto:" + email}>{email}</a></div>
           </div>
         </div>
@@ -334,7 +341,7 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
       </footer>
 
       <div className="jsf-mobile-action">
-        <span>{copy.next}</span><a href={waLink}>{t.serviceDetail.book}<ArrowUpRight size={16} /></a>
+        <span>{copy.next}</span><a href={waLink} onClick={event=>handleWhatsAppClick(event,"service_mobile_dock")}>{t.serviceDetail.book}<ArrowUpRight size={16} /></a>
       </div>
     </main>
   );
