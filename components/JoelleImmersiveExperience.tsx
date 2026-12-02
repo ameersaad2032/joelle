@@ -43,9 +43,9 @@ const cases = [
   { number: "06", before: media + "dd1.webp", after: media + "dd2.webp", title: "حالة من أعمال المركز" }
 ];
 const articles = [
-  { category: "PREVENTIVE CARE", title: "مينا الأسنان: ما الذي يسبب تآكلها؟", excerpt: "نصائح طبية حول تأثير بعض الفواكه والعصائر الحمضية على مينا الأسنان.", image: media + "aaaa2.webp", href: "https://joellesc.iq/%D8%B2%D9%8A%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D9%8A%D9%86%D8%B5%D8%AD-%D8%A8%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%A5%D9%81%D8%B1%D8%A7%D8%B7-%D9%81%D9%8A-%D8%AA%D9%86%D8%A7%D9%88%D9%84-%D9%81%D9%88%D8%A7/" },
-  { category: "ORAL HEALTH", title: "التدخين وصحة الفم والأسنان", excerpt: "قراءة في أثر التدخين على اللثة والأسنان ومخاطر سرطان الفم.", image: media + "gg2.webp", href: "https://joellesc.iq/%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%8A%D9%86-%D9%8A%D8%B9%D8%AF-%D8%A3%D9%87%D9%85-%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A8%D8%B3%D8%B1%D8%B7%D8%A7%D9%86-%D8%A7/" },
-  { category: "DENTAL MYTHS", title: "الحقيقة الطبية وراء علاج عصب الأسنان", excerpt: "توضيح الفرق بين المواد المستخدمة طبياً والمواد المنزلية المتداولة.", image: media + "sss2.webp", href: "https://joellesc.iq/%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B9%D9%84%D8%A7%D8%AC-%D8%B9%D8%B5%D8%A8-%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86-%D8%A8%D8%A7%D9%84%D9%83%D9%84%D9%88%D8%B1/" }
+  { category: "ENAMEL & DIET", date: "21 AUG 2024", title: "الفواكه الحمضية وتآكل مينا الأسنان", excerpt: "مادة منشورة تتناول نصيحة د. زيد جمال الكناني بشأن الإفراط في الفواكه والعصائر الحمضية وتأثيرها في المينا.", href: "https://joellesc.iq/%D8%B2%D9%8A%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D9%8A%D9%86%D8%B5%D8%AD-%D8%A8%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%A5%D9%81%D8%B1%D8%A7%D8%B7-%D9%81%D9%8A-%D8%AA%D9%86%D8%A7%D9%88%D9%84-%D9%81%D9%88%D8%A7/" },
+  { category: "ORAL HEALTH", date: "21 AUG 2024", title: "التدخين ومخاطر صحة الفم", excerpt: "تتناول المادة تصريحات د. زيد جمال الكناني حول آثار التدخين على الأسنان واللثة ومخاطر سرطان الفم.", href: "https://joellesc.iq/%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%8A%D9%86-%D9%8A%D8%B9%D8%AF-%D8%A3%D9%87%D9%85-%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A8%D8%B3%D8%B1%D8%B7%D8%A7%D9%86-%D8%A7/" },
+  { category: "DENTAL MYTHS", date: "21 AUG 2024", title: "الفرق بين الكلور المنزلي ومواد علاج العصب", excerpt: "توضيح منشور يفرّق بين مواد الاستخدام المنزلي والمواد الطبية المستخدمة ضمن علاج العصب.", href: "https://joellesc.iq/%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B9%D9%84%D8%A7%D8%AC-%D8%B9%D8%B5%D8%A8-%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86-%D8%A8%D8%A7%D9%84%D9%83%D9%84%D9%88%D8%B1/" }
 ];
 const faqs = [
   { question: "كيف أختار العلاج المناسب لحالتي؟", answer: "يبدأ الاختيار بتقييم الطبيب لحالة الأسنان واللثة واحتياجاتك. بعد ذلك تُشرح الخيارات المناسبة لك قبل اتخاذ قرار العلاج." },
@@ -77,23 +77,22 @@ function AppointmentDialog({ open, onClose }: { open: boolean; onClose: () => vo
     const name = String(form.get("name") || "");
     const phone = String(form.get("phone") || "");
     const treatment = String(form.get("treatment") || "استشارة عامة");
-    const subject = encodeURIComponent("طلب موعد جديد — مركز جويل");
-    const body = encodeURIComponent("الاسم: " + name + "\nرقم الهاتف: " + phone + "\nالخدمة المطلوبة: " + treatment + "\n\nأرغب بالتواصل لتنسيق موعد.");
-    window.location.href = "mailto:" + contact.email + "?subject=" + subject + "&body=" + body;
+    const message = encodeURIComponent("مرحباً مركز جويل، أرغب بتنسيق موعد استشارة.\n\nالاسم: " + name + "\nرقم الهاتف: " + phone + "\nالخدمة التي تهمني: " + treatment + "\n\nيرجى التواصل معي لتحديد الموعد المناسب.");
+    window.location.href = "https://wa.me/9647864489988?text=" + message;
   };
   return <AnimatePresence>{open && <motion.div className="jx-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.div className="jx-modal" role="dialog" aria-modal="true" aria-labelledby="jx-modal-title" initial={reduced ? false : { opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.985 }} transition={{ duration: reduced ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}>
       <button className="jx-modal-close" onClick={onClose} aria-label="إغلاق نافذة الحجز"><X size={20} /></button>
       <span className="jx-eyebrow"><b /> JOELLE / APPOINTMENT</span><h2 id="jx-modal-title">لنبدأ من استشارتك.</h2>
-      <p>أرسل بيانات التواصل، وسيفتح بريدك الإلكتروني برسالة جاهزة إلى المركز.</p>
+      <p>أدخل بياناتك، وسنجهّز رسالة واتساب إلى المركز لتراجعها وتؤكد إرسالها بنفسك.</p>
       <form onSubmit={submitRequest}>
         <label>الاسم الكامل<input name="name" type="text" autoComplete="name" placeholder="اكتب اسمك" required /></label>
         <label>رقم الهاتف<input name="phone" type="tel" autoComplete="tel" placeholder="07XXXXXXXXX" required /></label>
         <label>الخدمة التي تهمك<select name="treatment" defaultValue="استشارة عامة"><option>استشارة عامة</option><option>زراعة الأسنان</option><option>ابتسامة هوليود</option><option>تقويم الأسنان</option><option>تجميل الأسنان</option></select></label>
-        <button className="jx-button jx-button-dark jx-button-wide" type="submit">إعداد طلب الموعد <ArrowUpLeft size={18} /></button>
+        <button className="jx-button jx-button-dark jx-button-wide" type="submit">المتابعة إلى واتساب <ArrowUpLeft size={18} /></button>
       </form>
       <a className="jx-modal-phone" href="tel:+9647864489988"><Phone size={16} /> أو اتصل مباشرة: {contact.phoneDisplay}</a>
-      <small>لا يتم إرسال البيانات تلقائياً؛ ستراجع الرسالة قبل إرسالها من تطبيق البريد.</small>
+      <small>لن تُرسل الرسالة تلقائياً؛ ستفتح واتساب لتراجع التفاصيل وتضغط إرسال بنفسك.</small>
     </motion.div>
   </motion.div>}</AnimatePresence>;
 }
@@ -275,12 +274,25 @@ export default function JoelleImmersiveExperience() {
     </div></section>
 
     <section className="jx-digital jx-section" id="digital"><div className="jx-container jx-digital-layout">
-      <Reveal className="jx-digital-visual"><div className="jx-digital-image"><img src={media + "sss2.webp"} alt="صورة ابتسامة من الحالات المنشورة لمركز جويل" loading="lazy" /></div><div className="jx-scan-overlay" aria-hidden="true"><i /><i /><i /><span /></div><span className="jx-digital-image-label">DIGITAL SMILE / INITIAL VIEW</span></Reveal>
+      <Reveal className="jx-digital-visual">
+        <div className="jx-digital-workflow">
+          <div className="jx-digital-workflow-head"><span>JOELLE / DIGITAL SMILE</span><span className="jx-digital-live"><i /> OFFICIAL FLOW</span></div>
+          <div className="jx-digital-workflow-title"><span>01 — 04</span><strong>رحلة التقييم الأولي</strong><small>كما تظهر في الأداة المنشورة للمركز</small></div>
+          <div className="jx-digital-step-grid">
+            <div className="jx-digital-step"><span>01</span><ScanFace size={22} /><strong>رفع الصور</strong><small>ابتسامة أمامية وصورة مقربة</small></div>
+            <div className="jx-digital-step"><span>02</span><ShieldCheck size={22} /><strong>الموافقة والبيانات</strong><small>معلومات التواصل والموافقة على استخدام الصور</small></div>
+            <div className="jx-digital-step"><span>03</span><Check size={22} /><strong>رمز التحقق</strong><small>إدخال الرمز المرسل عبر واتساب</small></div>
+            <div className="jx-digital-step"><span>04</span><ArrowUpLeft size={22} /><strong>النتيجة الأولية</strong><small>تظهر بعد إكمال الخطوات المطلوبة</small></div>
+          </div>
+          <div className="jx-digital-workflow-foot"><span>VISUAL REVIEW</span><span>NOT A CLINICAL DIAGNOSIS</span></div>
+          <div className="jx-digital-orbit" aria-hidden="true" />
+        </div>
+      </Reveal>
       <Reveal className="jx-digital-copy"><span className="jx-eyebrow"><b /> DIGITAL SMILE EXPERIENCE</span><h2>التقنية تمنحك<br /><em>نظرة أوضح.</em></h2>
-        <p>يتيح مركز جويل أداة لتقييم بصري أولي للابتسامة عبر الصور. خطوة تساعدك على بدء الاستفسار، لكنها لا تُغني عن الفحص السريري أو تشخيص الطبيب.</p>
-        <ul><li><Check size={16} /> إرشادات واضحة لالتقاط الصور</li><li><Check size={16} /> مراجعة أولية وفق الصور المرسلة</li><li><Check size={16} /> استكمال بيانات التواصل والتحقق</li></ul>
-        <a className="jx-button jx-button-dark" href="https://joellesc.iq/ai-smile-assistance-ar/" target="_blank" rel="noreferrer">جرّب تقييم الابتسامة <ScanFace size={18} /></a>
-        <small>التقييم الأولي ليس تشخيصاً طبياً ولا بديلاً عن مراجعة الطبيب.</small>
+        <p>يوفر مركز جويل أداة تقييم بصري أولي للابتسامة تبدأ برفع صورتين واضحتين، ثم استكمال بيانات التواصل والتحقق من الرمز المرسل عبر واتساب.</p>
+        <ul><li><Check size={16} /> صورة أمامية للابتسامة وصورة مقربة</li><li><Check size={16} /> موافقة صريحة قبل استخدام الصور</li><li><Check size={16} /> نتيجة أولية بعد إكمال التحقق</li></ul>
+        <a className="jx-button jx-button-dark" href="https://joellesc.iq/ai-smile-assistance-ar/" target="_blank" rel="noreferrer">انتقل إلى أداة التقييم <ScanFace size={18} /></a>
+        <small>راجع سياسة الخصوصية قبل رفع الصور. التقييم البصري لا يُعد تشخيصاً طبياً ولا يغني عن الفحص السريري.</small>
       </Reveal>
     </div></section>
 
@@ -316,10 +328,12 @@ export default function JoelleImmersiveExperience() {
     </div></section>
 
     <section className="jx-journal jx-section" id="journal"><div className="jx-container">
-      <Reveal><SectionHeading number="06" eyebrow="THE DENTAL JOURNAL" title={<>المعرفة جزء<br /><em>من العناية.</em></>} description="محتوى طبي منشور على موقع مركز جويل، يقرّب المعلومة ويشجع على اتخاذ قرارات صحية واعية." /></Reveal>
+      <Reveal><SectionHeading number="06" eyebrow="THE DENTAL JOURNAL" title={<>المعرفة جزء<br /><em>من العناية.</em></>} description="مختارات من أرشيف مركز جويل المنشور. تتضمن هذه المواد تصريحات طبية للدكتور زيد جمال الكناني، أخصائي طب الأسنان." /></Reveal>
       <div className="jx-journal-grid">{articles.map((article, index) => <Reveal key={article.href} delay={index * 0.08} className="jx-article">
-        <a href={article.href} target="_blank" rel="noreferrer" className="jx-article-image"><img src={article.image} alt="" loading="lazy" /><span>0{index + 1}</span></a>
-        <div className="jx-article-copy"><span>{article.category}</span><h3>{article.title}</h3><p>{article.excerpt}</p><a href={article.href} target="_blank" rel="noreferrer">اقرأ المقال <ArrowUpLeft size={16} /></a></div>
+        <a href={article.href} target="_blank" rel="noreferrer" className="jx-article-art" aria-label={"قراءة: " + article.title}>
+          <span className="jx-article-art-index">0{index + 1}</span><i aria-hidden="true" /><small>JOELLE / MEDICAL JOURNAL</small><strong>{article.category}</strong>
+        </a>
+        <div className="jx-article-copy"><span>{article.date} / JOELLE ARCHIVE</span><h3>{article.title}</h3><p>{article.excerpt}</p><a href={article.href} target="_blank" rel="noreferrer">اقرأ المادة الأصلية <ArrowUpLeft size={16} /></a></div>
       </Reveal>)}</div>
     </div></section>
 
