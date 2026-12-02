@@ -27,6 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         "ckb-IQ": siteUrl("/ku/services/" + slug + "/"), ku: siteUrl("/ku/services/" + slug + "/")
       }
     },
+    openGraph: {
+      title: service.title + " | JOELLE",
+      description: service.description,
+      type: "website",
+      url: siteUrl("/" + rawLocale + "/services/" + slug + "/"),
+      images: [{ url: "https://joellesc.iq/wp-content/uploads/2024/08/290_result.webp", width: 800, height: 450 }]
+    },
     robots: { index: isIndexable, follow: true }
   };
 }

@@ -25,6 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         "ckb-IQ": siteUrl("/ku/services/" + slug + "/"), ku: siteUrl("/ku/services/" + slug + "/")
       }
     },
+    openGraph: {
+      title: service.title + " | مركز جويل",
+      description: service.description,
+      type: "website",
+      url: siteUrl("/services/" + slug + "/"),
+      images: [{ url: "https://joellesc.iq/wp-content/uploads/2024/08/290_result.webp", width: 800, height: 450 }]
+    },
     robots: { index: isIndexable, follow: true }
   };
 }
