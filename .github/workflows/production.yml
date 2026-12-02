@@ -1,0 +1,62 @@
+name: Build and deploy JOELLE production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_domain:
+        description: "Confirm joellesc.iq DNS and GitHub Pages custom-domain settings are configured for this release"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: joelle-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    env:
+      JOELLE_DEPLOY_TARGET: production
+      NEXT_PUBLIC_SITE_URL: https://joellesc.iq
+      NEXT_PUBLIC_BASE_PATH: ""
+      NEXT_PUBLIC_INDEXABLE: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Build production website
+        run: npm run build
+      - name: Verify production routes and SEO
+        run: npm run smoke:static
+      - name: Upload production artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./out
+
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm_domain }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://joellesc.iq
+    steps:
+      - name: Deploy production site
+        id: deployment
+        uses: actions/deploy-pages@v4
