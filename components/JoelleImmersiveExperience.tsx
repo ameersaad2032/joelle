@@ -17,10 +17,10 @@ const journey = [
   { number: "04", title: "نعتني", en: "CARE", copy: "تبدأ رحلة العلاج بمتابعة الطبيب المختص." }
 ];
 const services = [
-  { number: "01", title: "زراعة الأسنان", en: "DENTAL IMPLANTS", description: "تعويض الأسنان المفقودة بخطة تراعي صحة الفم وعظم الفك واحتياجات كل حالة.", image: media + "qq2.webp", note: "تبدأ الخطة بتقييم الحالة" },
-  { number: "02", title: "ابتسامة هوليود", en: "SMILE AESTHETICS", description: "تحسين مظهر الابتسامة مع مراعاة التناسق الطبيعي وشكل الأسنان والوجه.", image: media + "gg2.webp", note: "الجمال يبدأ من التوازن" },
-  { number: "03", title: "تقويم الأسنان", en: "ORTHODONTICS", description: "تنظيم اصطفاف الأسنان وتحسين الإطباق بما يناسب الاحتياج الطبي لكل مراجع.", image: media + "sss2.webp", note: "كل حالة لها مسارها" },
-  { number: "04", title: "تجميل الأسنان", en: "COSMETIC DENTISTRY", description: "عناية تجميلية تهتم بالتفاصيل الصغيرة التي تصنع فرقاً في مظهر الابتسامة.", image: media + "ee2.webp", note: "تفاصيل تصنع الفرق" }
+  { slug: "implants", number: "01", title: "زراعة الأسنان", en: "DENTAL IMPLANTS", description: "تعويض الأسنان المفقودة بخطة تراعي صحة الفم وعظم الفك واحتياجات كل حالة.", image: media + "qq2.webp", note: "تبدأ الخطة بتقييم الحالة" },
+  { slug: "smile-design", number: "02", title: "ابتسامة هوليود", en: "SMILE AESTHETICS", description: "تحسين مظهر الابتسامة مع مراعاة التناسق الطبيعي وشكل الأسنان والوجه.", image: media + "gg2.webp", note: "الجمال يبدأ من التوازن" },
+  { slug: "orthodontics", number: "03", title: "تقويم الأسنان", en: "ORTHODONTICS", description: "تنظيم اصطفاف الأسنان وتحسين الإطباق بما يناسب الاحتياج الطبي لكل مراجع.", image: media + "sss2.webp", note: "كل حالة لها مسارها" },
+  { slug: "cosmetic-dentistry", number: "04", title: "تجميل الأسنان", en: "COSMETIC DENTISTRY", description: "عناية تجميلية تهتم بالتفاصيل الصغيرة التي تصنع فرقاً في مظهر الابتسامة.", image: media + "ee2.webp", note: "تفاصيل تصنع الفرق" }
 ];
 const patientNeeds = [
   { number: "01", title: "أفتقد سناً أو أكثر", en: "MISSING TOOTH", headline: "ابدأ من فهم خيارات التعويض.", description: "تعرّف على زراعة الأسنان، ثم ناقش مع الطبيب ملاءمتها لحالتك بعد تقييم اللثة والعظم وصحة الفم.", service: 0 },
@@ -150,7 +150,7 @@ export default function JoelleImmersiveExperience() {
         <a className="jx-brand" href="#home" aria-label="JOELLE — الصفحة الرئيسية"><span className="jx-brand-symbol"><img src="/joelle/brand/joelle-mark.svg" alt="" /></span><span className="jx-brand-type"><strong>JOELLE</strong><small>AESTHETIC DENTISTRY</small></span></a>
         <nav className={"jx-nav" + (menuOpen ? " is-open" : "")} aria-label="التنقل الرئيسي">
           {navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-          <div className="jx-language"><a href="https://joellesc.iq/en/home-en/" target="_blank" rel="noreferrer">EN</a><span /><a href="https://joellesc.iq/ku/home-ku/" target="_blank" rel="noreferrer">KU</a></div>
+          <div className="jx-language"><a href="/joelle/" aria-current="page">AR</a><span /><a href="/joelle/en/">EN</a><span /><a href="/joelle/ku/">KU</a></div>
         </nav>
         <div className="jx-header-actions">
           <a className="jx-header-call" href="tel:+9647864489988" aria-label="اتصل بمركز جويل"><Phone size={16} /></a>
@@ -259,7 +259,7 @@ export default function JoelleImmersiveExperience() {
         </div>
         <div className="jx-service-panel" id="jx-service-panel" role="tabpanel" aria-labelledby={"jx-service-tab-" + service.number}>
           <AnimatePresence mode="wait"><motion.div className="jx-service-image" key={service.number} initial={reduced ? false : { opacity: 0, clipPath: "inset(0 0 0 16%)", scale: 1.04 }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0)", scale: 1 }} exit={{ opacity: 0, clipPath: "inset(0 84% 0 0)", scale: 0.99 }} transition={{ duration: reduced ? 0 : 0.72, ease: [0.22, 1, 0.36, 1] }}><img src={service.image} alt={service.title} loading="lazy" /></motion.div></AnimatePresence>
-          <div className="jx-service-panel-copy"><span>{service.number} / {service.en}</span><h3>{service.title}</h3><p>{service.description}</p><div className="jx-service-panel-bottom"><small>{service.note}</small><button onClick={() => setBookingOpen(true)} aria-label={"احجز استشارة حول " + service.title}><ArrowUpLeft size={20} /></button></div></div>
+          <div className="jx-service-panel-copy"><span>{service.number} / {service.en}</span><h3>{service.title}</h3><p>{service.description}</p><div className="jx-service-panel-bottom"><small>{service.note}</small><a className="jx-service-detail-link" href={"/joelle/services/" + service.slug + "/"}>تفاصيل الخدمة <ArrowUpLeft size={15} /></a><button onClick={() => setBookingOpen(true)} aria-label={"احجز استشارة حول " + service.title}><ArrowUpLeft size={20} /></button></div></div>
         </div>
       </div>
     </div></section>

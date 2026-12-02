@@ -165,3 +165,7 @@
   .jx-article-art{height:235px}
   .jx-article-copy h3{min-height:0}
 }
+
+.jx-service-detail-link{display:inline-flex;align-items:center;gap:7px;color:var(--sand);font-size:10px;white-space:nowrap;transition:gap .25s ease}
+.jx-service-detail-link:hover{gap:12px}
+@media(max-width:560px){.jx-service-detail-link{font-size:9px}}
