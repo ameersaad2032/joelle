@@ -268,3 +268,11 @@
   .jsf *{scroll-behavior:auto!important;transition:none!important}
   .jsf-image-wrap>img{transform:none!important}
 }
+
+/* Logical-direction refinements for the chapter timeline and reading progress. */
+.jsf-ar .jsf-progress,.jsf-ku .jsf-progress{transform-origin:right center}
+.jsf-ar .jsf-timeline-track i,.jsf-ku .jsf-timeline-track i{transform-origin:right center}
+@media(max-width:760px){
+  .jsf-timeline-track{inset-inline-start:5px;inset-inline-end:auto;left:auto;right:auto}
+  .jsf-step{padding:0 0 30px;padding-inline-start:35px}
+}
