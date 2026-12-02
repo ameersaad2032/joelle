@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import "./joelle-experience.css";
 import "./joelle-locales.css";
+import "./joelle-signature.css";
 
 const previewUrl = "https://ameersaad2032.github.io/joelle/";
 const structuredData = {
