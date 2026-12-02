@@ -33,3 +33,32 @@ jobs:
 
       - name: Static route smoke test
         run: npm run smoke:static
+
+  verify-production:
+    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    env:
+      JOELLE_DEPLOY_TARGET: production
+      NEXT_PUBLIC_SITE_URL: https://joellesc.iq
+      NEXT_PUBLIC_BASE_PATH: ""
+      NEXT_PUBLIC_INDEXABLE: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Production route and SEO smoke test
+        run: npm run smoke:static
