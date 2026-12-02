@@ -56,3 +56,9 @@
 @media(prefers-reduced-motion:reduce){
 .lf-film.reduced{height:auto}.lf-film.reduced .lf-stage{position:relative;top:auto;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}.lf-film.reduced .lf-scene{position:relative;inset:auto;display:flex;flex-direction:column;min-height:100svh;opacity:1!important;pointer-events:auto;transform:none!important}.lf-film.reduced .lf-journey{display:grid}.lf-film.reduced .lf-services{min-height:100svh}.lf-film.reduced .lf-service-track{position:relative;overflow-x:auto;width:100%;height:80svh;transform:none!important}.lf-film.reduced .lf-service-panel{flex:0 0 100vw}
 }
+
+.lf-en .lf-opening-shade{background:linear-gradient(90deg,rgba(9,37,31,.98),rgba(9,37,31,.87) 34%,rgba(9,37,31,.5) 60%,rgba(9,37,31,.1)),linear-gradient(0deg,rgba(9,37,31,.62),transparent 40%)}
+.lf-en .lf-journey-photo{grid-column:2}
+.lf-en .lf-journey-copy{grid-column:1}
+.lf-en .lf-specialist-photo{inset:0 27% 0 0}
+.lf-en .lf-specialist-shade{background:linear-gradient(90deg,#102f28 0%,rgba(16,47,40,.97) 30%,rgba(16,47,40,.75) 53%,rgba(16,47,40,.1)),linear-gradient(0deg,rgba(9,37,31,.5),transparent 50%)}

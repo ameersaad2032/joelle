@@ -89,10 +89,10 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
   const draw=useTransform(p,[0,.095],[0,1]);
   const journeyY=useTransform(p,[.16,.38],["5%","-5%"]);
   const portraitScale=useTransform(p,[.32,.55],[1.12,1]);
-  const serviceX=useTransform(p,[.515,.765],["0vw","-"+((t.services.length-1)*100)+"vw"]);
+  const serviceX=useTransform(p,[.545,.77],["0vw","-"+((t.services.length-1)*100)+"vw"]);
   const progress=useTransform(p,[0,1],[0,100]);
   const labels=[locale==="en"?"ARRIVAL":locale==="ku"?"گەیشتن":"الوصول",t.journey.eyebrow,t.specialist.eyebrow,t.servicesIntro.eyebrow,t.cases.eyebrow,t.contact.eyebrow];
-  const stops=[0,.22,.39,.56,.80,.95];
+  const stops=[0,.22,.39,.55,.80,.95];
   useMotionValueEvent(p,"change",v=>{
     const next=v<.19?0:v<.34?1:v<.50?2:v<.77?3:v<.91?4:5;
     setScene(old=>old===next?old:next);
@@ -116,7 +116,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
     <header className={"lf-header "+([1,2,4].includes(scene)?"light":"dark")}>
       <a className="lf-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt=""/><span><b>JOELLE</b><small>AESTHETIC DENTISTRY</small></span></a>
       <nav className={menu?"open":""} aria-label={locale==="en"?"Main navigation":"التنقل الرئيسي"}>
-        <button onClick={()=>jump(.22)}>{t.nav.about}</button><button onClick={()=>jump(.56)}>{t.nav.services}</button><button onClick={()=>jump(.39)}>{t.nav.specialist}</button><button onClick={()=>jump(.80)}>{t.nav.results}</button><button onClick={()=>jump(.95)}>{t.nav.contact}</button>
+        <button onClick={()=>jump(.22)}>{t.nav.about}</button><button onClick={()=>jump(.55)}>{t.nav.services}</button><button onClick={()=>jump(.39)}>{t.nav.specialist}</button><button onClick={()=>jump(.80)}>{t.nav.results}</button><button onClick={()=>jump(.95)}>{t.nav.contact}</button>
         <div className="lf-languages">{(["ar","en","ku"] as Locale[]).map(code=><a key={code} href={getHomePath(code)} lang={code==="ku"?"ckb":code} aria-current={locale===code?"page":undefined}>{code==="ar"?"عربي":code==="en"?"EN":"کوردی"}</a>)}</div>
       </nav>
       <div className="lf-header-actions"><a href={"tel:"+phone} aria-label={t.contact.call}><Phone size={16}/></a><button className="lf-book" onClick={()=>setBooking(true)}>{t.contact.primary} <ArrowUpLeft size={15}/></button><button className="lf-menu" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"}>{menu?<X size={20}/>:<Menu size={20}/>}</button></div>
