@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         ar: "/joelle/services/" + slug + "/",
         en: "/joelle/en/services/" + slug + "/",
-        ku: "/joelle/ku/services/" + slug + "/"
+        "ckb-IQ": "/joelle/ku/services/" + slug + "/", ku: "/joelle/ku/services/" + slug + "/"
       }
     },
     robots: { index: false, follow: true }

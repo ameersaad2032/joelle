@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t.hero.description,
     alternates: {
       canonical: rawLocale === "en" ? "/joelle/en/" : "/joelle/ku/",
-      languages: { ar: "/joelle/", en: "/joelle/en/", ku: "/joelle/ku/" }
+      languages: { ar: "/joelle/", en: "/joelle/en/", "ckb-IQ": "/joelle/ku/", ku: "/joelle/ku/" }
     },
     openGraph: {
       title: "JOELLE — Aesthetic Dentistry",
       description: t.hero.description,
       type: "website",
-      locale: rawLocale === "en" ? "en_IQ" : "ku_IQ",
+      locale: rawLocale === "en" ? "en_IQ" : "ckb_IQ",
       images: [{ url: "https://joellesc.iq/wp-content/uploads/2024/08/290_result.webp", width: 800, height: 450 }]
     },
     robots: { index: false, follow: true }

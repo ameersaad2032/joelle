@@ -12,7 +12,7 @@ const map = "https://maps.app.goo.gl/YuN22yhGQP3rZBz88";
 export default function ServiceDetailPage({ locale, slug }: { locale: Locale; slug: ServiceSlug }) {
   const t = localeCopy[locale];
   useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = locale === "ku" ? "ckb" : locale;
     document.documentElement.dir = localeCopy[locale].dir;
     return () => { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; };
   }, [locale]);
@@ -26,14 +26,14 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
       : "مرحباً مركز جويل، أرغب بالاستفسار عن " + service.title + " وتنسيق موعد استشارة.";
   const waLink = "https://wa.me/9647864489988?text=" + encodeURIComponent(message);
 
-  return <main className={"joelle-experience jl-site jl-service-page jl-" + locale} dir={t.dir} lang={locale}>
+  return <main className={"joelle-experience jl-site jl-service-page jl-" + locale} dir={t.dir} lang={locale === "ku" ? "ckb" : locale}>
     <header className="jl-header jl-service-header">
       <div className="jl-header-inner">
         <a className="jl-brand" href={getHomePath(locale)} aria-label="JOELLE home"><img src="/joelle/brand/joelle-mark.svg" alt="" /><span><strong>JOELLE</strong><small>AESTHETIC DENTISTRY</small></span></a>
         <nav className="jl-service-nav">
           <a href={getHomePath(locale) + "#services"}>{t.serviceDetail.breadcrumbServices}</a>
           <div className="jl-languages">
-            {(["ar", "en", "ku"] as Locale[]).map((code) => <a key={code} href={getServicePath(code, slug)} className={locale === code ? "is-current" : ""}>{code === "ar" ? "عربي" : code === "en" ? "EN" : "کوردی"}</a>)}
+            {(["ar", "en", "ku"] as Locale[]).map((code) => <a lang={code === "ku" ? "ckb" : code} key={code} href={getServicePath(code, slug)} className={locale === code ? "is-current" : ""}>{code === "ar" ? "عربي" : code === "en" ? "EN" : "کوردی"}</a>)}
           </div>
         </nav>
         <a className="jl-button jl-button-outline" href={waLink}>{t.serviceDetail.book} <ArrowUpRight size={16} /></a>

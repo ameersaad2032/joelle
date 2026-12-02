@@ -41,7 +41,7 @@ function LocaleSwitcher({ locale }: { locale: Locale }) {
     { code: "ku", label: "کوردی" }
   ];
   return <div className="jl-languages" aria-label="Choose language">
-    {items.map((item) => <a key={item.code} href={getHomePath(item.code)} lang={item.code} aria-current={locale === item.code ? "page" : undefined} className={locale === item.code ? "is-current" : ""}>{item.label}</a>)}
+    {items.map((item) => <a key={item.code} href={getHomePath(item.code)} lang={item.code === "ku" ? "ckb" : item.code} aria-current={locale === item.code ? "page" : undefined} className={locale === item.code ? "is-current" : ""}>{item.label}</a>)}
   </div>;
 }
 
@@ -99,7 +99,7 @@ export default function LocalizedJoelleExperience({ locale }: { locale: "en" | "
   const dir = t.dir;
 
   useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = locale === "ku" ? "ckb" : locale;
     document.documentElement.dir = dir;
     return () => {
       document.documentElement.lang = "ar";
@@ -122,7 +122,7 @@ export default function LocalizedJoelleExperience({ locale }: { locale: "en" | "
     setComparison(50);
   };
 
-  return <main className={"joelle-experience jl-site jl-" + locale} dir={dir} lang={locale}>
+  return <main className={"joelle-experience jl-site jl-" + locale} dir={dir} lang={locale === "ku" ? "ckb" : locale}>
     <a className="jl-skip" href="#jl-main">{locale === "en" ? "Skip to content" : "بازدان بە ناوەڕۆک"}</a>
     <header className="jl-header">
       <div className="jl-header-inner">
