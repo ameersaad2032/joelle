@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./joelle-experience.css";
+import "./joelle-locales.css";
 
 const previewUrl = "https://ameersaad2032.github.io/joelle/";
 const structuredData = {
