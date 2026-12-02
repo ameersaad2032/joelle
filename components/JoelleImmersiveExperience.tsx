@@ -150,7 +150,7 @@ export default function JoelleImmersiveExperience() {
         <a className="jx-brand" href="#home" aria-label="JOELLE — الصفحة الرئيسية"><span className="jx-brand-symbol"><img src="/joelle/brand/joelle-mark.svg" alt="" /></span><span className="jx-brand-type"><strong>JOELLE</strong><small>AESTHETIC DENTISTRY</small></span></a>
         <nav className={"jx-nav" + (menuOpen ? " is-open" : "")} aria-label="التنقل الرئيسي">
           {navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-          <div className="jx-language"><a href="/joelle/" aria-current="page">AR</a><span /><a href="/joelle/en/">EN</a><span /><a href="/joelle/ku/">KU</a></div>
+          <div className="jx-language"><a href="/joelle/" aria-current="page">AR</a><span /><a href="/joelle/en/">EN</a><span /><a href="/joelle/ku/" lang="ckb">KU</a></div>
         </nav>
         <div className="jx-header-actions">
           <a className="jx-header-call" href="tel:+9647864489988" aria-label="اتصل بمركز جويل"><Phone size={16} /></a>

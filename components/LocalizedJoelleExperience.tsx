@@ -40,7 +40,7 @@ function LocaleSwitcher({ locale }: { locale: Locale }) {
     { code: "en", label: "EN" },
     { code: "ku", label: "کوردی" }
   ];
-  return <div className="jl-languages" aria-label="Choose language">
+  return <div className="jl-languages" aria-label={locale === "en" ? "Choose language" : "زمان هەڵبژێرە"}>
     {items.map((item) => <a key={item.code} href={getHomePath(item.code)} lang={item.code === "ku" ? "ckb" : item.code} aria-current={locale === item.code ? "page" : undefined} className={locale === item.code ? "is-current" : ""}>{item.label}</a>)}
   </div>;
 }
@@ -130,14 +130,14 @@ export default function LocalizedJoelleExperience({ locale }: { locale: "en" | "
           <img src="/joelle/brand/joelle-mark.svg" alt="" />
           <span><strong>JOELLE</strong><small>AESTHETIC DENTISTRY</small></span>
         </a>
-        <nav className={"jl-nav" + (menuOpen ? " is-open" : "")} aria-label={t.nav.services}>
+        <nav className={"jl-nav" + (menuOpen ? " is-open" : "")} aria-label={locale === "en" ? "Main navigation" : "ڕێنمایی سەرەکی"}>
           {navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
           <LocaleSwitcher locale={locale} />
         </nav>
         <div className="jl-header-actions">
           <a href={"tel:" + phoneLink} className="jl-call" aria-label={t.contact.call}><Phone size={17} /></a>
           <button className="jl-button jl-button-outline" onClick={() => setBookingOpen(true)}>{t.contact.primary} <ArrowUpRight size={16} /></button>
-          <button className="jl-menu" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+          <button className="jl-menu" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-label={locale === "en" ? (menuOpen ? "Close menu" : "Open menu") : (menuOpen ? "داخستنی لیست" : "کردنەوەی لیست")}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </div>
     </header>
@@ -244,7 +244,7 @@ export default function LocalizedJoelleExperience({ locale }: { locale: "en" | "
             <span className="jl-comparison-label jl-before-label">{t.cases.before}</span><span className="jl-comparison-label jl-after-label">{t.cases.after}</span>
             <input type="range" min="0" max="100" value={comparison} onChange={(event) => setComparison(Number(event.target.value))} aria-label={t.cases.drag} />
           </div>
-          <div className="jl-case-controls"><span>{t.cases.drag}</span><div><button onClick={() => changeCase(-1)} aria-label="Previous case"><ArrowLeft size={18} /></button><button onClick={() => changeCase(1)} aria-label="Next case"><ArrowRight size={18} /></button></div></div>
+          <div className="jl-case-controls"><span>{t.cases.drag}</span><div><button onClick={() => changeCase(-1)} aria-label={locale === "en" ? "Previous case" : "کەیسی پێشوو"}><ArrowLeft size={18} /></button><button onClick={() => changeCase(1)} aria-label={locale === "en" ? "Next case" : "کەیسی داهاتوو"}><ArrowRight size={18} /></button></div></div>
         </div>
         <div className="jl-case-thumbs">{caseImages.map((item, index) => <button key={item.after} className={activeCase === index ? "is-active" : ""} onClick={() => { setActiveCase(index); setComparison(50); }} aria-label={"Case " + (index + 1)} aria-pressed={activeCase === index}><img src={media + item.after} alt="" loading="lazy" /><span>0{index + 1}</span></button>)}</div>
         <p className="jl-disclaimer">{t.cases.note}</p>
