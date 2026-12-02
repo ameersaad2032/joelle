@@ -46,7 +46,7 @@
 .jsf-image-wrap{position:relative;height:clamp(390px,43vw,575px);overflow:hidden;background:#c9bcae;isolation:isolate}
 .jsf-image-wrap:before{position:absolute;z-index:2;inset:0;content:"";pointer-events:none;border:1px solid rgba(246,244,239,.25)}
 .jsf-image-wrap>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-.jsf-hero-visual:hover .jsf-image-wrap>img{transform:scale(1.035)}
+@media(hover:hover) and (pointer:fine){.jsf-hero-visual:hover .jsf-image-wrap>img{transform:scale(1.035)}}
 .jsf-image-wash{position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,rgba(9,37,31,.68),transparent 40%),linear-gradient(90deg,rgba(9,37,31,.08),transparent 45%)}
 .jsf-image-stamp{position:absolute;z-index:3;top:18px;inset-inline-start:18px;display:flex;flex-direction:column;gap:5px;color:white;text-shadow:0 1px 12px rgba(0,0,0,.3)}
 .jsf-image-stamp small{font:500 6px var(--joelle-en);letter-spacing:.16em;opacity:.75}
@@ -275,4 +275,18 @@
 @media(max-width:760px){
   .jsf-timeline-track{inset-inline-start:5px;inset-inline-end:auto;left:auto;right:auto}
   .jsf-step{padding:0 0 30px;padding-inline-start:35px}
+}
+
+
+/* Stage 6 — a quiet cursor-following light and one-time image reveal. */
+.jsf-pointer-light{position:absolute;z-index:2;top:0;left:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(246,244,239,.2) 0,rgba(216,200,181,.1) 30%,transparent 70%);mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.jsf-image-scan{position:absolute;z-index:2;top:0;bottom:0;left:0;width:28%;background:linear-gradient(90deg,transparent,rgba(246,244,239,.22),transparent);mix-blend-mode:screen;pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+  .jsf-image-wrap:hover .jsf-pointer-light{opacity:1}
+}
+@media(hover:none),(pointer:coarse){
+  .jsf-pointer-light{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .jsf-image-scan{display:none}
 }

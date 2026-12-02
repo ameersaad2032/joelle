@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import { getHomePath, getServicePath, localeCopy, type Locale, type ServiceSlug, serviceSlugs } from "@/lib/joelle-locales";
 
@@ -133,6 +133,9 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
   const [openFaq, setOpenFaq] = useState(0);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 26, restDelta: 0.001 });
+  const pointerXValue = useMotionValue(0), pointerYValue = useMotionValue(0);
+  const pointerX = useSpring(pointerXValue, { stiffness: 155, damping: 26, mass: 0.18 });
+  const pointerY = useSpring(pointerYValue, { stiffness: 155, damping: 26, mass: 0.18 });
   const service = t.services.find((item) => item.slug === slug);
   const otherServices = t.services.filter((item) => item.slug !== slug);
   const serviceIndex = serviceSlugs.indexOf(slug);
@@ -196,9 +199,11 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
             </motion.div>
 
             <motion.div className="jsf-hero-visual" initial={reduced ? false : { opacity: 0, x: locale === "en" ? 35 : -35, scale: 0.985 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: reduced ? 0 : 1.05, delay: reduced ? 0 : 0.12, ease }}>
-              <div className="jsf-image-wrap">
-                <img src={service.image} alt={service.title} fetchPriority="high" />
+              <div className="jsf-image-wrap" onPointerMove={event => { if (event.pointerType !== "mouse") return; const bounds = event.currentTarget.getBoundingClientRect(); pointerXValue.set(event.clientX - bounds.left); pointerYValue.set(event.clientY - bounds.top); }}>
+                <img src={service.image} alt={service.title} fetchPriority="high" decoding="async" />
                 <div className="jsf-image-wash" />
+                <motion.div className="jsf-pointer-light" style={{ left: pointerX, top: pointerY }} aria-hidden="true" />
+                <motion.div className="jsf-image-scan" aria-hidden="true" initial={reduced ? false : { x: "-130%", opacity: 0 }} animate={reduced ? { opacity: 0 } : { x: "130%", opacity: [0, 0.58, 0] }} transition={{ duration: reduced ? 0 : 1.35, delay: reduced ? 0 : 0.55, ease }} />
                 <div className="jsf-image-stamp"><small>{copy.selected}</small><strong>{service.number} / 04</strong></div>
                 <div className="jsf-image-caption"><span>{copy.visual}</span><small>{copy.visualNote}</small></div>
                 <span className="jsf-image-watermark" aria-hidden="true">{service.number}</span>
@@ -290,8 +295,8 @@ export default function ServiceDetailPage({ locale, slug }: { locale: Locale; sl
           <div className="jsf-related-heading"><span className="jsf-overline">{copy.chapterFour}</span><h2>{t.serviceDetail.otherServices}</h2><p>{copy.relatedEyebrow}</p></div>
           <div className="jsf-related-grid">
             {otherServices.map((item, index) => (
-              <motion.a className="jsf-related-item" href={getServicePath(locale, item.slug)} key={item.slug} {...rise(index * 0.04)} viewport={{ once: true, amount: 0.18 }}>
-                <div className="jsf-related-image"><img src={item.image} alt="" loading="lazy" /><span>{item.number}</span></div>
+              <motion.a className="jsf-related-item" href={getServicePath(locale, item.slug)} key={item.slug} {...rise(index * 0.04)} viewport={{ once: true, amount: 0.18 }} whileHover={reduced ? undefined : { y: -5 }} whileTap={reduced ? undefined : { scale: 0.99 }}>
+                <div className="jsf-related-image"><img src={item.image} alt="" loading="lazy" decoding="async" /><span>{item.number}</span></div>
                 <div className="jsf-related-copy"><small>{item.en}</small><strong>{item.title}</strong><ArrowUpRight size={18} /></div>
               </motion.a>
             ))}

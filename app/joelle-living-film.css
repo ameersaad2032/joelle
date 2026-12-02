@@ -230,3 +230,18 @@
 .lf-case-controls>.lf-case-tabs>button{flex-basis:104px;height:auto;min-height:40px;padding:3px 5px}
 .lf-case-controls>.lf-case-tabs>button.active{border:1px solid rgba(18,58,49,.52)}
 }
+
+
+/* Stage 6 — responsive interaction polish and image archive focus. */
+.lf-ar .lf-progress,.lf-ku .lf-progress{transform-origin:right center}
+.lf-case-spotlight{position:absolute;z-index:3;top:0;left:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(246,244,239,.2) 0,rgba(216,200,181,.11) 28%,transparent 70%);mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .28s ease}
+@media(hover:hover) and (pointer:fine){
+  .lf-case:hover .lf-case-spotlight{opacity:1}
+  .lf-case:focus-within .lf-split span{box-shadow:0 0 0 5px rgba(216,200,181,.22)}
+  .lf-case-tabs>button:hover{opacity:1;transform:translateY(-2px)}
+}
+@media(max-width:820px){
+  .lf-scene{will-change:auto}
+  .lf-scene.active{will-change:opacity}
+  .lf-case-spotlight{display:none}
+}

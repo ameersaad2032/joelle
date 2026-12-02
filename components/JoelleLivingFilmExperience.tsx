@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, MapPin, Menu, Phone, X } from "lucide-react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { getHomePath, getServicePath, localeCopy, type Locale } from "@/lib/joelle-locales";
 
 const media = "https://joellesc.iq/wp-content/uploads/2024/08/";
@@ -87,6 +87,9 @@ function Appointment({ locale, open, onClose, initialTreatment }: { locale:Local
 export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
   const t=localeCopy[locale], dir=t.dir, reduced=!!useReducedMotion(), guide=guideCopy[locale], caseUi=caseCopy[locale];
   const filmRef=useRef<HTMLElement>(null);
+  const casePointerXValue=useMotionValue(0), casePointerYValue=useMotionValue(0);
+  const casePointerX=useSpring(casePointerXValue,{stiffness:155,damping:26,mass:.18});
+  const casePointerY=useSpring(casePointerYValue,{stiffness:155,damping:26,mass:.18});
   const [scene,setScene]=useState(0),[step,setStep]=useState(0),[caseIndex,setCaseIndex]=useState(0),[split,setSplit]=useState(52);
   const [booking,setBooking]=useState(false),[menu,setMenu]=useState(false),[activeGuide,setActiveGuide]=useState(0),[bookingService,setBookingService]=useState(t.appointment.general);
   const closeBooking=useCallback(()=>setBooking(false),[]);
@@ -122,6 +125,13 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
     document.documentElement.lang=locale==="ku"?"ckb":locale; document.documentElement.dir=dir;
     return()=>{document.documentElement.lang="ar";document.documentElement.dir="rtl";};
   },[locale,dir]);
+  useEffect(()=>{
+    if(scene!==5)return;
+    const next=cases[(caseIndex+1)%cases.length];
+    const beforeImage=new window.Image(),afterImage=new window.Image();
+    beforeImage.decoding="async";afterImage.decoding="async";
+    beforeImage.src=next.before;afterImage.src=next.after;
+  },[scene,caseIndex]);
   const jump=(value:number)=>{
     const node=filmRef.current;if(!node)return;
     const top=node.getBoundingClientRect().top+window.scrollY,travel=node.offsetHeight-window.innerHeight;
@@ -180,7 +190,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
           <motion.div className="lf-service-track" style={reduced?undefined:{x:serviceX}}>
             {t.services.map((s,i)=><article className="lf-service-panel" key={s.slug} dir={dir}>
               <div className="lf-service-copy"><small>0{i+1} / CHAPTER</small><span>{s.en}</span><h2>{s.title}</h2><p>{s.description}</p><a href={getServicePath(locale,s.slug)}>{t.servicesIntro.open} <ArrowUpLeft size={16}/></a></div>
-              <div className="lf-service-image"><img src={s.image} alt={s.title} loading="lazy"/><b>J / 0{i+1}</b></div><strong className="lf-ghost-number">0{i+1}</strong>
+              <div className="lf-service-image"><img src={s.image} alt={s.title} loading="lazy" decoding="async"/><b>J / 0{i+1}</b></div><strong className="lf-ghost-number">0{i+1}</strong>
             </article>)}
           </motion.div>
           <div className="lf-services-bottom"><span>THE JOELLE PATHWAYS</span><span>SCROLL TO MOVE THROUGH THE CHAPTERS <i/></span></div>
@@ -235,13 +245,14 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
                 <span>{caseUi.archive}</span>
                 <span className="lf-case-top-count"><b>0{caseIndex+1}</b><i/>06</span>
               </div>
-              <div className="lf-case" dir="ltr" data-case={caseIndex}>
+              <div className="lf-case" dir="ltr" data-case={caseIndex} onPointerMove={event=>{if(event.pointerType!=="mouse")return;const bounds=event.currentTarget.getBoundingClientRect();casePointerXValue.set(event.clientX-bounds.left);casePointerYValue.set(event.clientY-bounds.top);}}>
                 <div className="lf-case-image-grid" aria-hidden="true"/>
+                <motion.div className="lf-case-spotlight" style={{left:casePointerX,top:casePointerY}} aria-hidden="true"/>
                 <motion.div className="lf-case-orbit" animate={reduced?undefined:{rotate:caseIndex*60}} transition={{duration:reduced?0:.8,ease:[.22,1,.36,1]}} aria-hidden="true"><i/></motion.div>
                 <AnimatePresence initial={false} mode="sync">
                   <motion.div className="lf-case-pair" key={currentCase.before} initial={reduced?false:{opacity:0,scale:1.025}} animate={{opacity:1,scale:1}} exit={reduced?undefined:{opacity:0,scale:.99}} transition={{duration:reduced?0:.52,ease:[.22,1,.36,1]}}>
-                    <img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false}/>
-                    <div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false}/></div>
+                    <img className="lf-before" src={currentCase.before} alt={t.cases.before+" — "+(caseIndex+1)} draggable={false} decoding="async"/>
+                    <div className="lf-after" style={{clipPath:"inset(0 0 0 "+split+"%)"}}><img src={currentCase.after} alt={t.cases.after+" — "+(caseIndex+1)} draggable={false} decoding="async"/></div>
                   </motion.div>
                 </AnimatePresence>
                 <motion.div className="lf-case-frame-stamp" key={"stamp-"+caseIndex} initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.4,delay:reduced?0:.12}}>
@@ -258,7 +269,7 @@ export default function JoelleLivingFilmExperience({locale}:{locale:Locale}) {
                 <span>{t.cases.drag}</span>
                 <div className="lf-case-tabs" role="group" aria-label={caseUi.open}>
                   {cases.map((c,i)=><button type="button" key={c.after} className={caseIndex===i?"active":""} aria-pressed={caseIndex===i} onClick={()=>{setCaseIndex(i);setSplit(52);}}>
-                    <span className="lf-case-thumb"><img src={c.after} alt="" loading="lazy"/></span>
+                    <span className="lf-case-thumb"><img src={c.after} alt="" loading="lazy" decoding="async"/></span>
                     <span className="lf-case-tab-copy"><small>0{i+1}</small><b>{caseUi.caseLabel}</b></span>
                     <i aria-hidden="true"/>
                   </button>)}
